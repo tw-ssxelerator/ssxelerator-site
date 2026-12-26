@@ -352,3 +352,11 @@ footer p {
 @media (max-width: 22rem) {
   .wordmark { width: 9rem; }
 }
+.byline { margin: 1.15rem 0 0; font-weight: 500; }
+.essay { width: min(40rem, 100%); margin-top: 2.5rem; }
+.essay .byline { margin-top: 0; }
+.essay h2 { margin-top: 0.35rem; }
+.essay h3 { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 500; }
+.essay p { margin: 0.75rem 0 0; }
+.essay ol, .essay ul { margin: 0.55rem 0 0; padding-left: 1.25rem; }
+.essay li + li { margin-top: 0.45rem; }
