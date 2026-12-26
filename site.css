@@ -152,7 +152,7 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 28rem) 14.5rem;
   gap: 1rem 1.75rem;
-  align-items: center;
+  align-items: start;
   justify-content: start;
   width: fit-content;
   max-width: 100%;
@@ -171,6 +171,11 @@ main {
 
 .name-line h2,
 .name-line .links { margin: 0; }
+
+.person .name-line,
+.person h2 { margin-top: 0; }
+
+.advisors h1 + .person { margin-top: 1.15rem; }
 
 .copy,
 .offers,
@@ -252,9 +257,11 @@ html[lang="en"] .home h1 { letter-spacing: 0.02em; }
 
 .portrait {
   display: block;
-  width: 100%;
-  max-width: 100%;
+  width: auto;
+  max-width: 14.5rem;
+  max-height: 13rem;
   height: auto;
+  object-fit: contain;
 }
 
 .offer h2,
@@ -315,8 +322,6 @@ footer p {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
   }
-
-  .person .portrait { width: min(14.5rem, 100%); }
 }
 
 @media (max-width: 40rem) {
