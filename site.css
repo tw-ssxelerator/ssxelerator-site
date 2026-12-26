@@ -488,3 +488,19 @@ html[lang="en"] .essay .hero .line { font-size: 1.28rem; }
     margin-bottom: 0.35rem;
   }
 }
+.stack-today { border: 1px solid #e6e6e6; padding: 1rem 1.1rem; margin-top: 1.25rem; }
+.stack-today h2 { margin: 0; font-size: 1rem; font-weight: 500; color: #F26721; letter-spacing: 0; }
+.stack-today .note,
+.stack-today p { margin: 0.55rem 0 0; }
+.stack-today ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
+.stack-today li + li { margin-top: 0.35rem; }
+.essay .offers { margin-top: 1.15rem; }
+.kicker { margin: 0; font-weight: 500; }
+.kicker-sub { margin: 0.35rem 0 0; }
+.essay .kicker { margin: 0; font-weight: 500; }
+.essay .kicker-sub { margin: 0.35rem 0 0; }
+.essay .product { margin: 1.15rem 0 0; }
+.essay .offers .offer:first-child .product { margin-top: 0; }
+.essay .live { color: #F26721; }
+.essay .offer ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
+.essay .offer li + li { margin-top: 0.35rem; }
