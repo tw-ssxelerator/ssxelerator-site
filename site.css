@@ -257,9 +257,8 @@ html[lang="en"] .home h1 { letter-spacing: 0.02em; }
 
 .portrait {
   display: block;
-  width: auto;
-  max-width: 14.5rem;
-  max-height: 13rem;
+  width: 14.5rem;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
 }
