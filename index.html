@@ -7,516 +7,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html { background: #ffffff; }
-
-    body {
-      margin: 0;
-      background: #ffffff;
-      color: #1a1a1a;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 1.0625rem;
-      font-weight: 400;
-      line-height: 1.75;
-    }
-
-    html[lang="zh-Hans"] body { font-family: "Noto Sans SC", sans-serif; }
-    html[lang="ja"] body { font-family: "Noto Sans JP", sans-serif; }
-
-    .page {
-      width: min(34rem, 100%);
-      margin: 0 auto;
-      padding: 4.5rem 2.25rem 4rem;
-      overflow-wrap: break-word;
-    }
-
-    img {
-      display: block;
-      height: auto;
-      max-width: 100%;
-    }
-
-    .wordmark {
-      width: 10.75rem;
-      max-width: 100%;
-    }
-
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.85rem 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 1.15rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    nav a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .langs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .langs button {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
-    }
-
-    .langs button[aria-pressed="true"] {
-      color: #F26721;
-    }
-
-    .stacked {
-      width: 8.75rem;
-      max-width: 100%;
-      margin-top: 3.25rem;
-    }
-
-    h1 {
-      margin: 1.75rem 0 0;
-      font-size: 1.375rem;
-      font-weight: 400;
-      letter-spacing: 0.46em;
-      line-height: 1.45;
-    }
-
-    html[lang="en"] h1 {
-      letter-spacing: 0.02em;
-    }
-
-    .hero-line {
-      margin: 1.15rem 0 0;
-    }
-
-    .hero-support {
-      margin: 0.45rem 0 0;
-    }
-
-    .rule {
-      width: 2.25rem;
-      height: 2px;
-      margin: 2.25rem 0 0;
-      border: 0;
-      background: #F26721;
-    }
-
-    section {
-      margin-top: 2.75rem;
-      scroll-margin-top: 1.5rem;
-    }
-
-    h2 {
-      margin: 0;
-      color: #F26721;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      line-height: 1.4;
-    }
-
-    h3 {
-      margin: 1.5rem 0 0;
-      font-size: 1.0625rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      line-height: 1.5;
-    }
-
-    p { margin: 0.35rem 0 0; }
-
-    .lead { margin-top: 0.55rem; }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 1.15rem;
-      margin-top: 0.55rem;
-    }
-
-    .links a {
-      color: inherit;
-      text-underline-offset: 0.15em;
-    }
-
-    footer { margin-top: 3.25rem; }
-
-    footer p { margin: 0; }
-
-    @media (max-width: 40rem) {
-      .page {
-        padding: 2.75rem 1.5rem 3rem;
-      }
-
-      h1 {
-        font-size: 1.2rem;
-        letter-spacing: 0.28em;
-      }
-
-      html[lang="en"] h1 {
-        letter-spacing: 0.02em;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <div class="page">
+  <div class="shell">
     <header>
-      <img class="wordmark" src="assets/logo-wordmark.png" alt="South Star Xelerator" width="277" height="36">
-      <div class="bar">
-        <nav>
-          <ul>
-            <li><a href="#services" data-k="servicesLabel">服務</a></li>
-            <li><a href="#method" data-k="methodLabel">做法</a></li>
-            <li><a href="#cases" data-k="casesLabel">案例</a></li>
-            <li><a href="#advisors" data-k="advisorsLabel">顧問群</a></li>
-            <li><a href="#talk" data-k="talkLabel">約談</a></li>
-          </ul>
-        </nav>
-        <div class="langs">
-          <button type="button" data-lang="zh-Hant" aria-pressed="true">繁</button>
-          <button type="button" data-lang="zh-Hans" aria-pressed="false">簡</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-lang="ja" aria-pressed="false">日</button>
-        </div>
+      <a class="brand" href="index.html">
+        <img class="wordmark" src="assets/logo-wordmark.png" alt="South Star Xelerator" width="277" height="36">
+      </a>
+      <nav>
+        <ul>
+            <li><a href="services.html" data-k="servicesLabel">服務</a></li>
+            <li><a href="method.html" data-k="methodLabel">做法</a></li>
+            <li><a href="cases.html" data-k="casesLabel">案例</a></li>
+            <li><a href="advisors.html" data-k="advisorsLabel">顧問群</a></li>
+            <li><a href="talk.html" data-k="talkLabel">約談</a></li>
+        </ul>
+      </nav>
+      <div class="langs">
+        <button type="button" data-lang="zh-Hant" aria-pressed="true">繁</button>
+        <button type="button" data-lang="zh-Hans" aria-pressed="false">簡</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日</button>
       </div>
     </header>
-
     <main>
-      <div class="hero">
-        <img class="stacked" src="assets/logo-stacked.png" alt="South Star Xelerator" width="288" height="109">
-        <h1 data-k="name">南星創速器</h1>
-        <p class="hero-line" data-k="hero1">AI 轉型，做到現場還在跑。</p>
-        <p class="hero-support" data-k="hero2">從經營診斷、系統設計到上線。系統留在現場，上線之後繼續跑。</p>
+      <div class="home">
+        <div class="copy">
+          <img class="stacked" src="assets/logo-stacked.png" alt="South Star Xelerator" width="288" height="109">
+          <h1 data-k="name">南星創速器</h1>
+          <p class="sentence" data-k="hero">AI 轉型，做到現場還在跑。</p>
+          <ul class="entries">
+            <li><a href="services.html" data-k="servicesLabel">服務</a></li>
+            <li><a href="method.html" data-k="methodLabel">做法</a></li>
+            <li><a href="cases.html" data-k="casesLabel">案例</a></li>
+            <li><a href="advisors.html" data-k="advisorsLabel">顧問群</a></li>
+            <li><a href="talk.html" data-k="talkLabel">約談</a></li>
+          </ul>
+        </div>
+        <figure class="fig">
+          <svg class="illu" viewBox="0 0 560 400" role="img" aria-label="星、折角與一條細線" data-alt="altHome" focusable="false">
+          <title>星、折角與一條細線</title>
+          <polygon fill="#1a1a1a" points="36,96 120,148 36,200 54,148"/>
+          <polygon fill="#F26721" points="70,96 154,148 70,200 88,148"/>
+          <line x1="36" y1="236" x2="168" y2="236" stroke="#F26721" stroke-width="1.75"/>
+          <polygon fill="none" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" stroke="#1a1a1a" points="380,52 408,172 528,200 408,228 380,348 352,228 232,200 352,172"/>
+          <polygon fill="#F26721" points="380,164 388,192 416,200 388,208 380,236 372,208 344,200 372,192"/>
+        </svg>
+        </figure>
       </div>
-      <hr class="rule">
-
-      <section id="services">
-        <h2 data-k="servicesLabel">服務</h2>
-        <p class="lead" data-k="servicesLead">顧問止於建議。觀念與簡報之後，落地仍要自己摸索。廠商止於交付。系統驗收了，未必貼合這家公司的判斷。我們接起這兩端。從判斷該做什麼，到系統在現場跑。</p>
-        <article>
-          <h3 data-k="o1t">數據參謀</h3>
-          <p data-k="o1b">用中文問經營數據，回答是圖表和一段摘要。問的人只能看，不能改資料。</p>
-        </article>
-        <article>
-          <h3 data-k="o2t">經營駕駛艙</h3>
-          <p data-k="o2b">任務、交付、回報放在同一處。</p>
-        </article>
-        <article>
-          <h3 data-k="o3t">流程自動化</h3>
-          <p data-k="o3b">一件事從開始做到交付。規則寫在明處。</p>
-        </article>
-        <article>
-          <h3 data-k="o4t">作業環境</h3>
-          <p data-k="o4b">先寫能做什麼、不能做什麼。再接上這家公司的知識和流程。規定以外的操作會被擋下。</p>
-        </article>
-      </section>
-
-      <section id="method">
-        <h2 data-k="methodLabel">做法</h2>
-        <p class="lead" data-k="methodLead">先看現場，再談工具。</p>
-        <article>
-          <h3 data-k="s1t">盤點</h3>
-          <p data-k="s1b">梳理數據、流程與系統現況，找出靠人在撐的地方。</p>
-        </article>
-        <article>
-          <h3 data-k="s2t">診斷</h3>
-          <p data-k="s2b">把可以交給系統的事，依影響、成本與風險排序。</p>
-        </article>
-        <article>
-          <h3 data-k="s3t">路徑</h3>
-          <p data-k="s3b">寫明第一步和後面的順序。時程給粗估。</p>
-        </article>
-      </section>
-
-      <section id="cases">
-        <h2 data-k="casesLabel">案例</h2>
-        <p class="lead" data-k="casesLead">這三套現在還在跑。它們是用另一個名字交付的。寫在這裡，是因為做法相同。</p>
-        <article>
-          <h3 data-k="c1t">潔森工坊 DCare</h3>
-          <p data-k="c1b">家電維修連鎖。客訴進來，一分鐘內相關的人都知道。送修到取件是同一套紀錄。五萬多張舊工單，原本散在紙本和舊系統。</p>
-        </article>
-        <article>
-          <h3 data-k="c2t">利居百貨 Rikyu</h3>
-          <p data-k="c2b">倉儲批發，2 個據點、4 條產品線。批貨、攤商、攤位、排班，加上每天的營收摘要。</p>
-        </article>
-        <article>
-          <h3 data-k="c3t">MotorMart</h3>
-          <p data-k="c3b">機車維修和新車銷售。一台車從賣出、估價到回廠，在同一套紀錄裡。</p>
-        </article>
-      </section>
-
-      <section id="advisors">
-        <h2 data-k="advisorsLabel">顧問群</h2>
-        <article>
-          <h3 data-k="p1name">朱宜振</h3>
-          <p data-k="p1a">台灣第一個讓吳恩達投資的新創的共同創辦人。那家公司是 IrisGo。</p>
-          <p data-k="p1b">成功大學化學系、EMBA。</p>
-        </article>
-        <article>
-          <h3 data-k="p2name">BeJo</h3>
-          <p data-k="p2role">AI 經營轉型顧問，台北</p>
-          <p data-k="p2a">二十餘年產品與系統。前互聯網公司資深產品人。範圍是經營診斷、系統設計，到上線之後還在跑。合作的企業在海外和兩岸，從新創到上市。</p>
-          <p data-k="p2b">產品經歷從嵌入式、網通、系統架構，到雲端、物聯網和 AI。</p>
-          <p class="links">
-            <a data-k="linkLi" href="https://www.linkedin.com/in/bejoli/">LinkedIn</a>
-            <a data-k="linkAia" href="https://aipm2026.aiacademy.tw/">AIA 講者</a>
-          </p>
-        </article>
-      </section>
-
-      <section id="talk">
-        <h2 data-k="talkLabel">約談</h2>
-        <p class="lead" data-k="talkA">30 分鐘，線上。先看現場。</p>
-        <p data-k="talkB">預約還沒接上。</p>
-      </section>
     </main>
-
     <footer>
       <p data-k="footer">這一頁是稿。ssxelerator.com 目前仍是另一個版本。</p>
     </footer>
   </div>
-
-  <script type="application/json" id="copy">
-  {
-    "zh-Hant": {
-      "title": "南星創速器",
-      "servicesLabel": "服務",
-      "methodLabel": "做法",
-      "casesLabel": "案例",
-      "advisorsLabel": "顧問群",
-      "talkLabel": "約談",
-      "name": "南星創速器",
-      "hero1": "AI 轉型，做到現場還在跑。",
-      "hero2": "從經營診斷、系統設計到上線。系統留在現場，上線之後繼續跑。",
-      "servicesLead": "顧問止於建議。觀念與簡報之後，落地仍要自己摸索。廠商止於交付。系統驗收了，未必貼合這家公司的判斷。我們接起這兩端。從判斷該做什麼，到系統在現場跑。",
-      "o1t": "數據參謀",
-      "o1b": "用中文問經營數據，回答是圖表和一段摘要。問的人只能看，不能改資料。",
-      "o2t": "經營駕駛艙",
-      "o2b": "任務、交付、回報放在同一處。",
-      "o3t": "流程自動化",
-      "o3b": "一件事從開始做到交付。規則寫在明處。",
-      "o4t": "作業環境",
-      "o4b": "先寫能做什麼、不能做什麼。再接上這家公司的知識和流程。規定以外的操作會被擋下。",
-      "methodLead": "先看現場，再談工具。",
-      "s1t": "盤點",
-      "s1b": "梳理數據、流程與系統現況，找出靠人在撐的地方。",
-      "s2t": "診斷",
-      "s2b": "把可以交給系統的事，依影響、成本與風險排序。",
-      "s3t": "路徑",
-      "s3b": "寫明第一步和後面的順序。時程給粗估。",
-      "casesLead": "這三套現在還在跑。它們是用另一個名字交付的。寫在這裡，是因為做法相同。",
-      "c1t": "潔森工坊 DCare",
-      "c1b": "家電維修連鎖。客訴進來，一分鐘內相關的人都知道。送修到取件是同一套紀錄。五萬多張舊工單，原本散在紙本和舊系統。",
-      "c2t": "利居百貨 Rikyu",
-      "c2b": "倉儲批發，2 個據點、4 條產品線。批貨、攤商、攤位、排班，加上每天的營收摘要。",
-      "c3t": "MotorMart",
-      "c3b": "機車維修和新車銷售。一台車從賣出、估價到回廠，在同一套紀錄裡。",
-      "p1name": "朱宜振",
-      "p1a": "台灣第一個讓吳恩達投資的新創的共同創辦人。那家公司是 IrisGo。",
-      "p1b": "成功大學化學系、EMBA。",
-      "p2name": "BeJo",
-      "p2role": "AI 經營轉型顧問，台北",
-      "p2a": "二十餘年產品與系統。前互聯網公司資深產品人。範圍是經營診斷、系統設計，到上線之後還在跑。合作的企業在海外和兩岸，從新創到上市。",
-      "p2b": "產品經歷從嵌入式、網通、系統架構，到雲端、物聯網和 AI。",
-      "linkLi": "LinkedIn",
-      "linkAia": "AIA 講者",
-      "talkA": "30 分鐘，線上。先看現場。",
-      "talkB": "預約還沒接上。",
-      "footer": "這一頁是稿。ssxelerator.com 目前仍是另一個版本。"
-    },
-    "zh-Hans": {
-      "title": "南星创速器",
-      "servicesLabel": "服务",
-      "methodLabel": "做法",
-      "casesLabel": "案例",
-      "advisorsLabel": "顾问群",
-      "talkLabel": "约谈",
-      "name": "南星创速器",
-      "hero1": "AI 转型，做到现场还在跑。",
-      "hero2": "从经营诊断、系统设计到上线。系统留在现场，上线之后继续跑。",
-      "servicesLead": "顾问止于建议。观念与简报之后，落地仍要自己摸索。厂商止于交付。系统验收了，未必贴合这家公司的判断。我们接起这两端。从判断该做什么，到系统在现场跑。",
-      "o1t": "数据参谋",
-      "o1b": "用中文问经营数据，回答是图表和一段摘要。问的人只能看，不能改资料。",
-      "o2t": "经营驾驶舱",
-      "o2b": "任务、交付、回报放在同一处。",
-      "o3t": "流程自动化",
-      "o3b": "一件事从开始做到交付。规则写在明处。",
-      "o4t": "作业环境",
-      "o4b": "先写能做什么、不能做什么。再接上这家公司的知识和流程。规定以外的操作会被挡下。",
-      "methodLead": "先看现场，再谈工具。",
-      "s1t": "盘点",
-      "s1b": "梳理数据、流程与系统现况，找出靠人在撑的地方。",
-      "s2t": "诊断",
-      "s2b": "把可以交给系统的事，依影响、成本与风险排序。",
-      "s3t": "路径",
-      "s3b": "写明第一步和后面的顺序。时程给粗估。",
-      "casesLead": "这三套现在还在跑。它们是用另一个名字交付的。写在这里，是因为做法相同。",
-      "c1t": "洁森工坊 DCare",
-      "c1b": "家电维修连锁。客诉进来，一分钟内相关的人都知道。送修到取件是同一套纪录。五万多张旧工单，原本散在纸本和旧系统。",
-      "c2t": "利居百货 Rikyu",
-      "c2b": "仓储批发，2 个据点、4 条产品线。批货、摊商、摊位、排班，加上每天的营收摘要。",
-      "c3t": "MotorMart",
-      "c3b": "机车维修和新车销售。一台车从卖出、估价到回厂，在同一套纪录里。",
-      "p1name": "朱宜振",
-      "p1a": "台湾第一个让吴恩达投资的新创的共同创办人。那家公司是 IrisGo。",
-      "p1b": "成功大学化学系、EMBA。",
-      "p2name": "BeJo",
-      "p2role": "AI 经营转型顾问，台北",
-      "p2a": "二十余年产品与系统。前互联网公司资深产品人。范围是经营诊断、系统设计，到上线之后还在跑。合作的企业在海外和两岸，从新创到上市。",
-      "p2b": "产品经历从嵌入式、网通、系统架构，到云端、物联网和 AI。",
-      "linkLi": "LinkedIn",
-      "linkAia": "AIA 讲者",
-      "talkA": "30 分钟，线上。先看现场。",
-      "talkB": "预约还没接上。",
-      "footer": "这一页是稿。ssxelerator.com 目前仍是另一个版本。"
-    },
-    "en": {
-      "title": "South Star Xelerator",
-      "servicesLabel": "Services",
-      "methodLabel": "Method",
-      "casesLabel": "Cases",
-      "advisorsLabel": "Advisors",
-      "talkLabel": "Talk",
-      "name": "South Star Xelerator",
-      "hero1": "AI transformation, carried through until it is still running on site.",
-      "hero2": "From operating diagnosis and system design through to go-live. The system stays on site and keeps running after go-live.",
-      "servicesLead": "Advisors stop at advice. After the ideas and the slides, putting it into practice is still left for you to figure out. Vendors stop at delivery. A system can pass acceptance and still not fit this company's judgment. We connect those two ends. From judging what should be done, to the system running on site.",
-      "o1t": "Data staff officer",
-      "o1b": "Ask about operating data in Chinese. The answer is charts and a one-paragraph summary. The person who asks can only look, and cannot change the data.",
-      "o2t": "Operating cockpit",
-      "o2b": "Tasks, delivery, and reporting back, in one place.",
-      "o3t": "Process automation",
-      "o3b": "One thing, from the start through to delivery. The rules are written in the open.",
-      "o4t": "Work environment",
-      "o4b": "First write what it can do and what it cannot do. Then connect this company's knowledge and processes. Actions outside the rules are blocked.",
-      "methodLead": "Look at the site first, then talk about tools.",
-      "s1t": "Stocktake",
-      "s1b": "Sort out the current data, processes, and systems, and find the places that depend on people to keep going.",
-      "s2t": "Diagnosis",
-      "s2b": "Rank what can be handed to a system by impact, cost, and risk.",
-      "s3t": "Path",
-      "s3b": "Write the first step and the order after it. The schedule is a rough estimate.",
-      "casesLead": "These three are still running. They were delivered under another name. They are written here because the method is the same.",
-      "c1t": "潔森工坊 DCare",
-      "c1b": "An appliance-repair chain. When a complaint comes in, the people concerned know within one minute. From sending for repair to pickup is the same record. More than fifty thousand old work orders, originally scattered across paper and an old system.",
-      "c2t": "利居百貨 Rikyu",
-      "c2b": "Warehouse wholesale, 2 sites and 4 product lines. Bulk goods, stall vendors, stalls, and shift schedules, plus a daily revenue summary.",
-      "c3t": "MotorMart",
-      "c3b": "Motorcycle repair and new-motorcycle sales. One vehicle, from sale and an estimate to coming back to the shop, is in the same record.",
-      "p1name": "朱宜振",
-      "p1a": "Co-founder of the first startup in Taiwan that Andrew Ng invested in. That company is IrisGo.",
-      "p1b": "Department of Chemistry, National Cheng Kung University; EMBA.",
-      "p2name": "BeJo",
-      "p2role": "AI operating-transformation advisor, Taipei",
-      "p2a": "More than twenty years in product and systems. Formerly a senior product person at an internet company. The scope runs from operating diagnosis and system design to what is still running after go-live. The companies worked with are overseas and on both sides of the Strait, from startups to listed companies.",
-      "p2b": "Product experience from embedded systems, networking, and system architecture, through to the cloud, the Internet of Things, and AI.",
-      "linkLi": "LinkedIn",
-      "linkAia": "AIA speaker",
-      "talkA": "30 minutes, online. Look at the site first.",
-      "talkB": "Booking is not connected yet.",
-      "footer": "This page is a draft. ssxelerator.com is still another version."
-    },
-    "ja": {
-      "title": "南星創速器",
-      "servicesLabel": "サービス",
-      "methodLabel": "進め方",
-      "casesLabel": "事例",
-      "advisorsLabel": "顧問",
-      "talkLabel": "面談",
-      "name": "南星創速器",
-      "hero1": "AI変革を、現場でまだ動いているところまでやる。",
-      "hero2": "経営診断、システム設計から稼働開始まで。システムは現場に残り、稼働開始のあとも動き続ける。",
-      "servicesLead": "顧問は助言で止まる。考え方とスライドのあと、現場に落とすところは自分で探ることになる。ベンダーは納品で止まる。システムは検収されても、この会社の判断に合うとは限らない。私たちはその両端をつなぐ。何をすべきかの判断から、システムが現場で動くまで。",
-      "o1t": "データ参謀",
-      "o1b": "経営データを中国語で問う。答えは図表と一段の要約。問う人は見るだけで、データは変えられない。",
-      "o2t": "経営コックピット",
-      "o2b": "タスク、納品、報告を同じ場所に置く。",
-      "o3t": "プロセス自動化",
-      "o3b": "一つのことを、始まりから納品までやる。ルールは見えるところに書く。",
-      "o4t": "作業環境",
-      "o4b": "先に、何ができて、何ができないかを書く。それから、この会社の知識とプロセスにつなぐ。定めの外の操作は止められる。",
-      "methodLead": "先に現場を見て、それからツールの話をする。",
-      "s1t": "棚卸し",
-      "s1b": "データ、プロセス、システムの現状を整理し、人が支えなければ持たないところを見つける。",
-      "s2t": "診断",
-      "s2b": "システムに渡せることを、影響、費用、リスクで並べる。",
-      "s3t": "道筋",
-      "s3b": "最初の一歩と、そのあとの順番を書く。日程は概算で示す。",
-      "casesLead": "この三つは今も動いている。別の名前で納品された。ここに書くのは、やり方が同じだからだ。",
-      "c1t": "潔森工坊 DCare",
-      "c1b": "家電修理のチェーン。苦情が入ると、一分以内に関係者が知る。修理に出してから受け取りまでが同じ記録。五万枚を超える古い作業票は、もともと紙と旧システムに散らばっていた。",
-      "c2t": "利居百貨 Rikyu",
-      "c2b": "倉庫卸売。拠点は2つ、製品ラインは4つ。卸の品、露店商、露店の場所、シフトに、毎日の売上要約。",
-      "c3t": "MotorMart",
-      "c3b": "バイクの修理と新しいバイクの販売。一台が、販売と見積もりから店に戻るまで、同じ記録の中にある。",
-      "p1name": "朱宜振",
-      "p1a": "台湾で初めて呉恩達が投資したスタートアップの共同創業者。その会社は IrisGo。",
-      "p1b": "国立成功大学化学系、EMBA。",
-      "p2name": "BeJo",
-      "p2role": "AI経営変革の顧問、台北",
-      "p2a": "製品とシステムに二十余年。前はインターネット企業の上級製品担当。範囲は経営診断、システム設計から、稼働のあとも動いているところまで。一緒に仕事をした企業は海外と両岸にあり、スタートアップから上場企業まで。",
-      "p2b": "製品の経歴は、組み込み、ネットワーク通信、システムアーキテクチャから、クラウド、モノのインターネット、AIまで。",
-      "linkLi": "LinkedIn",
-      "linkAia": "AIA講演者",
-      "talkA": "30分、オンライン。先に現場を見る。",
-      "talkB": "予約はまだつながっていない。",
-      "footer": "このページは稿。ssxelerator.com は今も別の版。"
-    }
-  }
-  </script>
-  <script>
-    var lang = "zh-Hant";
-    var copy = JSON.parse(document.getElementById("copy").textContent);
-
-    function apply(next) {
-      lang = next;
-      var pack = copy[lang];
-      document.documentElement.lang = lang;
-      document.title = pack.title;
-      var nodes = document.querySelectorAll("[data-k]");
-      for (var i = 0; i < nodes.length; i++) {
-        nodes[i].textContent = pack[nodes[i].getAttribute("data-k")];
-      }
-      var buttons = document.querySelectorAll(".langs button");
-      for (var j = 0; j < buttons.length; j++) {
-        buttons[j].setAttribute("aria-pressed", buttons[j].getAttribute("data-lang") === lang ? "true" : "false");
-      }
-    }
-
-    document.querySelector(".langs").addEventListener("click", function (event) {
-      var button = event.target.closest("button");
-      if (!button || !button.hasAttribute("data-lang")) {
-        return;
-      }
-      apply(button.getAttribute("data-lang"));
-    });
-
-    apply(lang);
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>
