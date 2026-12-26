@@ -139,8 +139,35 @@ main {
   align-items: center;
 }
 
-.services { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
 .cases-page { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+
+.advisors {
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.person + .person { margin-top: 2.25rem; }
+
+.name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.name-line h2,
+.name-line .links { margin: 0; }
 
 .copy,
 .offers,
@@ -200,28 +227,34 @@ html[lang="en"] .home h1 { letter-spacing: 0.02em; }
   gap: 1.2rem;
 }
 
-.offer,
+.copy .offers { margin-top: 1.4rem; }
+
 .case {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
   gap: 0.7rem 0.85rem;
   align-items: center;
   min-width: 0;
 }
 
-.mark {
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-}
-
 .fig { margin: 0; }
 
-.illu {
+.scene {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
+
+.portrait {
+  display: block;
+  width: 12.5rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.portrait-bejo { width: 10rem; }
 
 .offer h2,
 .case h2,
@@ -275,7 +308,8 @@ footer p {
 @media (max-width: 52rem) {
   .home,
   .split,
-  .cases-page { grid-template-columns: minmax(0, 1fr); }
+  .cases-page,
+  .person { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 40rem) {
@@ -300,16 +334,10 @@ footer p {
 
   html[lang="en"] h1,
   html[lang="en"] .home h1 { letter-spacing: 0.01em; }
+
+  .case { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 22rem) {
-  .offer,
-  .case { grid-template-columns: 3.25rem minmax(0, 1fr); }
-
-  .mark {
-    width: 3.25rem;
-    height: 3.25rem;
-  }
-
   .wordmark { width: 9rem; }
 }

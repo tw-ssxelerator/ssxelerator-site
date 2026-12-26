@@ -45,17 +45,13 @@
       talkA: "30 分鐘，線上。先看現場。",
       talkB: "預約還沒接上。",
       footer: "這一頁是稿。ssxelerator.com 目前仍是另一個版本。",
-      altHome: "星、折角與一條細線",
-      altMethod: "折角排成一路，末端一顆星",
-      altAdvisors: "兩顆星與一條細線",
-      altTalk: "一顆星、一道折角與一條細線",
-      altO1: "兩道折角與一條細線",
-      altO2: "星與一條細線",
-      altO3: "三道折角與一條細線",
-      altO4: "細線圍住一顆星",
-      altC1: "星中間一道細線",
-      altC2: "兩列折角與一條細線",
-      altC3: "一道折角與一顆星"
+      altHome: "一張桌子、一本筆記本、一杯飲料",
+      altServices: "一塊空白的板，邊上有橘色標籤",
+      altMethod: "一條空的廠房走道",
+      altTalk: "兩張空椅子和一台螢幕空白的筆電",
+      altC1: "一臺打開的洗衣機和工具",
+      altC2: "倉庫裡的紙箱",
+      altC3: "一臺沒有商標的機車"
     },
     "zh-Hans": {
       title: "南星创速器",
@@ -102,17 +98,13 @@
       talkA: "30 分钟，线上。先看现场。",
       talkB: "预约还没接上。",
       footer: "这一页是稿。ssxelerator.com 目前仍是另一个版本。",
-      altHome: "星、折角与一条细线",
-      altMethod: "折角排成一路，末端一颗星",
-      altAdvisors: "两颗星与一条细线",
-      altTalk: "一颗星、一道折角与一条细线",
-      altO1: "两道折角与一条细线",
-      altO2: "星与一条细线",
-      altO3: "三道折角与一条细线",
-      altO4: "细线围住一颗星",
-      altC1: "星中间一道细线",
-      altC2: "两列折角与一条细线",
-      altC3: "一道折角与一颗星"
+      altHome: "一张桌子、一本笔记本、一杯饮料",
+      altServices: "一块空白的板，边上有橘色标签",
+      altMethod: "一条空的厂房走道",
+      altTalk: "两张空椅子和一台屏幕空白的笔电",
+      altC1: "一台打开的洗衣机和工具",
+      altC2: "仓库里的纸箱",
+      altC3: "一台没有商标的机车"
     },
     "en": {
       title: "South Star Xelerator",
@@ -159,17 +151,13 @@
       talkA: "30 minutes, online. Look at the site first.",
       talkB: "Booking is not connected yet.",
       footer: "This page is a draft. ssxelerator.com is still another version.",
-      altHome: "A star, chevrons, and a thin rule",
-      altMethod: "Chevrons in a line, and a star at the end",
-      altAdvisors: "Two stars and a thin rule",
-      altTalk: "A star, one chevron, and a thin rule",
-      altO1: "Two chevrons and a thin rule",
-      altO2: "A star and a thin rule",
-      altO3: "Three chevrons and a thin rule",
-      altO4: "Thin rules around a star",
-      altC1: "A star with a thin rule across it",
-      altC2: "Two columns of chevrons and a thin rule",
-      altC3: "One chevron and a star"
+      altHome: "A table, a notebook, and a drink.",
+      altServices: "A blank board, with an orange label at the edge.",
+      altMethod: "An empty factory corridor.",
+      altTalk: "Two empty chairs and a laptop with a blank screen.",
+      altC1: "An open washing machine and tools.",
+      altC2: "Cardboard boxes in a warehouse.",
+      altC3: "A motorcycle with no trademark."
     },
     "ja": {
       title: "南星創速器",
@@ -216,17 +204,13 @@
       talkA: "30分、オンライン。先に現場を見る。",
       talkB: "予約はまだつながっていない。",
       footer: "このページは稿。ssxelerator.com は今も別の版。",
-      altHome: "星、折線、細い線",
-      altMethod: "折線が一路に並び、先に星",
-      altAdvisors: "二つの星と細い線",
-      altTalk: "星、折線一つ、細い線",
-      altO1: "二つの折線と細い線",
-      altO2: "星と細い線",
-      altO3: "三つの折線と細い線",
-      altO4: "細い線に囲まれた星",
-      altC1: "星を横切る細い線",
-      altC2: "二列の折線と細い線",
-      altC3: "折線一つと星"
+      altHome: "テーブルとノートと一杯の飲み物。",
+      altServices: "空白の板と、端のオレンジの札。",
+      altMethod: "空の工場の通路。",
+      altTalk: "空の椅子が二つと、画面が空白のノートパソコン。",
+      altC1: "開いた洗濯機と工具。",
+      altC2: "倉庫の中の段ボール箱。",
+      altC3: "商標のないバイク。"
     }
   };
 
@@ -262,9 +246,13 @@
       node = nodes[i];
       key = node.getAttribute("data-alt");
       if (!Object.prototype.hasOwnProperty.call(pack, key)) continue;
-      node.setAttribute("aria-label", pack[key]);
-      title = node.querySelector("title");
-      if (title) title.textContent = pack[key];
+      if (node.tagName === "IMG") {
+        node.alt = pack[key];
+      } else {
+        node.setAttribute("aria-label", pack[key]);
+        title = node.querySelector("title");
+        if (title) title.textContent = pack[key];
+      }
     }
     buttons = document.querySelectorAll(".langs button");
     for (i = 0; i < buttons.length; i++) {
