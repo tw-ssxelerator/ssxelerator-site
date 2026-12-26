@@ -150,9 +150,12 @@ main {
 
 .person {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.25rem 2.5rem;
+  grid-template-columns: minmax(0, 28rem) 14.5rem;
+  gap: 1rem 1.75rem;
   align-items: center;
+  justify-content: start;
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -249,12 +252,10 @@ html[lang="en"] .home h1 { letter-spacing: 0.02em; }
 
 .portrait {
   display: block;
-  width: 12.5rem;
+  width: 100%;
   max-width: 100%;
   height: auto;
 }
-
-.portrait-bejo { width: 10rem; }
 
 .offer h2,
 .case h2,
@@ -308,8 +309,14 @@ footer p {
 @media (max-width: 52rem) {
   .home,
   .split,
-  .cases-page,
-  .person { grid-template-columns: minmax(0, 1fr); }
+  .cases-page { grid-template-columns: minmax(0, 1fr); }
+
+  .person {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .person .portrait { width: min(14.5rem, 100%); }
 }
 
 @media (max-width: 40rem) {
