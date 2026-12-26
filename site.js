@@ -170,8 +170,11 @@
       altC1: "一臺打開的洗衣機和工具",
       altC2: "倉庫裡的紙箱",
       altC3: "一臺沒有商標的機車",
-      heroMatrix: "assets/photos/hero-matrix-zh.png",
-      altHero: "黑底像素畫。空的紅色躺椅，綠線插進頭枕。字是：功夫可以下載。責任不行。誰坐在椅子上？"
+      heroDown: "功夫可以下載。",
+      heroCost: "責任不行。",
+      heroAsk: "誰坐在椅子上？",
+      heroLeg1: "能下載的",
+      heroLeg2: "付代價的"
     },
     "zh-Hans": {
       title: "南星创速器",
@@ -343,8 +346,11 @@
       altC1: "一台打开的洗衣机和工具",
       altC2: "仓库里的纸箱",
       altC3: "一台没有商标的机车",
-      heroMatrix: "assets/photos/hero-matrix-zh.png",
-      altHero: "黑底像素画。空的红色躺椅，绿线插进头枕。字是：功夫可以下载。责任不行。谁坐在椅子上？"
+      heroDown: "功夫可以下载。",
+      heroCost: "责任不行。",
+      heroAsk: "谁坐在椅子上？",
+      heroLeg1: "能下载的",
+      heroLeg2: "付代价的"
     },
     "en": {
       title: "South Star Xelerator",
@@ -516,8 +522,11 @@
       altC1: "An open washing machine and tools.",
       altC2: "Cardboard boxes in a warehouse.",
       altC3: "A motorcycle with no trademark.",
-      heroMatrix: "assets/photos/hero-matrix-en.png",
-      altHero: "Pixel art on black. An empty red chair with a green line into the headrest. The words: You can download kung fu. You can't download accountability. Who is in the chair?"
+      heroDown: "You can download kung fu.",
+      heroCost: "You can't download accountability.",
+      heroAsk: "Who is in the chair?",
+      heroLeg1: "Downloads",
+      heroLeg2: "Pays"
     },
     "ja": {
       title: "南星創速器",
@@ -689,8 +698,11 @@
       altC1: "開いた洗濯機と工具。",
       altC2: "倉庫の中の段ボール箱。",
       altC3: "商標のないバイク。",
-      heroMatrix: "assets/photos/hero-matrix-en.png",
-      altHero: "黒地のピクセル画。空の赤い椅子に、緑の線が頭の位置へ入っている。英語の文字は、You can download kung fu. You can't download accountability. Who is in the chair?"
+      heroDown: "功夫はダウンロードできる。",
+      heroCost: "責任はできない。",
+      heroAsk: "誰が椅子にいるか。",
+      heroLeg1: "ダウンロードできる",
+      heroLeg2: "代償"
     }
   };
 
@@ -736,12 +748,6 @@
         title = node.querySelector("title");
         if (title) title.textContent = pack[key];
       }
-    }
-    nodes = document.querySelectorAll("img[data-src]");
-    for (i = 0; i < nodes.length; i++) {
-      node = nodes[i];
-      key = node.getAttribute("data-src");
-      if (Object.prototype.hasOwnProperty.call(pack, key)) node.src = pack[key];
     }
     buttons = document.querySelectorAll(".langs button");
     for (i = 0; i < buttons.length; i++) {
