@@ -360,3 +360,8 @@ footer p {
 .essay p { margin: 0.75rem 0 0; }
 .essay ol, .essay ul { margin: 0.55rem 0 0; padding-left: 1.25rem; }
 .essay li + li { margin-top: 0.45rem; }
+.view-list { width: min(40rem, 100%); margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.view-list li + li { margin-top: 2rem; }
+.view-list h2 { margin: 0.2rem 0 0; font-size: 1.35rem; font-weight: 500; }
+.view-list a { color: inherit; text-decoration: none; }
+.view-list a:hover { color: #F26721; }
