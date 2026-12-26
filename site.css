@@ -370,6 +370,36 @@ footer p {
 .essay p { margin: 0.75rem 0 0; }
 .essay ol, .essay ul { margin: 0.55rem 0 0; padding-left: 1.25rem; }
 .essay li + li { margin-top: 0.45rem; }
+.essay .hero { width: 100%; height: auto; display: block; margin-top: 1.15rem; border-radius: 0; }
+.essay table { width: 100%; border-collapse: collapse; font: inherit; }
+.essay th,
+.essay td { border: 1px solid #e6e6e6; padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+.essay .table-scroll { overflow-x: auto; margin-top: 0.75rem; min-width: 0; }
+.essay .sheet { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.essay .sheet > * { border: 1px solid #e6e6e6; padding: 0.55rem 0.6rem; min-width: 0; }
+.essay .sheet > .mid { border-color: #F26721; }
+.essay .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.essay .quad > * { border: 1px solid #e6e6e6; padding: 0.55rem 0.6rem; min-width: 0; }
+.essay .axes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  align-items: stretch;
+}
+.essay .axes > [data-k="axAcross"] { grid-column: 2 / 4; grid-row: 1; font-weight: 500; text-align: center; }
+.essay .axes > [data-k="axUndo"] { grid-column: 2; grid-row: 2; font-weight: 500; }
+.essay .axes > [data-k="axKeep"] { grid-column: 3; grid-row: 2; font-weight: 500; }
+.essay .axes > [data-k="axDigital"] { grid-column: 1; grid-row: 3; align-self: center; font-weight: 500; }
+.essay .axes > .quad {
+  grid-column: 2 / 4;
+  grid-row: 3 / 5;
+  margin-top: 0;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+.essay .axes > [data-k="axPerson"] { grid-column: 1; grid-row: 4; align-self: center; font-weight: 500; }
+.essay .tick { display: none; }
 .view-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -403,4 +433,25 @@ footer p {
 .view-card p:last-child { margin: 0.55rem 0 1rem; }
 @media (max-width: 700px) {
   .view-grid { grid-template-columns: minmax(0, 1fr); }
+  .essay .sheet { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .essay .axes { display: block; }
+  .essay .axes > [data-k="axUndo"],
+  .essay .axes > [data-k="axKeep"],
+  .essay .axes > [data-k="axDigital"],
+  .essay .axes > [data-k="axPerson"] { display: none; }
+  .essay .axes > [data-k="axAcross"] { margin-bottom: 0.35rem; }
+  .essay .axes > .quad {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    margin-top: 0.35rem;
+  }
+  .essay .tick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
 }
