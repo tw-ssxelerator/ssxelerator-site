@@ -85,8 +85,13 @@
 
           <div class="talk-form-card">
             <div class="talk-form-head">
-              <h2 id="talk-form-heading" data-k="talkFormTitle">填寫初談申請</h2>
+              <h2 id="talk-form-heading" data-k="talkFormTitlePreview">試填預約表單（預覽）</h2>
               <p class="talk-req-note" data-k="talkFormReqNote">* 為必填欄位</p>
+            </div>
+
+            <div id="talk-preview-banner" class="talk-preview-banner">
+              <p class="talk-preview-banner-title" data-k="talkPreviewBannerTitle">靜態預覽示意 · 不會實際送出</p>
+              <p class="talk-preview-banner-body" data-k="talkPreviewBannerBody">此表單目前僅供預覽與格式試填，尚未連接收件後端或行事曆；點擊下方按鈕只會在瀏覽器內檢查欄位，不會傳送資料，也不會成立預約。</p>
             </div>
 
             <form id="talk-form" class="talk-form" data-endpoint="" method="POST" novalidate aria-labelledby="talk-form-heading">
@@ -167,14 +172,14 @@
 
               <div class="talk-actions">
                 <button type="submit" class="talk-submit">
-                  <span data-k="talkSubmit">送出初談申請</span>
+                  <span class="talk-submit-label" data-k="talkSubmitPreview">檢查試填內容</span>
                   <span class="talk-submit-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
 
               <div id="talk-status" class="talk-status" hidden>
-                <p class="talk-status-title" data-k="talkPreviewTitle">預覽模式確認</p>
-                <p class="talk-status-body" data-k="talkPreviewBody">已收到你的表單格式檢查。目前此頁為靜態預覽版本，尚未接上正式收件後端；上線後將由顧問團隊直接回覆並安排 30 分鐘初談。</p>
+                <p class="talk-status-title" data-k="talkPreviewTitle">試填檢查完成（示範模式，未送出）</p>
+                <p class="talk-status-body" data-k="talkPreviewBody">這只是瀏覽器端的前端欄位檢查示範。沒有任何資料被傳送，也沒有建立預約或通知顧問團隊；正式預約窗口將於後續上線時啟用。</p>
               </div>
             </form>
           </div>
