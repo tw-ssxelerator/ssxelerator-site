@@ -266,7 +266,6 @@ html[lang="en"] .home h1 { letter-spacing: 0.02em; }
 
 .offer h2,
 .case h2,
-.steps h2,
 article h2 {
   margin: 1.15rem 0 0;
   font-size: 1rem;
@@ -276,15 +275,48 @@ article h2 {
 }
 
 .offer h2,
-.case h2,
-.steps h2 { margin-top: 0; }
+.case h2 { margin-top: 0; }
 
 .offer p,
 .case p,
-.steps p,
 article p { margin: 0.2rem 0 0; }
 
-.steps li + li { margin-top: 0.95rem; }
+.method-lead {
+  margin-top: 1.05rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #F26721;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1a1a1a;
+  text-wrap: pretty;
+}
+
+.steps {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e6e6e6;
+}
+
+.steps h2 {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: #F26721;
+}
+
+.steps p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #1a1a1a;
+  text-wrap: pretty;
+}
+
+.steps li + li { margin-top: 1.05rem; }
 
 .links {
   display: flex;
