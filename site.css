@@ -1125,3 +1125,811 @@ html[lang="en"] .essay.stack h1 {
 .essay.stack .stack-uniform a:hover {
   color: #F26721;
 }
+
+/* Services page (scoped strictly to .services-page) */
+.services-page {
+  width: 100%;
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+
+.services-page h1,
+.services-page h2,
+.services-page h3,
+.services-page h4,
+.services-page p,
+.services-page li {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.services-page .svc-hero {
+  padding-bottom: 2.75rem;
+}
+
+.services-page .svc-kicker-row {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.services-page .svc-eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: #F26721;
+}
+
+.services-page .svc-hero h1 {
+  margin: 1.5rem 0 0;
+  max-width: 58rem;
+  font-size: clamp(1.65rem, 1.15rem + 1.5vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+html[lang="en"] .services-page .svc-hero h1 {
+  max-width: 44rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.services-page .svc-hero-sub {
+  margin: 1.35rem 0 0;
+  max-width: 44rem;
+  padding-left: 1rem;
+  border-left: 2px solid #F26721;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.services-page .svc-section {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+.services-page .svc-section:last-child {
+  padding-bottom: 1rem;
+}
+
+.services-page .svc-sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 0.75rem 2.5rem;
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
+
+.services-page .svc-sec-head h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+html[lang="en"] .services-page .svc-sec-head h2 {
+  letter-spacing: -0.01em;
+}
+
+.services-page .svc-sec-lead {
+  margin: 0;
+  font-size: 0.975rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Section 2: Two Integrated Service Lines */
+.services-page .svc-line-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.services-page .svc-line-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.75rem 1.75rem 1.6rem;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-top: 3px solid #1a1a1a;
+}
+
+.services-page .svc-line-card--primary {
+  border-top-color: #F26721;
+}
+
+.services-page .svc-line-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.services-page .svc-line-num {
+  flex: none;
+  font-size: clamp(2.35rem, 1.85rem + 1.35vw, 3.1rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+}
+
+.services-page .svc-line-num--accent {
+  color: #F26721;
+}
+
+.services-page .svc-line-titles {
+  min-width: 0;
+}
+
+.services-page .svc-line-en {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #F26721;
+}
+
+.services-page .svc-line-titles h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+html[lang="ja"] .services-page .svc-line-titles h3 {
+  font-size: 1.125rem;
+}
+
+.services-page .svc-line-lead {
+  margin: 1.15rem 0 0;
+  font-size: 0.975rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.services-page .svc-entry-offer {
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.3rem;
+  border: 1px solid #1a1a1a;
+  border-left: 3px solid #F26721;
+  background: #ffffff;
+}
+
+.services-page .svc-entry-kicker {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #F26721;
+}
+
+.services-page .svc-entry-kicker::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: #F26721;
+  flex: none;
+}
+
+.services-page .svc-entry-offer h4 {
+  margin: 0.45rem 0 0;
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.services-page .svc-entry-lead {
+  margin: 0.45rem 0 0;
+  font-size: 0.9125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.services-page .svc-deliv-label {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e6e6e6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.services-page .svc-deliverables {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.services-page .svc-deliverables li {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: baseline;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.services-page .svc-deliv-no {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #F26721;
+}
+
+.services-page .svc-ppp-wrap {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.services-page .svc-ppp {
+  margin: 0;
+  padding: 1.15rem 0 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.services-page .svc-ppp li {
+  padding-left: 0.55rem;
+  border-left: 2px solid #e6e6e6;
+  min-width: 0;
+}
+
+.services-page .svc-ppp li:first-child {
+  border-left-color: #F26721;
+}
+
+.services-page .svc-ppp-title {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.services-page .svc-ppp-desc {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.785rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.services-page .svc-workshops {
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+}
+
+.services-page .svc-workshops li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.services-page .svc-workshops li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.services-page .svc-ws-no {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #F26721;
+}
+
+.services-page .svc-ws-body {
+  min-width: 0;
+}
+
+.services-page .svc-ws-body h4 {
+  margin: 0;
+  font-size: 1.025rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+html[lang="ja"] .services-page .svc-ws-body h4 {
+  font-size: 0.95rem;
+}
+
+.services-page .svc-ws-body p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9125rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.services-page .svc-card-foot {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.services-page .svc-card-foot .svc-inline-link {
+  display: inline-flex;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid #e6e6e6;
+}
+
+.services-page .svc-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  color: #1a1a1a;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.services-page .svc-inline-link:hover {
+  color: #F26721;
+}
+
+.services-page .svc-arrow {
+  color: #F26721;
+  font-weight: 700;
+}
+
+/* Section 3: Post-Diagnostic Tailored Delivery */
+.services-page .svc-scenarios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0.95rem;
+}
+
+.services-page .svc-scenario {
+  min-width: 0;
+  padding: 1.45rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-top: 2px solid #1a1a1a;
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: subgrid;
+}
+
+.services-page .svc-scenario-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.services-page .svc-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.services-page .svc-scenario-idx {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #1a1a1a;
+}
+
+.services-page .svc-scenario h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.services-page .svc-scenario-desc {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.services-page .svc-scenario-out {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e6e6e6;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.services-page .svc-scenario-out::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  background: #F26721;
+  flex: none;
+  transform: translateY(-0.08em);
+}
+
+.services-page .svc-crosslink {
+  margin-top: 1.35rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid #e6e6e6;
+  border-left: 3px solid #1a1a1a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+}
+
+.services-page .svc-crosslink p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Section 4: Delivery Safety Foundation */
+.services-page .svc-safety-frame {
+  border: 1px solid #1a1a1a;
+  background: #ffffff;
+}
+
+.services-page .svc-layers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.services-page .svc-layer {
+  min-width: 0;
+  padding: 1.5rem 1.35rem 1.65rem;
+  border-right: 1px solid #e6e6e6;
+  display: flex;
+  flex-direction: column;
+}
+
+.services-page .svc-layer:last-child {
+  border-right: 0;
+}
+
+.services-page .svc-layer--guard {
+  border-top: 3px solid #F26721;
+  margin-top: -1px;
+}
+
+.services-page .svc-layer-rail {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 1.25rem;
+}
+
+.services-page .svc-layer-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.services-page .svc-layer-no--guard {
+  background: #F26721;
+}
+
+.services-page .svc-layer-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2px;
+  background: #1a1a1a;
+  margin-left: 0.65rem;
+  margin-right: -0.65rem;
+}
+
+.services-page .svc-layer-track::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 2px solid #1a1a1a;
+  border-right: 2px solid #1a1a1a;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.services-page .svc-layer-track--accent {
+  background: #F26721;
+}
+
+.services-page .svc-layer-track--accent::after {
+  border-color: #F26721;
+}
+
+.services-page .svc-layer-body h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.services-page .svc-layer--guard .svc-layer-body h3 {
+  color: #F26721;
+}
+
+.services-page .svc-layer-body p {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Section 5: Why SSX + Bottom CTA */
+.services-page .svc-pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.services-page .svc-pillar {
+  min-width: 0;
+  padding-top: 1.1rem;
+  border-top: 2px solid #1a1a1a;
+}
+
+.services-page .svc-pillar-no {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #F26721;
+}
+
+.services-page .svc-pillar h3 {
+  margin: 0.55rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.services-page .svc-pillar p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.services-page .svc-cta {
+  margin-top: 3.5rem;
+  padding: 2rem 0;
+  border-top: 2px solid #1a1a1a;
+  border-bottom: 1px solid #e6e6e6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.services-page .svc-cta-lead {
+  flex: 1 1 20rem;
+  margin: 0;
+  font-size: 1.075rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.services-page .svc-cta-actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.services-page .svc-btn-primary,
+.services-page .svc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  border: 1px solid #1a1a1a;
+}
+
+.services-page .svc-btn-primary {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.services-page .svc-btn-primary:hover {
+  background: #F26721;
+  border-color: #F26721;
+}
+
+.services-page .svc-btn-secondary {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.services-page .svc-btn-secondary:hover {
+  border-color: #F26721;
+  color: #F26721;
+}
+
+@media (max-width: 60rem) {
+  .services-page .svc-sec-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .services-page .svc-line-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-page .svc-scenarios {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .services-page .svc-scenario {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .services-page .svc-layers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-page .svc-layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+    padding: 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid #e6e6e6;
+  }
+
+  .services-page .svc-layer:last-child {
+    border-bottom: 0;
+  }
+
+  .services-page .svc-layer--guard {
+    border-top: 0;
+    margin-top: 0;
+    border-left: 3px solid #F26721;
+  }
+
+  .services-page .svc-layer-rail {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0;
+    height: 100%;
+  }
+
+  .services-page .svc-layer-track {
+    width: 2px;
+    height: auto;
+    min-height: 1.75rem;
+    margin: 0.45rem 0 -1.25rem;
+  }
+
+  .services-page .svc-layer-track::after {
+    display: none;
+  }
+
+  .services-page .svc-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .services-page {
+    margin-top: 0.75rem;
+  }
+
+  .services-page .svc-hero {
+    padding-bottom: 2rem;
+  }
+
+  .services-page .svc-section {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .services-page .svc-line-card {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .services-page .svc-entry-offer {
+    padding: 1rem 1.05rem;
+  }
+
+  .services-page .svc-ppp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .services-page .svc-scenario {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .services-page .svc-crosslink {
+    padding: 0.75rem 1.05rem;
+  }
+
+  .services-page .svc-pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .services-page .svc-cta {
+    margin-top: 2.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .services-page .svc-cta-actions {
+    width: 100%;
+  }
+
+  .services-page .svc-btn-primary,
+  .services-page .svc-btn-secondary {
+    flex: 1 1 10rem;
+  }
+}

@@ -6,7 +6,7 @@
   <title>南星創速器</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -34,36 +34,262 @@
       </div>
     </header>
     <main>
-      <div class="services">
-        <div class="copy">
-          <h1 data-k="servicesLabel">服務</h1>
-          <ul class="beats">
-            <li data-k="beat1">顧問止於建議。</li>
-            <li data-k="beat2">廠商止於交付。</li>
-            <li data-k="beat3">我們接起這兩端。</li>
+      <div class="services-page">
+        <section class="svc-hero">
+          <div class="svc-kicker-row">
+            <p class="svc-eyebrow" data-k="servicesLabel">服務</p>
+          </div>
+          <h1 data-k="svcHeroTitle">顧問止於建議。廠商止於交付。我們接起這兩端。</h1>
+          <p class="svc-hero-sub" data-k="svcHeroSub">從策略診斷、經營層對齊到系統安全落地，由資深顧問親自帶隊。</p>
+        </section>
+
+        <section class="svc-section svc-lines">
+          <div class="svc-sec-head">
+            <h2 data-k="svcLinesTitle">兩條核心服務線</h2>
+            <p class="svc-sec-lead" data-k="svcLinesLead">顧問與賦能並行——先判斷方向、對齊經營團隊，再進入系統建置。</p>
+          </div>
+          <div class="svc-line-grid">
+            <article class="svc-line-card svc-line-card--primary">
+              <div class="svc-line-head">
+                <span class="svc-line-num svc-line-num--accent" aria-hidden="true">01</span>
+                <div class="svc-line-titles">
+                  <p class="svc-line-en" data-k="svcLine1En">AI Advisory &amp; Diagnostic</p>
+                  <h3 data-k="svcLine1Title">企業 AI 轉型顧問與診斷</h3>
+                </div>
+              </div>
+              <p class="svc-line-lead" data-k="svcLine1Lead">先判斷，再落地。不套模板，從你的數據、流程與經營判斷出發。</p>
+
+              <div class="svc-entry-offer">
+                <p class="svc-entry-kicker" data-k="svcDiagBadge">入口方案</p>
+                <h4 data-k="svcDiagTitle">兩週企業 AI 轉型診斷</h4>
+                <p class="svc-entry-lead" data-k="svcDiagLead">兩週內盤點經營現場，定位最該先做、且能於短期落地的關鍵一步。</p>
+                <p class="svc-deliv-label" data-k="svcDiagDelivLabel">五項具體交付</p>
+                <ol class="svc-deliverables" role="list">
+                  <li><span class="svc-deliv-no" aria-hidden="true">01</span><span data-k="svcDiag1">數據與流程現況盤點</span></li>
+                  <li><span class="svc-deliv-no" aria-hidden="true">02</span><span data-k="svcDiag2">AI 機會地圖：依影響、成本與風險排序的 3–5 個切入點</span></li>
+                  <li><span class="svc-deliv-no" aria-hidden="true">03</span><span data-k="svcDiag3">優先順位路徑圖：第一步與後續順序</span></li>
+                  <li><span class="svc-deliv-no" aria-hidden="true">04</span><span data-k="svcDiag4">粗估時程與預算區間</span></li>
+                  <li><span class="svc-deliv-no" aria-hidden="true">05</span><span data-k="svcDiag5">決策簡報，及一頁決策摘要</span></li>
+                </ol>
+              </div>
+
+              <div class="svc-ppp-wrap">
+                <ul class="svc-ppp" role="list">
+                  <li>
+                    <span class="svc-ppp-title" data-k="svcPpp1T">People</span>
+                    <span class="svc-ppp-desc" data-k="svcPpp1B">組織角色與權責分工</span>
+                  </li>
+                  <li>
+                    <span class="svc-ppp-title" data-k="svcPpp2T">Process</span>
+                    <span class="svc-ppp-desc" data-k="svcPpp2B">高重複流程重整與 SOP 化</span>
+                  </li>
+                  <li>
+                    <span class="svc-ppp-title" data-k="svcPpp3T">Platform</span>
+                    <span class="svc-ppp-desc" data-k="svcPpp3B">數據底座與 AI 作業環境</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="svc-line-card">
+              <div class="svc-line-head">
+                <span class="svc-line-num" aria-hidden="true">02</span>
+                <div class="svc-line-titles">
+                  <p class="svc-line-en" data-k="svcLine2En">Executive Alignment &amp; Workshops</p>
+                  <h3 data-k="svcLine2Title">經營層對齊與實戰工作坊</h3>
+                </div>
+              </div>
+              <p class="svc-line-lead" data-k="svcLine2Lead">讓董事會、高階主管與核心團隊對 AI 建立一致判斷，不再各說各話。</p>
+
+              <ol class="svc-workshops" role="list">
+                <li>
+                  <span class="svc-ws-no" aria-hidden="true">01</span>
+                  <div class="svc-ws-body">
+                    <h4 data-k="svcWs1T">經營層 AI 想像對齊工作坊（The Matrix 框架）</h4>
+                    <p data-k="svcWs1B">用情境框架盤點組織對 AI 的期待與邊界，釐清「該交給 AI 做」與「必須由人承擔」的責任。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="svc-ws-no" aria-hidden="true">02</span>
+                  <div class="svc-ws-body">
+                    <h4 data-k="svcWs2T">高階主管策略共識與投資排序</h4>
+                    <p data-k="svcWs2B">對齊業務優先順序、風險容忍度與短期驗證指標，避免流於口號或分散試點。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="svc-ws-no" aria-hidden="true">03</span>
+                  <div class="svc-ws-body">
+                    <h4 data-k="svcWs3T">導入前團隊實戰演練</h4>
+                    <p data-k="svcWs3B">針對實際業務場景進行動手演練，讓系統上線第一天就有內部承接能力。</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="svc-card-foot">
+                <a class="svc-inline-link" href="views.html">
+                  <span data-k="svcCard2Link">閱讀顧問觀點</span>
+                  <span class="svc-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="svc-section svc-delivery">
+          <div class="svc-sec-head">
+            <h2 data-k="svcDelivTitle">診斷之後，依場景量身交付</h2>
+            <p class="svc-sec-lead" data-k="svcDelivLead">無需此刻決定。診斷將釐清優先項目，再依現場客製。</p>
+          </div>
+          <ul class="svc-scenarios" role="list">
+            <li class="svc-scenario">
+              <div class="svc-scenario-top">
+                <svg class="svc-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="2" y1="11" x2="30" y2="11" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="14" y1="11" x2="14" y2="30" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="18" y="15" width="8" height="5" fill="#F26721"/>
+                  <line x1="6" y1="16" x2="10" y2="16" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="6" y1="21" x2="10" y2="21" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="18" y1="24" x2="26" y2="24" stroke="#1a1a1a" stroke-width="1.5"/>
+                </svg>
+                <span class="svc-scenario-idx" aria-hidden="true">01</span>
+              </div>
+              <h3 data-k="svcSc1T">經營駕駛艙（企業 OS）</h3>
+              <p class="svc-scenario-desc" data-k="svcSc1B">AI 員工的原生工作平台。任務指派、進度交付與成果回報放在同一處，讓經營團隊一眼看清現場狀態。</p>
+              <p class="svc-scenario-out" data-k="svcSc1Out">任務、交付與回報集中可視</p>
+            </li>
+            <li class="svc-scenario">
+              <div class="svc-scenario-top">
+                <svg class="svc-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                  <line x1="3" y1="27" x2="29" y2="27" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="5" y="17" width="4" height="10" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="12" y="11" width="4" height="16" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="19" y="6" width="4" height="21" fill="#F26721"/>
+                  <circle cx="25" cy="10" r="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="28" y1="13" x2="30" y2="15" stroke="#1a1a1a" stroke-width="1.5"/>
+                </svg>
+                <span class="svc-scenario-idx" aria-hidden="true">02</span>
+              </div>
+              <h3 data-k="svcSc2T">數據參謀（ChatBI）</h3>
+              <p class="svc-scenario-desc" data-k="svcSc2B">以自然語言查詢營運數據。問的人只能看、不能改資料，回答有依據、可追溯。</p>
+              <p class="svc-scenario-out" data-k="svcSc2Out">唯讀邊界，回答有依據可追溯</p>
+            </li>
+            <li class="svc-scenario">
+              <div class="svc-scenario-top">
+                <svg class="svc-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                  <rect x="2" y="12" width="8" height="8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="10" y1="16" x2="14" y2="16" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="14" y="5" width="8" height="8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <rect x="14" y="19" width="8" height="8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="12" y1="9" x2="14" y2="9" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="12" y1="23" x2="14" y2="23" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="12" y1="9" x2="12" y2="23" stroke="#1a1a1a" stroke-width="1.5"/>
+                  <line x1="22" y1="9" x2="25" y2="9" stroke="#F26721" stroke-width="1.5"/>
+                  <line x1="22" y1="23" x2="25" y2="23" stroke="#F26721" stroke-width="1.5"/>
+                  <line x1="25" y1="9" x2="25" y2="23" stroke="#F26721" stroke-width="1.5"/>
+                  <rect x="25" y="13" width="5" height="6" fill="#F26721"/>
+                </svg>
+                <span class="svc-scenario-idx" aria-hidden="true">03</span>
+              </div>
+              <h3 data-k="svcSc3T">虛擬員工與流程自動化</h3>
+              <p class="svc-scenario-desc" data-k="svcSc3B">處理來電、線上訊息、行政與跨部門重複作業，一件事從啟動做到交付。</p>
+              <p class="svc-scenario-out" data-k="svcSc3Out">跨部門重複作業端到端完成</p>
+            </li>
           </ul>
-          <ul class="offers">
-            <li class="offer">
-              <h2 data-k="o1t">數據參謀</h2>
-              <p data-k="o1b">問的人只能看，不能改資料。</p>
+          <div class="svc-crosslink">
+            <p data-k="svcStackPrompt">想了解底層技術與產品架構？</p>
+            <a class="svc-inline-link" href="stack.html">
+              <span data-k="svcStackLink">查看 AI stack</span>
+              <span class="svc-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="svc-section svc-safety">
+          <div class="svc-sec-head">
+            <h2 data-k="svcSafetyTitle">交付的安全底座</h2>
+            <p class="svc-sec-lead" data-k="svcSafetyLead">無論哪個場景，交付時都裝進同一套企業 Agent 作業環境——四層把關，放手讓 AI 做事，而不出事。</p>
+          </div>
+          <div class="svc-safety-frame">
+            <ol class="svc-layers" role="list">
+              <li class="svc-layer">
+                <div class="svc-layer-rail" aria-hidden="true">
+                  <span class="svc-layer-no">01</span>
+                  <span class="svc-layer-track"></span>
+                </div>
+                <div class="svc-layer-body">
+                  <h3 data-k="svcLayer1T">規範</h3>
+                  <p data-k="svcLayer1B">界定 AI 能做什麼、不能做什麼——規範先於功能。</p>
+                </div>
+              </li>
+              <li class="svc-layer">
+                <div class="svc-layer-rail" aria-hidden="true">
+                  <span class="svc-layer-no">02</span>
+                  <span class="svc-layer-track"></span>
+                </div>
+                <div class="svc-layer-body">
+                  <h3 data-k="svcLayer2T">知識</h3>
+                  <p data-k="svcLayer2B">把公司知識與術語整理給 AI，回答有依據、可追溯。</p>
+                </div>
+              </li>
+              <li class="svc-layer">
+                <div class="svc-layer-rail" aria-hidden="true">
+                  <span class="svc-layer-no">03</span>
+                  <span class="svc-layer-track svc-layer-track--accent"></span>
+                </div>
+                <div class="svc-layer-body">
+                  <h3 data-k="svcLayer3T">流程</h3>
+                  <p data-k="svcLayer3B">把 SOP 變成 AI 遵循的步驟，做法可複製、結果可預期。</p>
+                </div>
+              </li>
+              <li class="svc-layer svc-layer--guard">
+                <div class="svc-layer-rail" aria-hidden="true">
+                  <span class="svc-layer-no svc-layer-no--guard">04</span>
+                </div>
+                <div class="svc-layer-body">
+                  <h3 data-k="svcLayer4T">防護</h3>
+                  <p data-k="svcLayer4B">唯讀紅線、權限邊界、操作留痕——越界操作被硬性擋下。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="svc-section svc-why">
+          <div class="svc-sec-head">
+            <h2 data-k="svcWhyTitle">為什麼是南星</h2>
+          </div>
+          <ol class="svc-pillars" role="list">
+            <li class="svc-pillar">
+              <span class="svc-pillar-no" aria-hidden="true">01</span>
+              <h3 data-k="svcWhy1T">資深顧問親自帶案</h3>
+              <p data-k="svcWhy1B">每一案由資深顧問直接推進，不轉手給初階團隊。</p>
             </li>
-            <li class="offer">
-              <h2 data-k="o2t">經營駕駛艙</h2>
-              <p data-k="o2b">任務、交付、回報放在同一處。</p>
+            <li class="svc-pillar">
+              <span class="svc-pillar-no" aria-hidden="true">02</span>
+              <h3 data-k="svcWhy2T">從現場出發，不套模板</h3>
+              <p data-k="svcWhy2B">先看數據、流程與經營現實，再決定工具與順序。</p>
             </li>
-            <li class="offer">
-              <h2 data-k="o3t">流程自動化</h2>
-              <p data-k="o3b">一件事從開始做到交付。</p>
+            <li class="svc-pillar">
+              <span class="svc-pillar-no" aria-hidden="true">03</span>
+              <h3 data-k="svcWhy3T">安全治理從第一天內建</h3>
+              <p data-k="svcWhy3B">權限邊界、唯讀紅線與操作留痕內建於交付底座。</p>
             </li>
-            <li class="offer">
-              <h2 data-k="o4t">作業環境</h2>
-              <p data-k="o4b">規定以外的操作會被擋下。</p>
+            <li class="svc-pillar">
+              <span class="svc-pillar-no" aria-hidden="true">04</span>
+              <h3 data-k="svcWhy4T">判斷與交付一體</h3>
+              <p data-k="svcWhy4B">不只交簡報，從策略路徑到系統上線運行全程接軌。</p>
             </li>
-          </ul>
-        </div>
-        <figure class="fig">
-          <img class="scene" src="assets/photos/services.jpg" alt="一塊空白的板，邊上有橘色標籤" data-alt="altServices" width="1248" height="832">
-        </figure>
+          </ol>
+
+          <div class="svc-cta">
+            <p class="svc-cta-lead" data-k="svcCtaLead">從一次 30 分鐘的線上初談開始，先看現場。</p>
+            <div class="svc-cta-actions">
+              <a class="svc-btn-primary" href="talk.html" data-k="svcCtaPrimary">預約初談</a>
+              <a class="svc-btn-secondary" href="method.html" data-k="svcCtaSecondary">看完整六步做法</a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
     <footer>
