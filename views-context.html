@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>南星創速器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="index.html">
+        <img class="wordmark" src="assets/logo-wordmark.png" alt="South Star Xelerator" width="277" height="36">
+      </a>
+      <nav>
+        <ul>
+            <li><a href="services.html" data-k="servicesLabel">服務</a></li>
+            <li><a href="method.html" data-k="methodLabel">做法</a></li>
+            <li><a href="stack.html" data-k="stackLabel">AI stack</a></li>
+            <li><a href="cases.html" data-k="casesLabel">案例</a></li>
+            <li><a href="advisors.html" data-k="advisorsLabel">顧問群</a></li>
+            <li><a href="views.html" data-k="viewsLabel">觀點</a></li>
+            <li><a href="talk.html" data-k="talkLabel">約談</a></li>
+        </ul>
+      </nav>
+      <div class="langs">
+        <button type="button" data-lang="zh-Hant" aria-pressed="true">繁</button>
+        <button type="button" data-lang="zh-Hans" aria-pressed="false">簡</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日</button>
+      </div>
+    </header>
+    <main>
+      <article class="essay essay-context">
+        <p class="back"><a href="views.html"><span aria-hidden="true">← </span><span data-k="viewsLabel">觀點</span></a></p>
+        <p class="byline" data-k="v3by">朱宜振</p>
+        <h1 data-k="v3t">誰握著你的 Context</h1>
+        <p class="essay-lead" data-k="v3lead">模型是商品，會被換掉。真正決定長期競爭力與風險的，是 AI 工作滿一年後累積下來的組織脈絡存在哪裡。</p>
+        <img class="scene" src="assets/photos/views-context.jpg" alt="陽光灑落的橡木長桌上，三本黑灰布面精裝筆記本夾著橘色書籤帶，一旁擺著一只霧面黑盒" data-alt="altViewsContext" width="1248" height="832">
+
+        <h2 data-k="v3h1">比能力是比錯了</h2>
+        <p data-k="v3s1p1">現在的 AI Agent 展示看起來都差不多：讀螢幕、做判斷、執行任務。模型與工具的能力差距正在快速收斂，再過一年，多數常見任務各家都做得到。</p>
+        <p data-k="v3s1p2">企業決策者真正該問的是另一題：當一套 AI 系統在組織裡工作滿一年——學會了你們的報價邏輯、審批慣例、客戶偏好與例外處理規則——這份累積下來的 Context（營運脈絡與工作記憶）存在哪裡？</p>
+        <p data-k="v3s1p3">模型是商品，隨時可以替換；無法輕易重來的是這份關於公司怎麼運作的紀錄。</p>
+
+        <h2 data-k="v3h2">推論可以集中上雲，脈絡不必跟著綁死</h2>
+        <p data-k="v3s2p1">每一代運算架構都會把當時最貴的資源集中起來。今天最貴的是前沿模型的推論算力，把重運算放在雲端是誠實的工程判斷。</p>
+        <p data-k="v3s2p2">但許多企業不知不覺把另一樣東西也一起搬進了廠商機房：公司的營運脈絡。Context 之所以跟推論綁在一起，只是因為「記憶放在模型旁邊」比較好開發——那是一個實作細節，不該硬化成企業的預設架構。</p>
+        <p data-k="v3s2p3">推論昂貴是集中算力的理由，從來不是交出組織記憶監護權的理由。</p>
+
+        <h2 data-k="v3h3">為什麼 Context 比一般資料更棘手</h2>
+        <p data-k="v3s3p1">密碼外洩可以重設，檔案外流可以止血；但完整的企業 Context 不是靜態檔案，而是一個足以代替團隊思考與行動的工作模型——這已經不只是隱私問題，而是治理與監護權問題。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="v3t-cap">
+          <table class="context-table" data-responsive-table>
+            <caption id="v3t-cap" class="sr-only" data-k="v3tCap">企業 Context 三層風險對照表</caption>
+            <colgroup>
+              <col class="col-dim">
+              <col class="col-ref">
+              <col class="col-prob">
+              <col class="col-gov">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" data-k="v3th1">風險維度</th>
+                <th scope="col" data-k="v3th2">隱喻參照</th>
+                <th scope="col" data-k="v3th3">企業面對的真實問題</th>
+                <th scope="col" data-k="v3th4">治理啟示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-k="v3r1c1">底層歸屬</th>
+                <td data-k="v3r1c2">《駭客任務》</td>
+                <td data-k="v3r1c3">本機自持與雲端代管在日常使用時體感幾乎一樣，無法靠「好不好用」判斷脈絡歸誰。</td>
+                <td data-k="v3r1c4">這是架構問題，不是信任問題；必須在導入前定案。</td>
+              </tr>
+              <tr>
+                <th scope="row" data-k="v3r2c1">寫入權</th>
+                <td data-k="v3r2c2">《攻殼機動隊》</td>
+                <td data-k="v3r2c3">讀取權是資料外洩風險；寫入權則能改寫 AI 所依據的規則與記憶，且由內而外難以察覺。</td>
+                <td data-k="v3r2c4">誰能寫入、修改與版本控管 Context，比誰能讀取更關鍵。</td>
+              </tr>
+              <tr>
+                <th scope="row" data-k="v3r3c1">可執行性</th>
+                <td data-k="v3r3c2">《碳變》</td>
+                <td data-k="v3r3c3">夠完整的 Context 不只是歷史紀錄，而是可以直接被複製、執行的組織作業模型。</td>
+                <td data-k="v3r3c4">握著這份脈絡的人，就握著可重複執行的組織能力。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-k="v3h4">本機不等於可攜：三道架構必考題</h2>
+        <p data-k="v3s4p1">把系統裝在公司內部硬體上，不自動等於你擁有它。一份讀不到、匯不出、也無法驗證真刪除的脈絡，只是放得比較近的複製品。</p>
+        <ol class="check-cards">
+          <li class="check-card">
+            <span class="check-no" aria-hidden="true">01</span>
+            <h3 data-k="v3c1t">讀得到</h3>
+            <p data-k="v3c1b">你能不能以人看得懂、可稽核的形式，檢視系統到底學到了哪些規則與記憶？</p>
+          </li>
+          <li class="check-card">
+            <span class="check-no" aria-hidden="true">02</span>
+            <h3 data-k="v3c2t">搬得走</h3>
+            <p data-k="v3c2b">當你想更換模型或平台時，這份累積下來的 Context 能不能完整匯出帶走？</p>
+          </li>
+          <li class="check-card">
+            <span class="check-no" aria-hidden="true">03</span>
+            <h3 data-k="v3c3t">刪得掉</h3>
+            <p data-k="v3c3b">當法規、合約或權限要求移除時，刪除是不是真的、而且可以驗證？</p>
+          </li>
+        </ol>
+        <p class="essay-summary" data-k="v3s4sum">三題都答得出「可以」，這套系統才是你的——無論它跑在本地主機還是雲端；答不出來，就算從不連外網也不真正屬於你。</p>
+
+        <h2 data-k="v3h5">顧問建議：評估 AI Agent 前該問的四件事</h2>
+        <p data-k="v3s5p1">下次評估任何企業 AI Agent 方案，少花時間看流暢的 Demo，直接把四個問題擺上桌：</p>
+        <ol class="advisory-list">
+          <li data-k="v3q1">營運脈絡與工作記憶實際存在哪裡？</li>
+          <li data-k="v3q2">能不能以開放格式完整匯出？</li>
+          <li data-k="v3q3">刪除是否可稽核、可驗證？</li>
+          <li data-k="v3q4">如果供應商改條款、被併購或停止服務，企業累積的脈絡怎麼辦？</li>
+        </ol>
+        <p class="essay-closing" data-k="v3s5close">這些問題聽起來很無聊，答案通常也藏得很深。但十年之後，它們會比「今年哪個模型最聰明」重要得多。</p>
+
+        <div class="essay-foot">
+          <a class="essay-foot-back" href="views.html"><span aria-hidden="true">← </span><span data-k="viewsLabel">觀點</span></a>
+          <a class="essay-foot-cta" href="talk.html"><span data-k="v3ctaTalk">預約 30 分鐘初談</span><span class="essay-foot-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <p data-k="footer">這一頁是稿。ssxelerator.com 目前仍是另一個版本。</p>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>
