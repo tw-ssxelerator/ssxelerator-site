@@ -288,7 +288,7 @@ article p { margin: 0.2rem 0 0; }
   margin-bottom: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .method-head {
@@ -296,12 +296,27 @@ article p { margin: 0.2rem 0 0; }
 }
 
 .method-lead {
-  margin: 0.6rem 0 0;
+  margin: 0.55rem 0 0;
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.45;
   color: #1a1a1a;
   text-wrap: pretty;
+}
+
+.method-diagram {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+  padding: 1.25rem 0;
+}
+
+.method-arc {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .method .fig {
@@ -310,79 +325,97 @@ article p { margin: 0.2rem 0 0; }
 
 .method .scene {
   width: 100%;
-  max-height: 18rem;
+  max-height: 15rem;
   object-fit: cover;
 }
 
 .steps {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
-  row-gap: 0.75rem;
-  column-gap: 0;
+  position: absolute;
+  inset: 1.25rem 0;
   min-width: 0;
 }
 
 .steps li {
-  grid-row: span 2;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-rows: subgrid;
-  row-gap: 0.75rem;
+  position: absolute;
   min-width: 0;
 }
 
-.steps li:not(:first-child) {
-  margin-left: -0.4rem;
-}
-
-.step-mark {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.15rem;
-  min-width: 0;
-  padding: 0.7rem 1.15rem 0.7rem 1.2rem;
-  background: #F26721;
-  color: #ffffff;
-  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%, 0.75rem 50%);
-}
-
-.steps li:first-child .step-mark {
-  padding-left: 0.9rem;
-  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%);
+.step-head {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
 }
 
 .step-no {
-  color: #ffffff;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
+  color: #1a1a1a;
+}
+
+.step-4 .step-no,
+.step-5 .step-no,
+.step-6 .step-no {
+  color: #F26721;
 }
 
 .steps h2 {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.35;
-  color: #ffffff;
+  color: #1a1a1a;
 }
 
 .steps p {
-  margin: 0;
-  padding: 0 0.65rem 0 1.2rem;
-  font-size: 0.8rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   color: #1a1a1a;
   text-wrap: pretty;
 }
 
-.steps li:first-child p {
-  padding-left: 0.9rem;
+.step-1 {
+  left: 0;
+  top: 27.3%;
+  width: 20.6%;
+  text-align: right;
+}
+
+.step-2 {
+  left: 43.8%;
+  top: 4.1%;
+  width: 28%;
+}
+
+.step-3 {
+  left: 71.3%;
+  top: 24.6%;
+  width: 28.7%;
+}
+
+.step-4 {
+  left: 0;
+  top: 68.5%;
+  width: 29.4%;
+  text-align: right;
+}
+
+.step-5 {
+  left: 31.2%;
+  top: 80.9%;
+  width: 24.8%;
+  text-align: right;
+}
+
+.step-6 {
+  left: 77.6%;
+  top: 68.5%;
+  width: 22.4%;
 }
 
 .links {
@@ -408,42 +441,90 @@ footer p {
   line-height: 1.5;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 58rem) {
   .method {
-    gap: 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .method-diagram {
+    border: 0;
+    padding: 0;
+  }
+
+  .method-arc {
+    display: none;
   }
 
   .steps {
+    position: static;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    row-gap: 1.15rem;
+    gap: 0;
   }
 
   .steps li {
-    grid-row: auto;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    text-align: left;
     display: grid;
-    grid-template-rows: auto auto;
-    row-gap: 0.45rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 0.95rem;
+    row-gap: 0.2rem;
+    align-items: start;
+    padding-bottom: 1.35rem;
   }
 
-  .steps li:not(:first-child) {
-    margin-left: 0;
+  .steps li:last-child {
+    padding-bottom: 0;
   }
 
-  .step-mark,
-  .steps li:first-child .step-mark {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: flex-start;
-    gap: 0.2rem 0.65rem;
-    padding: 0.65rem 1.5rem 0.65rem 0.9rem;
-    clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%);
+  .steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(1.25rem - 1px);
+    top: 2.25rem;
+    bottom: 0;
+    width: 2px;
+    background: #e6e6e6;
   }
 
-  .steps p,
-  .steps li:first-child p {
-    padding: 0 0.75rem 0 0;
+  .step-head {
+    display: contents;
+  }
+
+  .step-no {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.25rem;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-size: 0.875rem;
+  }
+
+  .step-4 .step-no,
+  .step-5 .step-no,
+  .step-6 .step-no {
+    background: #F26721;
+    color: #ffffff;
+  }
+
+  .steps h2 {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0.15rem;
+  }
+
+  .steps p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 }
 

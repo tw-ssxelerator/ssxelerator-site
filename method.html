@@ -39,50 +39,91 @@
           <h1 data-k="methodLabel">做法</h1>
           <p class="method-lead" data-k="methodLead">先看現場，再談工具。</p>
         </div>
-        <ol class="steps">
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">01</span>
-              <h2 data-k="s1t">盤點</h2>
-            </div>
-            <p data-k="s1b">梳理現況，找出靠人在撐的地方。</p>
-          </li>
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">02</span>
-              <h2 data-k="s2t">診斷</h2>
-            </div>
-            <p data-k="s2b">可交給系統的事，依影響、成本與風險排序。</p>
-          </li>
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">03</span>
-              <h2 data-k="s3t">路徑</h2>
-            </div>
-            <p data-k="s3b">寫明第一步和後面的順序。時程是粗估。</p>
-          </li>
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">04</span>
-              <h2 data-k="s4t">範圍</h2>
-            </div>
-            <p data-k="s4b">寫明做什麼、不做什麼、怎樣算完成。這一步不接受，就不報價。</p>
-          </li>
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">05</span>
-              <h2 data-k="s5t">建置</h2>
-            </div>
-            <p data-k="s5b">範圍接受了才做。進正式環境前，先讓你看過這一版。</p>
-          </li>
-          <li>
-            <div class="step-mark">
-              <span class="step-no" aria-hidden="true">06</span>
-              <h2 data-k="s6t">上線後</h2>
-            </div>
-            <p data-k="s6b">碰到錢、權限、個資、報表口徑，先取得你的確認。</p>
-          </li>
-        </ol>
+        <div class="method-diagram">
+          <svg class="method-arc" viewBox="0 0 1040 600" aria-hidden="true">
+            <circle cx="399" cy="290" r="78" fill="none" stroke="#e6e6e6" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="641" cy="290" r="78" fill="none" stroke="#e6e6e6" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="399" cy="290" r="3" fill="#e6e6e6"/>
+            <circle cx="641" cy="290" r="3" fill="#e6e6e6"/>
+
+            <path d="M 254.23 259.23 A 148 148 0 0 1 338.8 154.8 L 360.77 204.13 A 94 94 0 0 0 307.05 270.46 Z" fill="#1a1a1a"/>
+            <path d="M 345.96 151.83 A 148 148 0 0 1 479.61 165.88 L 450.2 211.16 A 94 94 0 0 0 365.31 202.24 Z" fill="#1a1a1a"/>
+            <path d="M 485.99 170.27 A 148 148 0 0 1 546.98 287.5 L 492.98 287.5 A 94 94 0 0 0 454.25 213.95 Z" fill="#1a1a1a"/>
+
+            <path d="M 493.02 292.5 A 148 148 0 0 0 555.06 410.49 L 586.41 366.53 A 94 94 0 0 1 547.02 292.5 Z" fill="#F26721"/>
+            <path d="M 561.48 414.82 A 148 148 0 0 0 692.83 428.63 L 673.92 378.05 A 94 94 0 0 1 590.49 369.28 Z" fill="#F26721"/>
+            <path d="M 700.01 425.72 A 148 148 0 0 0 774.02 354.88 L 783.01 359.26 L 761.34 302.65 L 716.5 326.82 L 725.49 331.21 A 94 94 0 0 1 678.48 376.2 Z" fill="#F26721"/>
+
+            <g fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="305" y="214">01</text>
+              <text x="412" y="170">02</text>
+              <text x="506" y="234">03</text>
+              <text x="534" y="347">04</text>
+              <text x="628" y="410">05</text>
+              <text x="725" y="377">06</text>
+            </g>
+
+            <g fill="none" stroke-width="1.25">
+              <polyline points="279,193 254,174 226,174" stroke="#1a1a1a"/>
+              <polyline points="415,137 415,36 444,36" stroke="#1a1a1a"/>
+              <polyline points="535,218 594,158 730,158" stroke="#1a1a1a"/>
+              <polyline points="505,362 446,422 318,422" stroke="#F26721"/>
+              <polyline points="625,443 625,496 596,496" stroke="#F26721"/>
+              <polyline points="748,401 768,422 794,422" stroke="#F26721"/>
+            </g>
+
+            <circle cx="226" cy="174" r="3.5" fill="#1a1a1a"/>
+            <circle cx="444" cy="36" r="3.5" fill="#1a1a1a"/>
+            <circle cx="730" cy="158" r="3.5" fill="#1a1a1a"/>
+            <circle cx="318" cy="422" r="3.5" fill="#F26721"/>
+            <circle cx="596" cy="496" r="3.5" fill="#F26721"/>
+            <circle cx="794" cy="422" r="3.5" fill="#F26721"/>
+          </svg>
+          <ol class="steps">
+            <li class="step-1">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">01</span>
+                <h2 data-k="s1t">盤點</h2>
+              </div>
+              <p data-k="s1b">梳理現況，找出靠人在撐的地方。</p>
+            </li>
+            <li class="step-2">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">02</span>
+                <h2 data-k="s2t">診斷</h2>
+              </div>
+              <p data-k="s2b">可交給系統的事，依影響、成本與風險排序。</p>
+            </li>
+            <li class="step-3">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">03</span>
+                <h2 data-k="s3t">路徑</h2>
+              </div>
+              <p data-k="s3b">寫明第一步和後面的順序。時程是粗估。</p>
+            </li>
+            <li class="step-4">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">04</span>
+                <h2 data-k="s4t">範圍</h2>
+              </div>
+              <p data-k="s4b">寫明做什麼、不做什麼、怎樣算完成。這一步不接受，就不報價。</p>
+            </li>
+            <li class="step-5">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">05</span>
+                <h2 data-k="s5t">建置</h2>
+              </div>
+              <p data-k="s5b">範圍接受了才做。進正式環境前，先讓你看過這一版。</p>
+            </li>
+            <li class="step-6">
+              <div class="step-head">
+                <span class="step-no" aria-hidden="true">06</span>
+                <h2 data-k="s6t">上線後</h2>
+              </div>
+              <p data-k="s6b">碰到錢、權限、個資、報表口徑，先取得你的確認。</p>
+            </li>
+          </ol>
+        </div>
         <figure class="fig">
           <img class="scene" src="assets/photos/method.jpg" alt="一條空的廠房走道" data-alt="altMethod" width="1248" height="832">
         </figure>
