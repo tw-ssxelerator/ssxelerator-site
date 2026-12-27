@@ -6,7 +6,7 @@
   <title>南星創速器</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -34,15 +34,151 @@
       </div>
     </header>
     <main>
-      <div class="split">
-        <div class="copy">
-          <h1 data-k="talkLabel">約談</h1>
-          <p class="sentence" data-k="talkA">30 分鐘，線上。先看現場。</p>
-          <p class="sentence" data-k="talkB">預約還沒接上。</p>
-        </div>
-        <figure class="fig">
-          <img class="scene" src="assets/photos/talk.jpg" alt="兩張空椅子和一台螢幕空白的筆電" data-alt="altTalk" width="1248" height="832">
-        </figure>
+      <div class="talk-page">
+        <section class="talk-hero">
+          <div class="talk-kicker-row">
+            <p class="talk-eyebrow" data-k="talkLabel">約談</p>
+          </div>
+          <h1 data-k="talkHeroTitle">預約 30 分鐘 AI 轉型初談</h1>
+          <p class="talk-hero-sub" data-k="talkHeroSub">帶一個正在發生的經營問題來。30 分鐘，判斷值不值得投入、該從哪裡開始。</p>
+          <ul class="talk-pills" role="list">
+            <li data-k="talkPill1">30 分鐘 · 線上進行</li>
+            <li data-k="talkPill2">資深顧問親自對談</li>
+            <li data-k="talkPill3">不綁約、不推銷</li>
+          </ul>
+        </section>
+
+        <section class="talk-grid">
+          <div class="talk-info">
+            <h2 class="talk-col-title" data-k="talkExpectTitle">初談怎麼進行</h2>
+            <ol class="talk-steps" role="list">
+              <li>
+                <span class="talk-step-no" aria-hidden="true">01</span>
+                <div class="talk-step-body">
+                  <h3 data-k="talkStep1T">留下現況與目標</h3>
+                  <p data-k="talkStep1B">簡單說明公司背景與目前最想解決的經營現場，不需要準備完整簡報。</p>
+                </div>
+              </li>
+              <li>
+                <span class="talk-step-no" aria-hidden="true">02</span>
+                <div class="talk-step-body">
+                  <h3 data-k="talkStep2T">30 分鐘資深顧問線上初談</h3>
+                  <p data-k="talkStep2B">由資深顧問親自對談，快速釐清問題本質、可行性與風險邊界。</p>
+                </div>
+              </li>
+              <li>
+                <span class="talk-step-no" aria-hidden="true">03</span>
+                <div class="talk-step-body">
+                  <h3 data-k="talkStep3T">帶走初步判斷與建議</h3>
+                  <p data-k="talkStep3B">確認值不值得投入、第一步該從哪裡開始，以及是否適合進入兩週診斷或工作坊。</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="talk-prep">
+              <h3 data-k="talkPrepTitle">初談前可以準備什麼</h3>
+              <p data-k="talkPrepBody">只要帶著一個目前最靠人工硬撐、跨部門卡關，或想釐清 AI 投資優先順序的真實場景即可。</p>
+            </aside>
+
+            <!-- Future integration slot: SSX AI assistant scheduling CTA -->
+          </div>
+
+          <div class="talk-form-card">
+            <div class="talk-form-head">
+              <h2 id="talk-form-heading" data-k="talkFormTitle">填寫初談申請</h2>
+              <p class="talk-req-note" data-k="talkFormReqNote">* 為必填欄位</p>
+            </div>
+
+            <form id="talk-form" class="talk-form" data-endpoint="" method="POST" novalidate aria-labelledby="talk-form-heading">
+              <fieldset class="talk-fieldset">
+                <legend class="talk-label" data-k="talkTypeLabel">諮詢項目</legend>
+                <div class="talk-chips">
+                  <div class="talk-chip">
+                    <input class="talk-chip-input" type="radio" id="talk-type-diagnostic" name="inquiry_type" value="diagnostic" checked>
+                    <label class="talk-chip-label" for="talk-type-diagnostic">
+                      <span class="talk-chip-dot" aria-hidden="true"></span>
+                      <span class="talk-chip-text" data-k="talkType1">企業 AI 轉型診斷（兩週）</span>
+                    </label>
+                  </div>
+                  <div class="talk-chip">
+                    <input class="talk-chip-input" type="radio" id="talk-type-workshop" name="inquiry_type" value="workshop">
+                    <label class="talk-chip-label" for="talk-type-workshop">
+                      <span class="talk-chip-dot" aria-hidden="true"></span>
+                      <span class="talk-chip-text" data-k="talkType2">經營層對齊與實戰工作坊</span>
+                    </label>
+                  </div>
+                  <div class="talk-chip">
+                    <input class="talk-chip-input" type="radio" id="talk-type-delivery" name="inquiry_type" value="delivery">
+                    <label class="talk-chip-label" for="talk-type-delivery">
+                      <span class="talk-chip-dot" aria-hidden="true"></span>
+                      <span class="talk-chip-text" data-k="talkType3">特定場景系統落地評估</span>
+                    </label>
+                  </div>
+                  <div class="talk-chip">
+                    <input class="talk-chip-input" type="radio" id="talk-type-other" name="inquiry_type" value="other">
+                    <label class="talk-chip-label" for="talk-type-other">
+                      <span class="talk-chip-dot" aria-hidden="true"></span>
+                      <span class="talk-chip-text" data-k="talkType4">其他合作洽談</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="talk-row">
+                <div class="talk-field">
+                  <label class="talk-label" for="talk-name">
+                    <span data-k="talkNameLabel">姓名</span><span class="talk-req" aria-hidden="true"> *</span>
+                  </label>
+                  <input class="talk-input" type="text" id="talk-name" name="name" required autocomplete="name" enterkeyhint="next" aria-invalid="false" data-error="talk-name-error" data-k-placeholder="talkNamePh" placeholder="例如：陳怡君">
+                  <p id="talk-name-error" class="talk-error" hidden data-k="talkErrName">請填寫姓名。</p>
+                </div>
+
+                <div class="talk-field">
+                  <label class="talk-label" for="talk-role" data-k="talkRoleLabel">職稱</label>
+                  <input class="talk-input" type="text" id="talk-role" name="role" autocomplete="organization-title" enterkeyhint="next" data-k-placeholder="talkRolePh" placeholder="例如：總經理、營運長（選填）">
+                </div>
+              </div>
+
+              <div class="talk-row">
+                <div class="talk-field">
+                  <label class="talk-label" for="talk-company">
+                    <span data-k="talkCompanyLabel">公司／組織</span><span class="talk-req" aria-hidden="true"> *</span>
+                  </label>
+                  <input class="talk-input" type="text" id="talk-company" name="company" required autocomplete="organization" enterkeyhint="next" aria-invalid="false" data-error="talk-company-error" data-k-placeholder="talkCompanyPh" placeholder="例如：南星企業股份有限公司">
+                  <p id="talk-company-error" class="talk-error" hidden data-k="talkErrCompany">請填寫公司或組織名稱。</p>
+                </div>
+
+                <div class="talk-field">
+                  <label class="talk-label" for="talk-email">
+                    <span data-k="talkEmailLabel">工作信箱</span><span class="talk-req" aria-hidden="true"> *</span>
+                  </label>
+                  <input class="talk-input" type="email" id="talk-email" name="email" required autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false" data-error="talk-email-error" data-k-placeholder="talkEmailPh" placeholder="name@company.com">
+                  <p id="talk-email-error" class="talk-error" hidden data-k="talkErrEmailRequired">請填寫工作信箱。</p>
+                </div>
+              </div>
+
+              <div class="talk-field">
+                <label class="talk-label" for="talk-message">
+                  <span data-k="talkMsgLabel">目前最想解決的經營現場或問題</span><span class="talk-req" aria-hidden="true"> *</span>
+                </label>
+                <textarea class="talk-textarea" id="talk-message" name="message" rows="4" required enterkeyhint="done" aria-invalid="false" data-error="talk-message-error" data-k-placeholder="talkMsgPh" placeholder="簡述目前靠人工硬撐的流程、跨部門卡關點，或想釐清的 AI 投資優先順序…"></textarea>
+                <p id="talk-message-error" class="talk-error" hidden data-k="talkErrMsg">請簡述目前最想解決的經營現場或問題。</p>
+              </div>
+
+              <div class="talk-actions">
+                <button type="submit" class="talk-submit">
+                  <span data-k="talkSubmit">送出初談申請</span>
+                  <span class="talk-submit-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <div id="talk-status" class="talk-status" hidden>
+                <p class="talk-status-title" data-k="talkPreviewTitle">預覽模式確認</p>
+                <p class="talk-status-body" data-k="talkPreviewBody">已收到你的表單格式檢查。目前此頁為靜態預覽版本，尚未接上正式收件後端；上線後將由顧問團隊直接回覆並安排 30 分鐘初談。</p>
+              </div>
+            </form>
+          </div>
+        </section>
       </div>
     </main>
     <footer>

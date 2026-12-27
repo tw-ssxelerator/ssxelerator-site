@@ -290,7 +290,50 @@
       svcWhy4B: "不只交簡報，從策略路徑到系統上線運行全程接軌。",
       svcCtaLead: "從一次 30 分鐘的線上初談開始，先看現場。",
       svcCtaPrimary: "預約初談",
-      svcCtaSecondary: "看完整六步做法"
+      svcCtaSecondary: "看完整六步做法",
+      talkHeroTitle: "預約 30 分鐘 AI 轉型初談",
+      talkHeroSub: "帶一個正在發生的經營問題來。30 分鐘，判斷值不值得投入、該從哪裡開始。",
+      talkPill1: "30 分鐘 · 線上進行",
+      talkPill2: "資深顧問親自對談",
+      talkPill3: "不綁約、不推銷",
+      talkExpectTitle: "初談怎麼進行",
+      talkStep1T: "留下現況與目標",
+      talkStep1B: "簡單說明公司背景與目前最想解決的經營現場，不需要準備完整簡報。",
+      talkStep2T: "30 分鐘資深顧問線上初談",
+      talkStep2B: "由資深顧問親自對談，快速釐清問題本質、可行性與風險邊界。",
+      talkStep3T: "帶走初步判斷與建議",
+      talkStep3B: "確認值不值得投入、第一步該從哪裡開始，以及是否適合進入兩週診斷或工作坊。",
+      talkPrepTitle: "初談前可以準備什麼",
+      talkPrepBody: "只要帶著一個目前最靠人工硬撐、跨部門卡關，或想釐清 AI 投資優先順序的真實場景即可。",
+      talkFormTitle: "填寫初談申請",
+      talkFormReqNote: "* 為必填欄位",
+      talkTypeLabel: "諮詢項目",
+      talkType1: "企業 AI 轉型診斷（兩週）",
+      talkType2: "經營層對齊與實戰工作坊",
+      talkType3: "特定場景系統落地評估",
+      talkType4: "其他合作洽談",
+      talkNameLabel: "姓名",
+      talkNamePh: "例如：陳怡君",
+      talkRoleLabel: "職稱",
+      talkRolePh: "例如：總經理、營運長（選填）",
+      talkCompanyLabel: "公司／組織",
+      talkCompanyPh: "例如：南星企業股份有限公司",
+      talkEmailLabel: "工作信箱",
+      talkEmailPh: "name@company.com",
+      talkMsgLabel: "目前最想解決的經營現場或問題",
+      talkMsgPh: "簡述目前靠人工硬撐的流程、跨部門卡關點，或想釐清的 AI 投資優先順序…",
+      talkSubmit: "送出初談申請",
+      talkErrName: "請填寫姓名。",
+      talkErrCompany: "請填寫公司或組織名稱。",
+      talkErrEmailRequired: "請填寫工作信箱。",
+      talkErrEmailInvalid: "請輸入有效的信箱格式（例如 name@company.com）。",
+      talkErrMsg: "請簡述目前最想解決的經營現場或問題。",
+      talkPreviewTitle: "預覽模式確認",
+      talkPreviewBody: "已收到你的表單格式檢查。目前此頁為靜態預覽版本，尚未接上正式收件後端；上線後將由顧問團隊直接回覆並安排 30 分鐘初談。",
+      talkSentTitle: "已送出初談申請",
+      talkSentBody: "我們已收到你的申請，顧問團隊將透過工作信箱回覆並安排 30 分鐘初談。",
+      talkSendErrTitle: "送出未完成",
+      talkSendErrBody: "連線暫時無法送出，請稍後再試。"
     },
     "zh-Hans": {
       title: "南星创速器",
@@ -582,7 +625,50 @@
       svcWhy4B: "不只交简报，从策略路径到系统上线运行全程接轨。",
       svcCtaLead: "从一次 30 分钟的线上初谈开始，先看现场。",
       svcCtaPrimary: "预约初谈",
-      svcCtaSecondary: "看完整六步做法"
+      svcCtaSecondary: "看完整六步做法",
+      talkHeroTitle: "预约 30 分钟 AI 转型初谈",
+      talkHeroSub: "带一个正在发生的经营问题来。30 分钟，判断值不值得投入、该从哪里开始。",
+      talkPill1: "30 分钟 · 线上进行",
+      talkPill2: "资深顾问亲自对谈",
+      talkPill3: "不绑约、不推销",
+      talkExpectTitle: "初谈怎么进行",
+      talkStep1T: "留下现况与目标",
+      talkStep1B: "简单说明公司背景与目前最想解决的经营现场，不需要准备完整简报。",
+      talkStep2T: "30 分钟资深顾问线上初谈",
+      talkStep2B: "由资深顾问亲自对谈，快速厘清问题本质、可行性与风险边界。",
+      talkStep3T: "带走初步判断与建议",
+      talkStep3B: "确认值不值得投入、第一步该从哪里开始，以及是否适合进入两周诊断或工作坊。",
+      talkPrepTitle: "初谈前可以准备什么",
+      talkPrepBody: "只要带着一个目前最靠人工硬撑、跨部门卡关，或想厘清 AI 投资优先顺序的真实场景即可。",
+      talkFormTitle: "填写初谈申请",
+      talkFormReqNote: "* 为必填栏位",
+      talkTypeLabel: "咨询项目",
+      talkType1: "企业 AI 转型诊断（两周）",
+      talkType2: "经营层对齐与实战工作坊",
+      talkType3: "特定场景系统落地评估",
+      talkType4: "其他合作洽谈",
+      talkNameLabel: "姓名",
+      talkNamePh: "例如：陈怡君",
+      talkRoleLabel: "职称",
+      talkRolePh: "例如：总经理、营运长（选填）",
+      talkCompanyLabel: "公司／组织",
+      talkCompanyPh: "例如：南星企业有限公司",
+      talkEmailLabel: "工作信箱",
+      talkEmailPh: "name@company.com",
+      talkMsgLabel: "目前最想解决的经营现场或问题",
+      talkMsgPh: "简述目前靠人工硬撑的流程、跨部门卡关点，或想厘清的 AI 投资优先顺序…",
+      talkSubmit: "送出初谈申请",
+      talkErrName: "请填写姓名。",
+      talkErrCompany: "请填写公司或组织名称。",
+      talkErrEmailRequired: "请填写工作信箱。",
+      talkErrEmailInvalid: "请输入有效的信箱格式（例如 name@company.com）。",
+      talkErrMsg: "请简述目前最想解决的经营现场或问题。",
+      talkPreviewTitle: "预览模式确认",
+      talkPreviewBody: "已收到你的表单格式检查。目前此页为静态预览版本，尚未接上正式收件后端；上线后将由顾问团队直接回复并安排 30 分钟初谈。",
+      talkSentTitle: "已送出初谈申请",
+      talkSentBody: "我们已收到你的申请，顾问团队将透过工作信箱回复并安排 30 分钟初谈。",
+      talkSendErrTitle: "送出未完成",
+      talkSendErrBody: "连线暂时无法送出，请稍后再试。"
     },
     "en": {
       title: "South Star Xelerator",
@@ -874,7 +960,50 @@
       svcWhy4B: "More than slide decks—one continuous thread from strategic roadmap to live production systems.",
       svcCtaLead: "Start with a 30-minute online conversation—let's look at your operation first.",
       svcCtaPrimary: "Book an initial talk",
-      svcCtaSecondary: "See the 6-step method"
+      svcCtaSecondary: "See the 6-step method",
+      talkHeroTitle: "Book a 30-Minute AI Transformation Talk",
+      talkHeroSub: "Bring one live operational problem. In 30 minutes, we help you judge whether it is worth investing in—and where to start.",
+      talkPill1: "30 minutes · Online",
+      talkPill2: "Direct with senior advisors",
+      talkPill3: "No commitment, no sales pitch",
+      talkExpectTitle: "What to Expect",
+      talkStep1T: "Share your context and goal",
+      talkStep1B: "Briefly describe your company and the operational issue you want to solve—no polished slide deck required.",
+      talkStep2T: "30-minute online session with senior advisors",
+      talkStep2B: "Speak directly with our senior advisors to clarify root causes, feasibility, and risk boundaries.",
+      talkStep3T: "Leave with an initial judgment and next step",
+      talkStep3B: "Clarify whether it warrants investment, where step one should begin, and whether a 2-week diagnostic or workshop fits.",
+      talkPrepTitle: "What to bring to the conversation",
+      talkPrepBody: "Just bring one real scenario—a workflow held together by manual effort, a cross-team bottleneck, or an AI investment priority you need to settle.",
+      talkFormTitle: "Request an Initial Talk",
+      talkFormReqNote: "* Required fields",
+      talkTypeLabel: "Inquiry Type",
+      talkType1: "Enterprise AI Diagnostic (2 Weeks)",
+      talkType2: "Executive Alignment & Workshops",
+      talkType3: "Targeted System Delivery Assessment",
+      talkType4: "Other Partnership Inquiry",
+      talkNameLabel: "Name",
+      talkNamePh: "e.g., Alex Chen",
+      talkRoleLabel: "Title",
+      talkRolePh: "e.g., COO, GM (optional)",
+      talkCompanyLabel: "Company / Organization",
+      talkCompanyPh: "e.g., South Star Manufacturing",
+      talkEmailLabel: "Work Email",
+      talkEmailPh: "name@company.com",
+      talkMsgLabel: "Operational challenge or problem you want to solve",
+      talkMsgPh: "Briefly describe a manual bottleneck, cross-department friction, or AI priority you want to evaluate…",
+      talkSubmit: "Request Initial Talk",
+      talkErrName: "Please enter your name.",
+      talkErrCompany: "Please enter your company or organization.",
+      talkErrEmailRequired: "Please enter your work email.",
+      talkErrEmailInvalid: "Please enter a valid email address (e.g., name@company.com).",
+      talkErrMsg: "Please briefly describe the operational challenge you want to address.",
+      talkPreviewTitle: "Static Preview Confirmed",
+      talkPreviewBody: "Your form passed validation. This page is currently a static preview and is not connected to a live inbox yet; once live, our senior advisors will reply directly to schedule your 30-minute talk.",
+      talkSentTitle: "Request Submitted",
+      talkSentBody: "We have received your inquiry. Our senior advisors will reply via your work email to schedule the 30-minute talk.",
+      talkSendErrTitle: "Submission Incomplete",
+      talkSendErrBody: "We could not reach the booking endpoint. Please try again in a moment."
     },
     "ja": {
       title: "南星創速器",
@@ -1166,7 +1295,50 @@
       svcWhy4B: "提案書だけで終わらず、戦略ロードマップから本番稼働まで途切れなく伴走します。",
       svcCtaLead: "まずは30分のオンライン初回面談から。現場のお話を聞かせてください。",
       svcCtaPrimary: "初回面談を予約",
-      svcCtaSecondary: "6ステップの進め方を見る"
+      svcCtaSecondary: "6ステップの進め方を見る",
+      talkHeroTitle: "30分のAI変革 初回面談を予約",
+      talkHeroSub: "いま現場で起きている経営課題を一つお持ちください。30分で、投資すべきか・どこから始めるべきかを一緒に見極めます。",
+      talkPill1: "30分 · オンライン開催",
+      talkPill2: "シニア顧問が直接対応",
+      talkPill3: "契約縛りなし・営業なし",
+      talkExpectTitle: "初回面談の進め方",
+      talkStep1T: "現状と目的を共有",
+      talkStep1B: "会社の背景といま最も解決したい現場課題を簡単にお知らせください。整った資料は不要です。",
+      talkStep2T: "シニア顧問との30分オンライン面談",
+      talkStep2B: "シニア顧問が直接対話し、課題の本質・実現可能性・リスクの境界を素早く整理します。",
+      talkStep3T: "初期判断と次の一歩を持ち帰る",
+      talkStep3B: "投資すべきか、最初の一歩をどこに置くか、2週間診断やワークショップが適しているかを確認します。",
+      talkPrepTitle: "面談前にご準備いただくこと",
+      talkPrepBody: "人手で無理に回している業務、部門横断の詰まり、あるいはAI投資の優先順位を見極めたい実務シーンを一つお持ちいただくだけで十分です。",
+      talkFormTitle: "初回面談のお申し込み",
+      talkFormReqNote: "* は必須項目です",
+      talkTypeLabel: "ご相談内容",
+      talkType1: "企業AI変革診断（2週間）",
+      talkType2: "経営層アライメント＆実践ワークショップ",
+      talkType3: "特定業務のシステム導入評価",
+      talkType4: "その他のご相談・協業",
+      talkNameLabel: "お名前",
+      talkNamePh: "例：山田 太郎",
+      talkRoleLabel: "役職",
+      talkRolePh: "例：代表取締役、COO（任意）",
+      talkCompanyLabel: "会社・組織名",
+      talkCompanyPh: "例：株式会社南星製作所",
+      talkEmailLabel: "お仕事用メールアドレス",
+      talkEmailPh: "name@company.com",
+      talkMsgLabel: "いま最も解決したい経営現場や課題",
+      talkMsgPh: "人手に頼っている業務、部門間の詰まり、AI導入の優先順位などをご記入ください…",
+      talkSubmit: "初回面談を申し込む",
+      talkErrName: "お名前をご入力ください。",
+      talkErrCompany: "会社・組織名をご入力ください。",
+      talkErrEmailRequired: "お仕事用メールアドレスをご入力ください。",
+      talkErrEmailInvalid: "有効なメールアドレスを入力してください（例：name@company.com）。",
+      talkErrMsg: "解決したい現場や課題を簡単にご記入ください。",
+      talkPreviewTitle: "静的プレビュー確認",
+      talkPreviewBody: "入力内容のチェックが完了しました。このページは現在静的プレビュー版のため送信バックエンドには接続されていません。公開後は顧問チームより直接ご返信し、30分の初回面談を調整いたします。",
+      talkSentTitle: "お申し込みを受け付けました",
+      talkSentBody: "ご入力いただいた内容を受け付けました。顧問チームよりお仕事用メールアドレス宛にご連絡し、30分の初回面談を調整いたします。",
+      talkSendErrTitle: "送信できませんでした",
+      talkSendErrBody: "一時的な通信エラーのため送信できませんでした。時間をおいて再度お試しください。"
     }
   };
 
@@ -1200,6 +1372,14 @@
       node = nodes[i];
       key = node.getAttribute("data-k");
       if (Object.prototype.hasOwnProperty.call(pack, key)) node.textContent = pack[key];
+    }
+    nodes = document.querySelectorAll("[data-k-placeholder]");
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      key = node.getAttribute("data-k-placeholder");
+      if (Object.prototype.hasOwnProperty.call(pack, key)) {
+        node.setAttribute("placeholder", pack[key]);
+      }
     }
     nodes = document.querySelectorAll("[data-alt]");
     for (i = 0; i < nodes.length; i++) {
@@ -1261,6 +1441,195 @@
     });
     uniformFrame.addEventListener("load", function () {
       postUniformLang(document.documentElement.lang);
+    });
+  }
+
+  var talkForm = document.getElementById("talk-form");
+  if (talkForm) {
+    var statusBox = document.getElementById("talk-status");
+    var statusTitle = statusBox ? statusBox.querySelector(".talk-status-title") : null;
+    var statusBody = statusBox ? statusBox.querySelector(".talk-status-body") : null;
+    var submitBtn = talkForm.querySelector('button[type="submit"]');
+    var requiredFields = [
+      document.getElementById("talk-name"),
+      document.getElementById("talk-company"),
+      document.getElementById("talk-email"),
+      document.getElementById("talk-message")
+    ].filter(Boolean);
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var editedSet = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+    var announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.className = "talk-sr-only";
+    document.body.appendChild(announcer);
+    var announceTimer = null;
+
+    function getPack() {
+      var lang = document.documentElement.lang;
+      return copy[lang] || copy["zh-Hant"];
+    }
+
+    function linkError(field, shown) {
+      var errorId = field.getAttribute("data-error");
+      if (!errorId) return;
+      var existing = (field.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+        return id && id !== errorId;
+      });
+      if (shown) existing.push(errorId);
+      if (existing.length) field.setAttribute("aria-describedby", existing.join(" "));
+      else field.removeAttribute("aria-describedby");
+    }
+
+    function setFieldError(field, errorKey, announce) {
+      var errorId = field.getAttribute("data-error");
+      var errorEl = errorId ? document.getElementById(errorId) : null;
+      var pack = getPack();
+      if (errorKey) {
+        field.classList.add("is-invalid");
+        field.setAttribute("aria-invalid", "true");
+        linkError(field, true);
+        if (errorEl) {
+          errorEl.setAttribute("data-k", errorKey);
+          if (Object.prototype.hasOwnProperty.call(pack, errorKey)) {
+            errorEl.textContent = pack[errorKey];
+          }
+          errorEl.hidden = false;
+        }
+        if (announce && errorEl) {
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+          var msg = errorEl.textContent;
+          announceTimer = setTimeout(function () {
+            announcer.textContent = msg;
+          }, 450);
+        }
+        return false;
+      }
+      field.classList.remove("is-invalid");
+      field.setAttribute("aria-invalid", "false");
+      linkError(field, false);
+      if (errorEl) errorEl.hidden = true;
+      return true;
+    }
+
+    function validateField(field, announce) {
+      var val = (field.value || "").trim();
+      var name = field.getAttribute("name");
+      if (name === "name") {
+        return setFieldError(field, val ? null : "talkErrName", announce);
+      }
+      if (name === "company") {
+        return setFieldError(field, val ? null : "talkErrCompany", announce);
+      }
+      if (name === "email") {
+        if (!val) return setFieldError(field, "talkErrEmailRequired", announce);
+        if (!emailPattern.test(val) || !field.validity.valid) {
+          return setFieldError(field, "talkErrEmailInvalid", announce);
+        }
+        return setFieldError(field, null, false);
+      }
+      if (name === "message") {
+        return setFieldError(field, val ? null : "talkErrMsg", announce);
+      }
+      return true;
+    }
+
+    function showStatus(titleKey, bodyKey) {
+      if (!statusBox || !statusTitle || !statusBody) return;
+      var pack = getPack();
+      statusTitle.setAttribute("data-k", titleKey);
+      statusBody.setAttribute("data-k", bodyKey);
+      if (Object.prototype.hasOwnProperty.call(pack, titleKey)) {
+        statusTitle.textContent = pack[titleKey];
+      }
+      if (Object.prototype.hasOwnProperty.call(pack, bodyKey)) {
+        statusBody.textContent = pack[bodyKey];
+      }
+      statusBox.hidden = false;
+      clearTimeout(announceTimer);
+      announcer.textContent = "";
+      var spoken = statusTitle.textContent + " " + statusBody.textContent;
+      announceTimer = setTimeout(function () {
+        announcer.textContent = spoken;
+      }, 100);
+    }
+
+    function hideStatus() {
+      if (statusBox) statusBox.hidden = true;
+    }
+
+    for (var f = 0; f < requiredFields.length; f++) {
+      (function (field) {
+        field.addEventListener("input", function () {
+          if (editedSet) editedSet.add(field);
+          if (field.getAttribute("aria-invalid") === "true") {
+            validateField(field, false);
+          }
+          hideStatus();
+        });
+        field.addEventListener("blur", function () {
+          if (!editedSet || editedSet.has(field)) {
+            validateField(field, true);
+          }
+        });
+      })(requiredFields[f]);
+    }
+
+    talkForm.addEventListener("change", function (event) {
+      if (event.target && event.target.name === "inquiry_type") {
+        hideStatus();
+      }
+    });
+
+    talkForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var firstInvalid = null;
+      for (var j = 0; j < requiredFields.length; j++) {
+        var ok = validateField(requiredFields[j], false);
+        if (!ok && !firstInvalid) firstInvalid = requiredFields[j];
+      }
+      if (firstInvalid) {
+        hideStatus();
+        firstInvalid.focus();
+        return;
+      }
+
+      var endpoint = (talkForm.getAttribute("data-endpoint") || "").trim();
+      if (!endpoint) {
+        showStatus("talkPreviewTitle", "talkPreviewBody");
+        return;
+      }
+
+      var checkedType = talkForm.querySelector('input[name="inquiry_type"]:checked');
+      var payload = {
+        inquiry_type: checkedType ? checkedType.value : "diagnostic",
+        name: (document.getElementById("talk-name").value || "").trim(),
+        role: (document.getElementById("talk-role").value || "").trim(),
+        company: (document.getElementById("talk-company").value || "").trim(),
+        email: (document.getElementById("talk-email").value || "").trim(),
+        message: (document.getElementById("talk-message").value || "").trim(),
+        lang: document.documentElement.lang || "zh-Hant"
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          showStatus("talkSentTitle", "talkSentBody");
+        })
+        .catch(function () {
+          showStatus("talkSendErrTitle", "talkSendErrBody");
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 
