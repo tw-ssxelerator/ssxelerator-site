@@ -281,42 +281,92 @@ article h2 {
 .case p,
 article p { margin: 0.2rem 0 0; }
 
+.method {
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "head fig"
+    "steps fig";
+  gap: 1.75rem 3rem;
+  align-items: start;
+}
+
+.method-head {
+  grid-area: head;
+  min-width: 0;
+}
+
 .method-lead {
-  margin-top: 1.05rem;
-  padding-left: 0.85rem;
-  border-left: 2px solid #F26721;
-  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
-  font-weight: 700;
-  line-height: 1.4;
+  margin: 0.65rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.45;
   color: #1a1a1a;
   text-wrap: pretty;
 }
 
+.method .fig {
+  grid-area: fig;
+  min-width: 0;
+}
+
 .steps {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  grid-area: steps;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  min-width: 0;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  align-items: baseline;
+  align-content: start;
+  padding-top: 0.85rem;
   border-top: 1px solid #e6e6e6;
+  min-width: 0;
+}
+
+.step-no {
+  grid-column: 1;
+  grid-row: 1;
+  color: #F26721;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
 .steps h2 {
+  grid-column: 2;
+  grid-row: 1;
   margin: 0;
-  font-size: 1.1875rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.35;
-  color: #F26721;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: #1a1a1a;
 }
 
 .steps p {
-  margin: 0.25rem 0 0;
-  font-size: 0.9375rem;
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.6;
   color: #1a1a1a;
   text-wrap: pretty;
 }
-
-.steps li + li { margin-top: 1.05rem; }
 
 .links {
   display: flex;
@@ -349,6 +399,21 @@ footer p {
   .home,
   .split,
   .cases-page { grid-template-columns: minmax(0, 1fr); }
+
+  .method {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "head"
+      "fig"
+      "steps";
+    gap: 1.5rem;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
 
   .person {
     grid-template-columns: minmax(0, 1fr);
