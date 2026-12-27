@@ -27,7 +27,7 @@
       hRole: "軟體工廠",
       live: "上線",
       hH: "軟體的下一個功能，由使用它的人決定。",
-      hB: "FikaOps 的全自動化軟體工廠與交付中心，也是我們的生產力核心。用吳恩達的開源 OpenWorker，建構可靠、安全的企業 agent harness。",
+      hB: "FikaOps 的全自動化軟體工廠與交付中心，也是我們的生產力核心。目前不是用吳恩達的開源 OpenWorker。預計導入，用來做可靠、安全的企業 agent harness。",
       h1: "按需訂製。客戶直接提出專屬功能需求。",
       h2: "A2A 協作。讓需求直接進入軟體產線。",
       h3: "自動化生產。AI 分工開發、測試與修正。",
@@ -44,6 +44,17 @@
       s2: "管理主控台與 Agent 入口。",
       s3: "AI 輔助技能與 Role Pack 草稿生成。",
       s4: "跨多種 AI 工具的安裝清單。",
+      uK: "IrisGo uniform",
+      uH: "公司配發的制服",
+      uL: "公司配發綁職位的制服，員工帶自己的 IrisGo 穿上它工作。工作留在公司，經驗跟著人走。",
+      u1n: "員工的 IrisGo",
+      u1b: "經驗、know-how、工作習慣。換人時跟著人走。",
+      u2n: "公司 hub",
+      u2b: "職位、配對、核准、稽核。",
+      u3n: "職位的制服",
+      u3b: "JD、SOP、policy。跑在公司的 workspace，不在員工的電腦上。",
+      uN: "概念。動畫裡的公司是例子。影片目前是繁中與英文。",
+      uOpen: "開大看",
       viewsLead: "這一則整理自 BeJo 已經公開的說明。",
       v1t: "顧問、套裝、客製",
       v1b: "顧問交付的是判斷和順序。套裝交付的是既有功能。客製交付的是依你的規則建起來的系統。問題還沒說清楚，先做判斷。功能對得上，先看套裝。必要的規則對不上，才做客製。",
@@ -239,7 +250,7 @@
       hRole: "软体工厂",
       live: "上线",
       hH: "软体的下一个功能，由使用它的人决定。",
-      hB: "FikaOps 的全自动化软体工厂与交付中心，也是我们的生产力核心。用吴恩达的开源 OpenWorker，建构可靠、安全的企业 agent harness。",
+      hB: "FikaOps 的全自动化软体工厂与交付中心，也是我们的生产力核心。目前不是用吴恩达的开源 OpenWorker。预计导入，用来做可靠、安全的企业 agent harness。",
       h1: "按需订制。客户直接提出专属功能需求。",
       h2: "A2A 协作。让需求直接进入软体产线。",
       h3: "自动化生产。AI 分工开发、测试与修正。",
@@ -256,6 +267,17 @@
       s2: "管理主控台与 Agent 入口。",
       s3: "AI 辅助技能与 Role Pack 草稿生成。",
       s4: "跨多种 AI 工具的安装清单。",
+      uK: "IrisGo uniform",
+      uH: "公司配发的制服",
+      uL: "公司配发绑职位的制服，员工带着自己的 IrisGo 穿上它工作。工作留在公司，经验跟着人走。",
+      u1n: "员工的 IrisGo",
+      u1b: "经验、know-how、工作习惯。换人时跟着人走。",
+      u2n: "公司 hub",
+      u2b: "职位、配对、核准、审计。",
+      u3n: "职位的制服",
+      u3b: "JD、SOP、policy。跑在公司的 workspace，不在员工的电脑上。",
+      uN: "概念。动画里的公司是例子。影片目前是繁中与英文。",
+      uOpen: "开大看",
       viewsLead: "这一则整理自 BeJo 已经公开的说明。",
       v1t: "顾问、套装、客制",
       v1b: "顾问交付的是判断和顺序。套装交付的是既有功能。客制交付的是依你的规则建起来的系统。问题还没说清楚，先做判断。功能对得上，先看套装。必要的规则对不上，才做客制。",
@@ -451,7 +473,7 @@
       hRole: "Software factory",
       live: "Live",
       hH: "The next function of the software is decided by the person who uses it.",
-      hB: "FikaOps is the fully automatic software factory and delivery center, and it is our productivity core. Use Andrew Ng's open-source OpenWorker to build a reliable, secure enterprise agent harness.",
+      hB: "FikaOps is the fully automatic software factory and delivery center, and it is our productivity core. It does not use Andrew Ng's open-source OpenWorker today. We plan to introduce it for a reliable, secure enterprise agent harness.",
       h1: "Custom on demand. The client states the function they need.",
       h2: "A2A collaboration. The request goes straight onto the software line.",
       h3: "Automatic production. AI divides the work, tests, and corrects.",
@@ -468,6 +490,17 @@
       s2: "An admin console and an agent entrance.",
       s3: "AI-assisted drafts of skills and role packs.",
       s4: "An install list across many AI tools.",
+      uK: "IrisGo uniform",
+      uH: "A uniform the company issues",
+      uL: "The company issues a uniform tied to a position. The employee puts it on and works with their own IrisGo. The work stays with the company. The experience goes with the person.",
+      u1n: "The employee's IrisGo",
+      u1b: "Experience, know-how and work habits. They go with the person when people change.",
+      u2n: "Company hub",
+      u2b: "Positions, pairing, approval and audit.",
+      u3n: "The position's uniform",
+      u3b: "JD, SOP and policy. It runs in the company workspace, not on the employee's computer.",
+      uN: "A concept. The company in the film is an example. The film is in Traditional Chinese and English.",
+      uOpen: "Open larger",
       viewsLead: "This note is drawn from a public explanation by BeJo.",
       v1t: "Advice, packaged software, custom build",
       v1b: "Advice delivers the judgment and the order. Packaged software delivers functions that already exist. A custom build delivers a system made to your rules. If the problem is not clear yet, start with judgment. If the functions already fit, look at packaged software first. Build custom only when a necessary rule does not fit.",
@@ -663,7 +696,7 @@
       hRole: "ソフト工場",
       live: "稼働中",
       hH: "ソフトの次の機能は、使う人が決める。",
-      hB: "FikaOps は全自動のソフト工場であり、引き渡しの中心でもある。私たちの生産性の核でもある。呉恩達のオープンソース OpenWorker で、信頼でき、安全な企業向け agent harness を構築する。",
+      hB: "FikaOps は全自動のソフト工場であり、引き渡しの中心でもある。私たちの生産性の核でもある。今は呉恩達のオープンソース OpenWorker を使っていない。導入を予定し、信頼でき、安全な企業向け agent harness に使う。",
       h1: "必要な分だけ作る。顧客が専用機能の要求を直接出す。",
       h2: "A2A の協業。要求をそのままソフトのラインに入れる。",
       h3: "自動生産。AI が分担して開発し、テストし、直す。",
@@ -680,6 +713,17 @@
       s2: "管理コンソールと Agent の入り口。",
       s3: "AI が技能と Role Pack の草稿を作る。",
       s4: "複数の AI ツールにまたがるインストール一覧。",
+      uK: "IrisGo uniform",
+      uH: "会社が配る制服",
+      uL: "会社が職位に紐づく制服を配る。従業員は自分の IrisGo を着て働く。仕事は会社に残り、経験は人についていく。",
+      u1n: "従業員の IrisGo",
+      u1b: "経験、know-how、仕事の習慣。人が替わると人についていく。",
+      u2n: "会社の hub",
+      u2b: "職位、ペアリング、承認、監査。",
+      u3n: "職位の制服",
+      u3b: "JD、SOP、policy。会社の workspace で動き、従業員のパソコンには置かない。",
+      uN: "概念。映像の中の会社は例。映像は繁体字中国語と英語。",
+      uOpen: "大きく開く",
       viewsLead: "この一則は、BeJo がすでに公開している説明をまとめたもの。",
       v1t: "顧問、既製品、個別構築",
       v1b: "顧問が渡すのは判断と順番。既製品が渡すのは、すでにある機能。個別構築が渡すのは、自分のルールに合わせて作ったシステム。問題がまだ言えていないなら、先に判断する。機能が合うなら、先に既製品を見る。必要なルールが合わないときだけ、個別に作る。",
@@ -910,6 +954,13 @@
       url.searchParams.set("lang", lang);
       history.replaceState(null, "", url.pathname + url.search + url.hash);
     } catch (err) {}
+    postUniformLang(lang);
+  }
+
+  function postUniformLang(lang) {
+    var frame = document.querySelector("iframe.stack-film");
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({ type: "ua-lang", lang: lang === "en" ? "en" : "zh" }, "*");
   }
 
   var initial = "zh-Hant";
@@ -923,6 +974,19 @@
     if (!button || !button.hasAttribute("data-lang")) return;
     apply(button.getAttribute("data-lang"));
   });
+
+  var uniformFrame = document.querySelector("iframe.stack-film");
+  if (uniformFrame) {
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== uniformFrame.contentWindow) return;
+      if (!data || data.type !== "ua-size" || typeof data.h !== "number") return;
+      uniformFrame.style.height = data.h + "px";
+    });
+    uniformFrame.addEventListener("load", function () {
+      postUniformLang(document.documentElement.lang);
+    });
+  }
 
   apply(initial);
 })();

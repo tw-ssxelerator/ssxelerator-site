@@ -843,3 +843,66 @@ html[lang="en"] .essay.stack h1 {
     padding: 1.15rem 1.1rem 1.25rem;
   }
 }
+
+.essay.stack .stack-uniform {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+.essay.stack .stack-uniform h2 {
+  margin: 0.55rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.essay.stack .stack-layers {
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid #F26721;
+}
+
+.essay.stack .stack-layers li,
+.essay.stack .stack-layers li + li {
+  margin: 0;
+  padding: 0.75rem 0 0.75rem 0.95rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.essay.stack .stack-layers li:last-child {
+  border-bottom: 0;
+}
+
+.essay.stack .stack-layers li span {
+  display: block;
+}
+
+.essay.stack .stack-layers li span + span {
+  margin-top: 0.25rem;
+}
+
+.essay.stack .stack-layers li span:first-child {
+  font-weight: 500;
+}
+
+.essay.stack iframe.stack-film {
+  display: block;
+  width: 100%;
+  margin-top: 1.15rem;
+  border: 1px solid #e6e6e6;
+  background: #1a1a1a;
+}
+
+.essay.stack .stack-uniform a {
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.essay.stack .stack-uniform a:hover {
+  color: #F26721;
+}

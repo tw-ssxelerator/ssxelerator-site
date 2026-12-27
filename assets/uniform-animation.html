@@ -1,0 +1,718 @@
+<title>IrisGo 制服</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: a dark 16:9 stage like a video player; subtitles and controls sit under it in the page theme. */
+:root{
+  --bg:#EDF3F2; --surface:#FFFFFF; --fg:#0E2226; --muted:#4A6266; --line:#C9D8D6;
+  --accent:#0B7F6D; --accent2:#A3268F; --warn:#C22B44;
+  --s-bg0:#061316; --s-bg1:#0B2328; --s-teal:#2EE6C5; --s-mag:#FF4FD8; --s-warn:#FF5A6E;
+  --s-paper:#EAF7F4; --s-ink:#D7F4EF; --s-dim:#80A9A3; --s-deep:#0B2328; --s-shadow:#04100F;
+  --f-disp:'Chakra Petch','Noto Sans TC','PingFang TC','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans','Noto Sans TC','PingFang TC','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#071215;--surface:#0D1D21;--fg:#E1F1EE;--muted:#8EAAA6;--line:#1F373C;--accent:#2EE6C5;--accent2:#FF6FDF;--warn:#FF6B7D;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#071215;--surface:#0D1D21;--fg:#E1F1EE;--muted:#8EAAA6;--line:#1F373C;--accent:#2EE6C5;--accent2:#FF6FDF;--warn:#FF6B7D;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+:root:not([data-lang="en"]) .en{display:none!important}
+:root[data-lang="en"] .zh{display:none!important}
+.wrap{max-width:min(1180px,max(560px,calc((100vh - 280px) * 16 / 9)));margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding-block:16px 12px}
+.eyebrow{font:500 12px/1.3 var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 22px/1.25 var(--f-disp);letter-spacing:.06em;margin:4px 0 0;text-wrap:balance}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.lang button{border:0;background:transparent;color:var(--muted);padding:5px 13px;border-radius:999px;font-size:13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+.stage-box{position:relative;border-radius:14px;overflow:hidden;background:var(--s-bg0);
+  box-shadow:0 0 0 1px rgba(46,230,197,.22),0 22px 48px -24px rgba(3,16,16,.7)}
+.stage{display:block;width:100%;height:auto;aspect-ratio:16/9;max-width:100%}
+
+/* ---------- stage world (always dark) ---------- */
+.stage text{font-family:var(--f-disp)}
+.t,.u,.ul,.uv{--c:var(--s-teal)} .m{--c:var(--s-mag)}
+.sc{transform-box:view-box;transform-origin:640px 360px;transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity .9s ease}
+.sc:not(.cur):not(.out){display:none}
+.sc.out{opacity:0}
+.cam{transform-box:view-box;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.65,0,.25,1)}
+#grid{transition:transform 1.4s cubic-bezier(.65,0,.25,1)}
+.gridr{fill:url(#isog)}
+.pt{fill:var(--s-teal)}
+.pt.b{fill:var(--s-mag)}
+.playing .pts g{animation:tw 5s ease-in-out infinite}
+.playing .pts g:nth-child(2){animation-delay:-1.7s}.playing .pts g:nth-child(3){animation-delay:-3.3s}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:.85}}
+
+.lb{font-size:21px;font-weight:600;fill:var(--s-ink);letter-spacing:.06em;paint-order:stroke;stroke:var(--s-bg0);stroke-width:6px;stroke-linejoin:round}
+.lb.en{font-size:16px;letter-spacing:.14em}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.lb.mi{font-size:17px;fill:var(--s-dim)} .lb.en.mi{font-size:13.5px}
+.lb.dim{fill:var(--s-dim)}
+.lb.part{font-size:15px;fill:var(--s-dim);letter-spacing:.2em}.lb.en.part{font-size:13px}
+.lb.hd{font-size:27px;letter-spacing:.26em}.lb.en.hd{font-size:20px;letter-spacing:.22em}
+.lb.sub{font:500 14px var(--f-mono);fill:var(--s-dim);letter-spacing:.04em;stroke-width:4px}
+.tealt{fill:var(--s-teal)} .magt{fill:var(--s-mag)} .warnt{fill:var(--s-warn)}
+
+.wf .f1{fill:var(--c);fill-opacity:.13}.wf .f2{fill:var(--c);fill-opacity:.07}.wf .f3{fill:var(--c);fill-opacity:.035}
+.wf .e{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.wf .h{fill:none;stroke:var(--c);stroke-width:7;stroke-opacity:.12;stroke-linejoin:round}
+.wf .e2{fill:none;stroke:var(--c);stroke-width:1;stroke-opacity:.5}
+.wf .win{fill:none;stroke:var(--c);stroke-width:3;stroke-dasharray:3 8;stroke-opacity:.7}
+.wf .led{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linecap:round}
+.wf.dimmed{opacity:.5}
+.wf.empty{--c:var(--s-dim)}.wf.empty .e,.wf.empty .h{stroke-dasharray:6 6}.wf.empty .f1,.wf.empty .f2,.wf.empty .f3{fill-opacity:0}
+.shirt{fill:var(--c,var(--s-teal));fill-opacity:.2;stroke:var(--c,var(--s-teal));stroke-width:2;stroke-linejoin:round}
+.glow,.glow2{filter:url(#glow)}
+.plat{fill:var(--s-teal);fill-opacity:.03;stroke:var(--s-teal);stroke-opacity:.38;stroke-width:1.3;stroke-dasharray:2 7}
+.rg .r0{fill:var(--c);fill-opacity:.08;stroke:var(--c);stroke-width:1.6}
+.rg .pulse{fill:none;stroke:var(--c);stroke-width:1.3;transform-box:fill-box;transform-origin:center;opacity:.22;transform:scale(1.35)}
+.playing .sc.cur .pulse{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.ps .bd{fill:var(--c);fill-opacity:.16;stroke:var(--c);stroke-width:2}
+.ps .hd{fill:var(--c);fill-opacity:.28;stroke:var(--c);stroke-width:2}
+.dot{fill:var(--c)}
+
+.rt .ln,.rt .lh{fill:none;stroke:var(--c);stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.2,1)}
+.rt .ln{stroke-width:2.3}.rt .lh{stroke-width:9;stroke-opacity:.15}
+.rt.u .ln{stroke:url(#gu)}.rt.ul .ln{stroke:url(#gl)}.rt.uv .ln{stroke:url(#gv)}
+.js [data-b]:not(.on) .rt .ln,.js [data-b]:not(.on) .rt .lh{stroke-dashoffset:1}
+.pk{fill:#F4FFFD;filter:url(#glow)}
+.rt.m .pk{fill:#FFD9F7}
+
+.doc{transition:transform .8s cubic-bezier(.3,0,.2,1)}
+.js [data-b]:not(.on)>.doc{transform:translateY(16px)}
+.doc .cd{fill:var(--s-paper);fill-opacity:.95;stroke:#FFFFFF;stroke-width:1.2;filter:url(#soft)}
+.doc.mag .cd{fill:#2A0E27;fill-opacity:.92;stroke:var(--s-mag);filter:none}
+.doc.mag2 .cd{fill:#FFE8FB;stroke:var(--s-mag)}
+.beam{fill:url(#beam)}
+.doc .bar{fill:var(--s-deep);fill-opacity:.3}.doc.mag .bar{fill:var(--s-mag);fill-opacity:.55}
+.ci{font-size:12.5px;font-weight:600;fill:var(--s-deep);letter-spacing:.03em}.ci.zh{font-size:16px;letter-spacing:.04em}
+.ci2{font-size:12.5px;font-weight:500;fill:#3B6862;letter-spacing:.05em}
+.code{font:600 25px var(--f-mono);fill:var(--s-deep);letter-spacing:.06em}
+.code.sm{font-size:17px}
+.doc.mag .code{fill:var(--s-mag)}
+.mono-s{font:600 13px var(--f-mono);fill:var(--s-ink);text-anchor:middle;letter-spacing:.06em}
+
+.tt{font-size:44px;font-weight:600;fill:#F2FFFC;letter-spacing:.3em;text-anchor:middle;filter:url(#glow)}
+.tt.tte{font-size:28px;letter-spacing:.2em}
+.tr{fill:none;stroke:var(--s-teal);stroke-width:1.5}
+.chap .cn{font:600 15px var(--f-mono);fill:var(--s-teal);letter-spacing:.12em}
+.chap .cdim{fill:var(--s-dim)}
+.chap .ct{font-size:17px;font-weight:600;fill:var(--s-ink);letter-spacing:.24em}
+.chap .ct.en{font-size:15px}
+
+.xm circle{fill:#1C0910;stroke:var(--s-warn);stroke-width:2}.xm path{fill:none;stroke:var(--s-warn);stroke-width:2.6;stroke-linecap:round}
+.ck circle{fill:#06231F;stroke:var(--s-teal);stroke-width:2}.ck path{fill:none;stroke:var(--s-teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ck.big circle{fill:#06231F;filter:url(#glow)}
+.lk rect,.lk path{fill:none;stroke:#8E1F7E;stroke-width:2}
+.ky circle,.ky path{fill:none;stroke:var(--s-mag);stroke-width:2.4;stroke-linecap:round}
+.slash{stroke:var(--s-warn);stroke-width:3;stroke-linecap:round}
+.deny{fill:none;stroke:var(--s-warn);stroke-width:2.4;stroke-dasharray:8 7}
+.gate{fill:none;stroke:var(--s-teal);stroke-opacity:.45;stroke-width:1.4;stroke-dasharray:3 6}
+.band{fill:none;stroke:var(--s-teal);stroke-opacity:.2;stroke-dasharray:2 8}
+.opt{fill:none;stroke:var(--s-dim);stroke-width:1.5;stroke-dasharray:5 6}
+.tether{fill:none;stroke:#FFFFFF;stroke-opacity:.25;stroke-width:1;stroke-dasharray:3 5}
+.orb .og{fill:url(#orbg)}.orb .oc{fill:var(--s-mag);filter:url(#glow)}
+.trail{fill:none;stroke:var(--s-mag);stroke-width:2;stroke-opacity:.6;stroke-dasharray:2 9;stroke-linecap:round}
+.bub rect{fill:#0E2A30;stroke:var(--s-teal);stroke-opacity:.7}.bub.mb rect{fill:#2A0E27;stroke:var(--s-mag);stroke-opacity:1}
+.bub .bt{font-size:13px;font-weight:600;fill:var(--s-ink);letter-spacing:.08em}.bub .bar{fill:var(--s-ink);fill-opacity:.35}
+.stamp rect{fill:#2A0B12;stroke:var(--s-warn);stroke-width:1.6}
+.stamp text{font-size:15px;font-weight:700;fill:var(--s-warn);text-anchor:middle;letter-spacing:.12em}.stamp .en text{font-size:11.5px;letter-spacing:.08em}
+.chip rect{fill:var(--s-deep);stroke:var(--s-teal);stroke-opacity:.55;stroke-width:1.2;transition:fill .5s,stroke .5s}
+.ct2{font-size:15px;font-weight:500;fill:var(--s-ink);text-anchor:middle}.ct2.en{font-size:13px;letter-spacing:.03em}
+.chip .ix,.chip .iv{opacity:0;transition:opacity .4s}
+.chip.hot rect{fill:#2A0B12;stroke:var(--s-warn);stroke-opacity:1}.chip.hot .ct2{fill:var(--s-warn)}.chip.hot .ix{opacity:1}
+.chip.hot.fix rect{fill:#062A24;stroke:var(--s-teal)}.chip.hot.fix .ct2{fill:var(--s-teal)}.chip.hot.fix .ix{opacity:0}.chip.hot.fix .iv{opacity:1}
+.sod .iv{opacity:0}.sod.fix .ix{opacity:0}.sod.fix .iv{opacity:1}
+.sod .lb{fill:var(--s-warn)}.sod.fix .lb{fill:var(--s-teal)}
+.scan{fill:url(#scang);opacity:0}
+.playing .sc.cur .on>.scan{animation:scan 1.8s ease-in-out 1 forwards}
+@keyframes scan{0%{opacity:0;transform:translateX(0)}15%,85%{opacity:1}100%{opacity:0;transform:translateX(470px)}}
+.ghost .sett{fill:#2A0E27;stroke:var(--s-mag);stroke-width:1.2}.ghost .ct2{fill:#FFE3FA}
+.ghost .strk{stroke:var(--s-mag);stroke-width:1.8;opacity:0}
+
+/* beats: reveal, fade, move */
+.js .sc [data-b],.js .sc [data-x]{transition:opacity .7s ease}
+.js .sc [data-b]:not(.on){opacity:0}
+.js .sc [data-x].gone{opacity:0}
+.js .sc .fadeout.gone{opacity:.2}
+.ghost{transition:opacity .6s ease,transform .6s ease}
+.ghost.d1{transition-delay:.35s}.ghost.d2{transition-delay:.7s}
+.js .sc .ghost.gone{opacity:.36;transform:translateY(-6px)}
+.js .sc .ghost.gone .strk{opacity:1}.js .sc .ghost.gone .sett{fill-opacity:0;stroke-dasharray:4 5}
+.mvg{transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity .7s ease}
+.js [data-m]:not(.mv){transform:translate(var(--mx),var(--my))}
+.js [data-n].mv2{transform:translate(var(--nx),var(--ny))}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,0,.2,1)}
+.js [data-b]:not(.on)>.grow{transform:scale(.55)}
+
+/* ---------- subtitles ---------- */
+.cap{padding-block:14px 6px;min-height:8.5em}
+.cap-s h2{font:600 19px/1.3 var(--f-disp);letter-spacing:.06em;margin:0 0 8px;text-wrap:balance}
+.subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.subs li{max-width:76ch;font-size:15.5px;line-height:1.6;color:var(--muted);padding-left:14px;border-left:2px solid var(--line);text-wrap:pretty}
+.subs li.now{color:var(--fg);border-left-color:var(--accent)}
+.js .subs li:not(.on){display:none}
+.subs li.says-li{border-left:0;padding-left:0;color:var(--fg);max-width:none}
+.says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.says div{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px;line-height:1.5}
+.says-note{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--fg);max-width:76ch}
+
+.foot{padding-block:14px 8px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.ctl{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);margin-top:8px;
+  padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn[disabled]{opacity:.4;cursor:default}
+.ic{width:16px;height:16px;flex:none}
+.prog{flex:1;min-width:60px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.idx{display:flex;gap:6px;overflow-x:auto;padding:2px 0;margin:0;list-style:none}
+.idx button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);cursor:pointer}
+.idx button[aria-current="step"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.when-pause{display:inline-flex;align-items:center;gap:6px}.when-play{display:none;align-items:center;gap:6px}
+.playing .when-pause{display:none}.playing .when-play{display:inline-flex}
+[hidden]{display:none!important}
+.snd .off-i,.snd .eq{display:none}
+.snd[aria-pressed="false"]{color:var(--muted)}
+.snd[aria-pressed="false"] .on-i{display:none}.snd[aria-pressed="false"] .off-i{display:block}
+.music-live .snd[aria-pressed="true"] .on-i{display:none}
+.music-live .snd[aria-pressed="true"] .eq{display:inline-flex}
+.eq{width:16px;height:16px;flex:none;align-items:flex-end;justify-content:space-between;padding:2px 1px}
+.eq i{width:3px;height:100%;border-radius:1px;background:var(--accent);transform-origin:50% 100%;animation:eq 1.25s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.42s}.eq i:nth-child(3){animation-delay:-.83s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+@media (max-width:640px){
+  .stage-box{border-radius:10px}
+  .stage .mi{display:none}
+  .stage .lb{font-size:27px;stroke-width:7px}.stage .lb.en{font-size:19px}
+  .stage .lb.hd{font-size:34px}.stage .lb.en.hd{font-size:24px}
+  .stage .chap .ct{font-size:24px}.stage .chap .cn{font-size:20px}
+  .stage .tt{font-size:52px}.stage .tt.tte{font-size:36px}
+  .cap-s h2{font-size:18px}
+  .says{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-height:620px){.ctl{position:static}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .pk,.scan{display:none}
+}
+</style>
+<script>
+(function(){
+  var r=document.documentElement;
+  r.className+=' js';
+  var l='zh';
+  try{var s=localStorage.getItem('uniform-lang');if(s==='en'||s==='zh'){l=s;}}catch(e){}
+  r.setAttribute('data-lang',l);
+  r.lang=(l==='en')?'en':'zh-Hant';
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-prev" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L10 16l10 10"/></g></symbol>
+<symbol id="i-next" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l10 10-10 10"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 32 32"><path d="M10 6l16 10-16 10z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 32 32"><path d="M9 6h5v20H9zM18 6h5v20h-5z" fill="currentColor"/></symbol>
+<symbol id="i-snd" viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20.5 11.5a6.5 6.5 0 0 1 0 9"/><path d="M24 8a11 11 0 0 1 0 16"/></g></symbol>
+<symbol id="i-mute" viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12l8 8M28 12l-8 8"/></g></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow"><span class="zh">範例公司 · 虛構情境</span><span class="en" lang="en">Example Co. · a fictional scenario</span></div>
+    <h1><span class="zh">企業版的「制服」</span><span class="en" lang="en">The enterprise “uniform”</span></h1>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="zh" aria-pressed="true">中文</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<div class="stage-box">
+<svg id="stage" class="stage" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061316"/><stop offset="1" stop-color="#0B2328"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#020909" stop-opacity="0"/><stop offset="1" stop-color="#020909" stop-opacity=".6"/></radialGradient>
+<pattern id="isog" width="69.282" height="40" patternUnits="userSpaceOnUse"><path d="M0,0L69.282,40M0,40L69.282,0" fill="none" stroke="#2EE6C5" stroke-opacity=".075" stroke-width="1"/></pattern>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="#BFFFF2" flood-opacity=".42"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFFFFB" stop-opacity=".55"/><stop offset="1" stop-color="#2EE6C5" stop-opacity="0"/></linearGradient>
+<linearGradient id="gu" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FF4FD8"/><stop offset="1" stop-color="#2EE6C5"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4FD8"/><stop offset="1" stop-color="#2EE6C5"/></linearGradient>
+<linearGradient id="gv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF4FD8"/><stop offset="1" stop-color="#2EE6C5"/></linearGradient>
+<radialGradient id="orbg"><stop offset="0" stop-color="#FF4FD8" stop-opacity=".6"/><stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/></radialGradient>
+<linearGradient id="scang" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5A6E" stop-opacity="0"/><stop offset=".5" stop-color="#FF5A6E" stop-opacity=".55"/><stop offset="1" stop-color="#FF5A6E" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#sbg)"/><g id="grid"><rect class="gridr" x="-700" y="-500" width="2700" height="1700"/></g><g class="pts" opacity=".55"><g><circle class="pt b" cx="0" cy="322" r="1.3"/><circle class="pt" cx="360" cy="157" r="1.9"/><circle class="pt" cx="278" cy="529" r="1.7"/><circle class="pt" cx="247" cy="415" r="1.9"/><circle class="pt" cx="1228" cy="231" r="2.2"/><circle class="pt" cx="1023" cy="683" r="1.9"/><circle class="pt" cx="1218" cy="599" r="1.3"/><circle class="pt" cx="652" cy="614" r="1.5"/><circle class="pt" cx="61" cy="37" r="2.0"/><circle class="pt" cx="485" cy="126" r="1.7"/><circle class="pt b" cx="723" cy="266" r="2.1"/><circle class="pt" cx="729" cy="655" r="1.0"/><circle class="pt" cx="1125" cy="348" r="1.6"/><circle class="pt" cx="436" cy="621" r="1.5"/><circle class="pt" cx="406" cy="460" r="2.3"/><circle class="pt" cx="339" cy="358" r="1.7"/><circle class="pt" cx="1045" cy="357" r="1.6"/><circle class="pt" cx="253" cy="368" r="2.2"/><circle class="pt" cx="362" cy="170" r="1.3"/></g><g><circle class="pt" cx="58" cy="620" r="1.4"/><circle class="pt" cx="180" cy="274" r="1.7"/><circle class="pt" cx="710" cy="345" r="1.2"/><circle class="pt b" cx="17" cy="277" r="2.1"/><circle class="pt" cx="24" cy="517" r="2.0"/><circle class="pt" cx="1280" cy="576" r="1.4"/><circle class="pt" cx="1119" cy="1" r="1.8"/><circle class="pt" cx="1187" cy="719" r="1.4"/><circle class="pt" cx="139" cy="253" r="1.6"/><circle class="pt" cx="705" cy="666" r="0.9"/><circle class="pt" cx="827" cy="362" r="1.3"/><circle class="pt" cx="204" cy="692" r="1.8"/><circle class="pt" cx="296" cy="72" r="2.0"/><circle class="pt b" cx="1" cy="15" r="0.8"/><circle class="pt" cx="631" cy="545" r="1.1"/><circle class="pt" cx="588" cy="217" r="1.5"/><circle class="pt" cx="274" cy="557" r="1.4"/><circle class="pt" cx="504" cy="118" r="2.1"/><circle class="pt" cx="1176" cy="498" r="1.6"/></g><g><circle class="pt" cx="662" cy="337" r="1.5"/><circle class="pt" cx="1058" cy="276" r="0.9"/><circle class="pt" cx="394" cy="573" r="0.8"/><circle class="pt" cx="668" cy="70" r="1.7"/><circle class="pt" cx="1215" cy="207" r="1.1"/><circle class="pt" cx="326" cy="443" r="0.8"/><circle class="pt b" cx="1218" cy="396" r="1.8"/><circle class="pt" cx="1038" cy="366" r="1.1"/><circle class="pt" cx="482" cy="340" r="1.0"/><circle class="pt" cx="1254" cy="716" r="2.0"/><circle class="pt" cx="682" cy="185" r="2.2"/><circle class="pt" cx="369" cy="595" r="1.3"/><circle class="pt" cx="1118" cy="189" r="1.9"/><circle class="pt" cx="713" cy="213" r="2.0"/><circle class="pt" cx="837" cy="356" r="1.2"/><circle class="pt" cx="652" cy="85" r="1.7"/><circle class="pt b" cx="134" cy="412" r="1.4"/><circle class="pt" cx="1067" cy="523" r="1.2"/><circle class="pt" cx="541" cy="370" r="1.5"/></g></g><rect width="1280" height="720" fill="url(#vig)"/>
+<!--S0--><g class="sc cur" id="s0" data-beats="3" data-ms="2100" data-cam="1:1.32,500,330|2:1.1,640,400" data-wx="0" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">01<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">組織圖</text><text class="ct en" x="40" y="76">ORG CHART</text></g><g class="cam"><polygon class="plat t" points="536.1,240 1055.7,540 743.9,720 224.3,420"/><g class="wf t"><polygon class="f1" points="421.3,160 525.3,220 438.7,270 334.7,210"/><polygon class="f2" points="334.7,340 438.7,400 438.7,270 334.7,210"/><polygon class="f3" points="525.3,350 438.7,400 438.7,270 525.3,220"/><path class="h" d="M421.3,160L525.3,220L438.7,270L334.7,210ZM525.3,350L525.3,220M438.7,400L438.7,270M334.7,340L334.7,210M525.3,350L438.7,400L334.7,340"/><path class="e" d="M421.3,160L525.3,220L438.7,270L334.7,210ZM525.3,350L525.3,220M438.7,400L438.7,270M334.7,340L334.7,210M525.3,350L438.7,400L334.7,340"/><path class="e2" d="M521.8,326L442.1,372M338.2,316L435.2,372M521.8,300L442.1,346M338.2,290L435.2,346M521.8,274L442.1,320M338.2,264L435.2,320M521.8,248L442.1,294M338.2,238L435.2,294"/><path class="win" d="M516.6,342L447.3,382M343.4,332L430,382M516.6,316L447.3,356M343.4,306L430,356M516.6,290L447.3,330M343.4,280L430,330M516.6,264L447.3,304M343.4,254L430,304M516.6,238L447.3,278M343.4,228L430,278"/><polygon class="f1" points="424.9,171 450.9,186 429.3,198.5 403.3,183.5"/><polygon class="f2" points="403.3,195.5 429.3,210.5 429.3,198.5 403.3,183.5"/><polygon class="f3" points="450.9,198 429.3,210.5 429.3,198.5 450.9,186"/><path class="h" d="M424.9,171L450.9,186L429.3,198.5L403.3,183.5ZM450.9,198L450.9,186M429.3,210.5L429.3,198.5M403.3,195.5L403.3,183.5M450.9,198L429.3,210.5L403.3,195.5"/><path class="e" d="M424.9,171L450.9,186L429.3,198.5L403.3,183.5ZM450.9,198L450.9,186M429.3,210.5L429.3,198.5M403.3,195.5L403.3,183.5M450.9,198L429.3,210.5L403.3,195.5"/></g><text class="lb zh end ma" x="318" y="270">範例公司</text><text class="lb en end ma" x="318" y="270">EXAMPLE CO.</text><g data-b="1" class=""><g class="rt t"><path class="lh" pathLength="1" d="M438.7,400L533,345.5L830,517"/><path class="ln" id="r0a" pathLength="1" d="M438.7,400L533,345.5L830,517"/><circle class="pk" r="5"><animateMotion dur="3.2s" begin="-1.2s" repeatCount="indefinite"><mpath href="#r0a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="3.2s" begin="-2.5s" repeatCount="indefinite"><mpath href="#r0a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="3.2s" begin="-3.7s" repeatCount="indefinite"><mpath href="#r0a"/></animateMotion></circle></g><g class="rg t"><ellipse class="r0" cx="610" cy="390" rx="49" ry="28.3"/><ellipse class="pulse" cx="610" cy="390" rx="49" ry="28.3"/></g><circle class="dot t" cx="610" cy="390" r="4"/><g class="rg t"><ellipse class="r0" cx="720" cy="453.5" rx="49" ry="28.3"/><ellipse class="pulse" cx="720" cy="453.5" rx="49" ry="28.3"/></g><circle class="dot t" cx="720" cy="453.5" r="4"/><g class="rg t"><ellipse class="r0" cx="830" cy="517" rx="49" ry="28.3"/><ellipse class="pulse" cx="830" cy="517" rx="49" ry="28.3"/></g><circle class="dot t" cx="830" cy="517" r="4"/><text class="lb zh mid ma" x="610" y="222">採購專員</text><text class="lb en mid ma" x="610" y="222">BUYER</text><text class="lb zh mid ma" x="720" y="285.5">應付帳款專員</text><text class="lb en mid ma" x="720" y="285.5">AP CLERK</text><text class="lb zh mid ma" x="830" y="349">軟體產品經理</text><text class="lb en mid ma" x="830" y="349">SOFTWARE PM</text></g><g data-b="2" class=""><g class="glow2"><g class="wf t"><polygon class="f1" points="610,287 639.4,304 610,321 580.6,304"/><polygon class="f2" points="580.6,390 610,407 610,321 580.6,304"/><polygon class="f3" points="639.4,390 610,407 610,321 639.4,304"/><path class="h" d="M610,287L639.4,304L610,321L580.6,304ZM639.4,390L639.4,304M610,407L610,321M580.6,390L580.6,304M639.4,390L610,407L580.6,390"/><path class="e" d="M610,287L639.4,304L610,321L580.6,304ZM639.4,390L639.4,304M610,407L610,321M580.6,390L580.6,304M639.4,390L610,407L580.6,390"/><path class="e2" d="M635.1,375.3L614.3,387.3M635.1,358.1L614.3,370.1M635.1,340.9L614.3,352.9M635.1,323.7L614.3,335.7"/><path class="led" d="M585.8,384.4L592.7,388.4M585.8,367.2L592.7,371.2M585.8,350L592.7,354M585.8,332.8L592.7,336.8"/><g class="glow"><path class="shirt" d="M597,265L605,261Q610,265 615,261L623,265L629,273L622,276L622,289L598,289L598,276L591,273ZM605,261L610,269L615,261"/></g></g><g class="wf t"><polygon class="f1" points="720,350.5 749.4,367.5 720,384.5 690.6,367.5"/><polygon class="f2" points="690.6,453.5 720,470.5 720,384.5 690.6,367.5"/><polygon class="f3" points="749.4,453.5 720,470.5 720,384.5 749.4,367.5"/><path class="h" d="M720,350.5L749.4,367.5L720,384.5L690.6,367.5ZM749.4,453.5L749.4,367.5M720,470.5L720,384.5M690.6,453.5L690.6,367.5M749.4,453.5L720,470.5L690.6,453.5"/><path class="e" d="M720,350.5L749.4,367.5L720,384.5L690.6,367.5ZM749.4,453.5L749.4,367.5M720,470.5L720,384.5M690.6,453.5L690.6,367.5M749.4,453.5L720,470.5L690.6,453.5"/><path class="e2" d="M745.1,438.8L724.3,450.8M745.1,421.6L724.3,433.6M745.1,404.4L724.3,416.4M745.1,387.2L724.3,399.2"/><path class="led" d="M695.8,447.9L702.7,451.9M695.8,430.7L702.7,434.7M695.8,413.5L702.7,417.5M695.8,396.3L702.7,400.3"/><g class="glow"><path class="shirt" d="M707,328.5L715,324.5Q720,328.5 725,324.5L733,328.5L739,336.5L732,339.5L732,352.5L708,352.5L708,339.5L701,336.5ZM715,324.5L720,332.5L725,324.5"/></g></g><g class="wf t"><polygon class="f1" points="830,414 859.4,431 830,448 800.6,431"/><polygon class="f2" points="800.6,517 830,534 830,448 800.6,431"/><polygon class="f3" points="859.4,517 830,534 830,448 859.4,431"/><path class="h" d="M830,414L859.4,431L830,448L800.6,431ZM859.4,517L859.4,431M830,534L830,448M800.6,517L800.6,431M859.4,517L830,534L800.6,517"/><path class="e" d="M830,414L859.4,431L830,448L800.6,431ZM859.4,517L859.4,431M830,534L830,448M800.6,517L800.6,431M859.4,517L830,534L800.6,517"/><path class="e2" d="M855.1,502.3L834.3,514.3M855.1,485.1L834.3,497.1M855.1,467.9L834.3,479.9M855.1,450.7L834.3,462.7"/><path class="led" d="M805.8,511.4L812.7,515.4M805.8,494.2L812.7,498.2M805.8,477L812.7,481M805.8,459.8L812.7,463.8"/><g class="glow"><path class="shirt" d="M817,392L825,388Q830,392 835,388L843,392L849,400L842,403L842,416L818,416L818,403L811,400ZM825,388L830,396L835,388"/></g></g></g><text class="lb zh mi dim" x="880" y="436">JD · SOP · policy</text><text class="lb en mi dim" x="880" y="436">JD · SOP · policy</text></g><g data-b="3" class=""><g class="rt t"><path class="lh" pathLength="1" d="M830,517L902,558.5"/><path class="ln" id="r0b" pathLength="1" d="M830,517L902,558.5"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#r0b"/></animateMotion></circle></g><g class="wf t"><polygon class="f1" points="930.5,530.5 1020.6,582.5 963.5,615.5 873.4,563.5"/><polygon class="f2" points="873.4,575.5 963.5,627.5 963.5,615.5 873.4,563.5"/><polygon class="f3" points="1020.6,594.5 963.5,627.5 963.5,615.5 1020.6,582.5"/><path class="h" d="M930.5,530.5L1020.6,582.5L963.5,615.5L873.4,563.5ZM1020.6,594.5L1020.6,582.5M963.5,627.5L963.5,615.5M873.4,575.5L873.4,563.5M1020.6,594.5L963.5,627.5L873.4,575.5"/><path class="e" d="M930.5,530.5L1020.6,582.5L963.5,615.5L873.4,563.5ZM1020.6,594.5L1020.6,582.5M963.5,627.5L963.5,615.5M873.4,575.5L873.4,563.5M1020.6,594.5L963.5,627.5L873.4,575.5"/><polygon class="f1" points="930.5,513.5 1020.6,565.5 963.5,598.5 873.4,546.5"/><polygon class="f2" points="873.4,558.5 963.5,610.5 963.5,598.5 873.4,546.5"/><polygon class="f3" points="1020.6,577.5 963.5,610.5 963.5,598.5 1020.6,565.5"/><path class="h" d="M930.5,513.5L1020.6,565.5L963.5,598.5L873.4,546.5ZM1020.6,577.5L1020.6,565.5M963.5,610.5L963.5,598.5M873.4,558.5L873.4,546.5M1020.6,577.5L963.5,610.5L873.4,558.5"/><path class="e" d="M930.5,513.5L1020.6,565.5L963.5,598.5L873.4,546.5ZM1020.6,577.5L1020.6,565.5M963.5,610.5L963.5,598.5M873.4,558.5L873.4,546.5M1020.6,577.5L963.5,610.5L873.4,558.5"/><polygon class="f1" points="930.5,496.5 1020.6,548.5 963.5,581.5 873.4,529.5"/><polygon class="f2" points="873.4,541.5 963.5,593.5 963.5,581.5 873.4,529.5"/><polygon class="f3" points="1020.6,560.5 963.5,593.5 963.5,581.5 1020.6,548.5"/><path class="h" d="M930.5,496.5L1020.6,548.5L963.5,581.5L873.4,529.5ZM1020.6,560.5L1020.6,548.5M963.5,593.5L963.5,581.5M873.4,541.5L873.4,529.5M1020.6,560.5L963.5,593.5L873.4,541.5"/><path class="e" d="M930.5,496.5L1020.6,548.5L963.5,581.5L873.4,529.5ZM1020.6,560.5L1020.6,548.5M963.5,593.5L963.5,581.5M873.4,541.5L873.4,529.5M1020.6,560.5L963.5,593.5L873.4,541.5"/><path class="led" d="M1009.4,595L974.7,615M1009.4,578L974.7,598M1009.4,561L974.7,581"/></g><text class="lb zh mid ma" x="947" y="656">公司 workspace</text><text class="lb en mid ma" x="947" y="656">COMPANY WORKSPACE</text></g><g data-b="3" class=""><g class="wf m dimmed"><polygon class="f1" points="1142.2,311.5 1192.4,340.5 1157.8,360.5 1107.6,331.5"/><polygon class="f2" points="1107.6,335.5 1157.8,364.5 1157.8,360.5 1107.6,331.5"/><polygon class="f3" points="1192.4,344.5 1157.8,364.5 1157.8,360.5 1192.4,340.5"/><path class="h" d="M1142.2,311.5L1192.4,340.5L1157.8,360.5L1107.6,331.5ZM1192.4,344.5L1192.4,340.5M1157.8,364.5L1157.8,360.5M1107.6,335.5L1107.6,331.5M1192.4,344.5L1157.8,364.5L1107.6,335.5"/><path class="e" d="M1142.2,311.5L1192.4,340.5L1157.8,360.5L1107.6,331.5ZM1192.4,344.5L1192.4,340.5M1157.8,364.5L1157.8,360.5M1107.6,335.5L1107.6,331.5M1192.4,344.5L1157.8,364.5L1107.6,335.5"/><polygon class="f1" points="1142.2,311.5 1192.4,340.5 1200.2,298 1150,269"/><path class="h" d="M1142.2,311.5L1192.4,340.5L1200.2,298L1150,269Z"/><path class="e" d="M1142.2,311.5L1192.4,340.5L1200.2,298L1150,269Z"/><path class="e2" d="M1151,305.4L1179.6,321.9M1152.8,295.3L1173.6,307.3M1154.7,285.1L1167.7,292.6"/></g><path class="slash" d="M1100,290L1200,380"/><g class="xm"><circle cx="1150" cy="335" r="15"/><path d="M1143.3,328.3L1156.8,341.8M1156.8,328.3L1143.3,341.8"/></g><text class="lb zh mid ma" x="1150" y="238">個人電腦</text><text class="lb en mid ma" x="1150" y="238">PERSONAL PC</text><text class="lb zh mid ma warnt" x="1150" y="418">沒有制服</text><text class="lb en mid ma warnt" x="1150" y="418">NO UNIFORM</text></g><g data-b="3" class=""><g class="tc"><g class="zh"><path class="tr" d="M335,86h52M893,86h52"/><text class="tt" x="640" y="100">每個職位一件制服</text></g><g class="en"><path class="tr" d="M290,86h52M938,86h52"/><text class="tt tte" x="640" y="100">ONE ROLE · ONE UNIFORM</text></g></g></g></g></g><!--/S0-->
+<!--S1--><g class="sc" id="s1" data-beats="4" data-ms="2200" data-cam="1:1.25,450,430|2:1.12,620,380" data-wx="1" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">02<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">報到</text><text class="ct en" x="40" y="76">DAY ONE</text></g><g class="cam"><polygon class="plat t" points="419.4,285 800.4,505 540.6,655 159.6,435"/><path class="gate" d="M806,420L806,600"/><g class="wf t"><polygon class="f1" points="291.3,280 369.3,325 308.7,360 230.7,315"/><polygon class="f2" points="230.7,395 308.7,440 308.7,360 230.7,315"/><polygon class="f3" points="369.3,405 308.7,440 308.7,360 369.3,325"/><path class="h" d="M291.3,280L369.3,325L308.7,360L230.7,315ZM369.3,405L369.3,325M308.7,440L308.7,360M230.7,395L230.7,315M369.3,405L308.7,440L230.7,395"/><path class="e" d="M291.3,280L369.3,325L308.7,360L230.7,315ZM369.3,405L369.3,325M308.7,440L308.7,360M230.7,395L230.7,315M369.3,405L308.7,440L230.7,395"/><path class="e2" d="M365.8,380.3L312.1,411.3M234.2,370.3L305.2,411.3M365.8,353.7L312.1,384.7M234.2,343.7L305.2,384.7"/><path class="win" d="M360.6,396.7L317.3,421.7M239.4,386.7L300,421.7M360.6,370L317.3,395M239.4,360L300,395M360.6,343.3L317.3,368.3M239.4,333.3L300,368.3"/><polygon class="f1" points="294.9,284.7 314.4,296 299.3,304.7 279.8,293.5"/><polygon class="f2" points="279.8,305.5 299.3,316.7 299.3,304.7 279.8,293.5"/><polygon class="f3" points="314.4,308 299.3,316.7 299.3,304.7 314.4,296"/><path class="h" d="M294.9,284.7L314.4,296L299.3,304.7L279.8,293.5ZM314.4,308L314.4,296M299.3,316.7L299.3,304.7M279.8,305.5L279.8,293.5M314.4,308L299.3,316.7L279.8,305.5"/><path class="e" d="M294.9,284.7L314.4,296L299.3,304.7L279.8,293.5ZM314.4,308L314.4,296M299.3,316.7L299.3,304.7M279.8,305.5L279.8,293.5M314.4,308L299.3,316.7L279.8,305.5"/></g><text class="lb zh mid ma" x="300" y="250">人資（HR）</text><text class="lb en mid ma" x="300" y="250">HR</text><g data-b="1" class=""><g class="ps t"><g class="rg t"><ellipse class="r0" cx="400" cy="490" rx="25.5" ry="14.7"/><ellipse class="pulse" cx="400" cy="490" rx="25.5" ry="14.7"/></g><path class="bd" d="M387.2,486.8L387.2,470.8Q387.2,458.8 400,458.8Q412.8,458.8 412.8,470.8L412.8,486.8Z"/><circle class="hd" cx="400" cy="447.6" r="8.4"/></g><g class="rt t"><path class="lh" pathLength="1" d="M430,500L565,486"/><path class="ln" id="r1a" pathLength="1" d="M430,500L565,486"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r1a"/></animateMotion></circle></g><text class="lb zh mid mi" x="500" y="470">指派</text><text class="lb en mid mi" x="500" y="470">ASSIGN</text></g><g data-b="1" class=""><g class="rg t"><ellipse class="r0" cx="600" cy="470" rx="49" ry="28.3"/><ellipse class="pulse" cx="600" cy="470" rx="49" ry="28.3"/></g><g class="wf t"><polygon class="f1" points="600,367 629.4,384 600,401 570.6,384"/><polygon class="f2" points="570.6,470 600,487 600,401 570.6,384"/><polygon class="f3" points="629.4,470 600,487 600,401 629.4,384"/><path class="h" d="M600,367L629.4,384L600,401L570.6,384ZM629.4,470L629.4,384M600,487L600,401M570.6,470L570.6,384M629.4,470L600,487L570.6,470"/><path class="e" d="M600,367L629.4,384L600,401L570.6,384ZM629.4,470L629.4,384M600,487L600,401M570.6,470L570.6,384M629.4,470L600,487L570.6,470"/><path class="e2" d="M625.1,455.3L604.3,467.3M625.1,438.1L604.3,450.1M625.1,420.9L604.3,432.9M625.1,403.7L604.3,415.7"/><path class="led" d="M575.8,464.4L582.7,468.4M575.8,447.2L582.7,451.2M575.8,430L582.7,434M575.8,412.8L582.7,416.8"/><g class="glow"><path class="shirt" d="M587,345L595,341Q600,345 605,341L613,345L619,353L612,356L612,369L588,369L588,356L581,353ZM595,341L600,349L605,341"/></g></g><text class="lb zh mid ma" x="600" y="532">採購專員</text><text class="lb en mid ma" x="600" y="532">BUYER</text></g><g data-b="3" class=""><g class="rt u"><path class="lh" pathLength="1" d="M604,322Q740,160 876,250"/><path class="ln" id="r1b" pathLength="1" d="M604,322Q740,160 876,250"/><circle class="pk" r="5"><animateMotion dur="2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#r1b"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="2s" begin="-1.7s" repeatCount="indefinite"><mpath href="#r1b"/></animateMotion></circle></g></g><g data-b="2" class=""><g class="mvg fly" data-m="3" style="--mx:-385px;--my:-12px"><g transform="translate(985,262)"><g class="doc paper"><rect class="cd" x="-107" y="-48" width="214" height="96" rx="7"/><text class="ci zh" x="-92" y="-22">配對碼</text><text class="ci en" x="-92" y="-22">PAIRING CODE</text><text class="code" x="-92" y="12">KITE-MAPLE</text><text class="ci2 zh" x="-92" y="34">一次性 · 會過期</text><text class="ci2 en" x="-92" y="34">ONE USE · EXPIRES</text></g></g><rect class="beam" x="979" y="310" width="12" height="94"/></g></g><g data-b="3" class=""><g class="mvg walk" data-m="3" style="--mx:170px;--my:0px"><g class="ps m"><g class="rg m"><ellipse class="r0" cx="985" cy="482" rx="31.8" ry="18.4"/><ellipse class="pulse" cx="985" cy="482" rx="31.8" ry="18.4"/></g><path class="bd" d="M969,478L969,458Q969,443 985,443Q1001,443 1001,458L1001,478Z"/><circle class="hd" cx="985" cy="429" r="10.5"/></g><text class="lb zh mid ma" x="985" y="548">新人甲</text><text class="lb en mid ma" x="985" y="548">NEW HIRE A</text><g class="wf m"><polygon class="f1" points="1102.2,476.5 1152.4,505.5 1117.8,525.5 1067.6,496.5"/><polygon class="f2" points="1067.6,500.5 1117.8,529.5 1117.8,525.5 1067.6,496.5"/><polygon class="f3" points="1152.4,509.5 1117.8,529.5 1117.8,525.5 1152.4,505.5"/><path class="h" d="M1102.2,476.5L1152.4,505.5L1117.8,525.5L1067.6,496.5ZM1152.4,509.5L1152.4,505.5M1117.8,529.5L1117.8,525.5M1067.6,500.5L1067.6,496.5M1152.4,509.5L1117.8,529.5L1067.6,500.5"/><path class="e" d="M1102.2,476.5L1152.4,505.5L1117.8,525.5L1067.6,496.5ZM1152.4,509.5L1152.4,505.5M1117.8,529.5L1117.8,525.5M1067.6,500.5L1067.6,496.5M1152.4,509.5L1117.8,529.5L1067.6,500.5"/><polygon class="f1" points="1102.2,476.5 1152.4,505.5 1160.2,463 1110,434"/><path class="h" d="M1102.2,476.5L1152.4,505.5L1160.2,463L1110,434Z"/><path class="e" d="M1102.2,476.5L1152.4,505.5L1160.2,463L1110,434Z"/><path class="e2" d="M1111,470.4L1139.6,486.9M1112.8,460.3L1133.6,472.3M1114.7,450.1L1127.7,457.6"/></g><text class="lb zh mid ma" x="1110" y="566">自己的 IrisGo</text><text class="lb en mid ma" x="1110" y="566">OWN IRISGO</text></g></g><g data-b="4" class=""><g class="orb m"><circle class="og" cx="1180" cy="392" r="34"/><circle class="oc" cx="1180" cy="392" r="13"/></g><text class="lb zh mid mi magt" x="1180" y="340">know-how</text><text class="lb en mid mi magt" x="1180" y="340">KNOW-HOW</text></g></g></g><!--/S1-->
+<!--S2--><g class="sc" id="s2" data-beats="8" data-ms="1900" data-cam="1:1.28,560,270|3:1.12,700,480" data-wx="2" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">03<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">配對</text><text class="ct en" x="40" y="76">PAIRING</text></g><g class="cam"><path class="band" d="M40,388H1240"/><text class="lb zh mi part" x="40" y="128">第一段 · IT</text><text class="lb en mi part" x="40" y="128">PART 1 · IT</text><text class="lb zh mi part" x="40" y="432">第二段 · 員工的 IrisGo</text><text class="lb en mi part" x="40" y="432">PART 2 · THE EMPLOYEE’S IRISGO</text><g data-b="1" class=""><g class="rg t"><ellipse class="r0" cx="300" cy="330" rx="49" ry="28.3"/><ellipse class="pulse" cx="300" cy="330" rx="49" ry="28.3"/></g><g class="wf t"><polygon class="f1" points="300,227 329.4,244 300,261 270.6,244"/><polygon class="f2" points="270.6,330 300,347 300,261 270.6,244"/><polygon class="f3" points="329.4,330 300,347 300,261 329.4,244"/><path class="h" d="M300,227L329.4,244L300,261L270.6,244ZM329.4,330L329.4,244M300,347L300,261M270.6,330L270.6,244M329.4,330L300,347L270.6,330"/><path class="e" d="M300,227L329.4,244L300,261L270.6,244ZM329.4,330L329.4,244M300,347L300,261M270.6,330L270.6,244M329.4,330L300,347L270.6,330"/><path class="e2" d="M325.1,315.3L304.3,327.3M325.1,298.1L304.3,310.1M325.1,280.9L304.3,292.9M325.1,263.7L304.3,275.7"/><path class="led" d="M275.8,324.4L282.7,328.4M275.8,307.2L282.7,311.2M275.8,290L282.7,294M275.8,272.8L282.7,276.8"/></g><text class="lb zh mid ma" x="300" y="380">worker（制服）</text><text class="lb en mid ma" x="300" y="380">WORKER (UNIFORM)</text><g class="doc paper"><rect class="beam" x="464" y="259" width="12" height="63"/><rect class="cd" x="372" y="185" width="196" height="74" rx="7"/><text class="ci zh" x="384" y="211">配對碼 ＋ 指紋</text><text class="ci en" x="384" y="211">CODE + FINGERPRINT</text><text class="code sm" x="384" y="241">9F:2C:71:A0</text></g></g><g data-b="1" class=""><g class="rt t"><path class="lh" pathLength="1" d="M346,322L590,322"/><path class="ln" id="r2a" pathLength="1" d="M346,322L590,322"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r2a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-2s" repeatCount="indefinite"><mpath href="#r2a"/></animateMotion></circle></g></g><g data-b="1" class=""><g class="wf t"><polygon class="f1" points="640,246 712.7,288 640,330 567.3,288"/><polygon class="f2" points="567.3,318 640,360 640,330 567.3,288"/><polygon class="f3" points="712.7,318 640,360 640,330 712.7,288"/><path class="h" d="M640,246L712.7,288L640,330L567.3,288ZM712.7,318L712.7,288M640,360L640,330M567.3,318L567.3,288M712.7,318L640,360L567.3,318"/><path class="e" d="M640,246L712.7,288L640,330L567.3,288ZM712.7,318L712.7,288M640,360L640,330M567.3,318L567.3,288M712.7,318L640,360L567.3,318"/></g><g class="rg t"><ellipse class="r0" cx="640" cy="318" rx="63.7" ry="36.8"/><ellipse class="pulse" cx="640" cy="318" rx="63.7" ry="36.8"/></g><text class="lb zh mid ma" x="640" y="382">公司 hub</text><text class="lb en mid ma" x="640" y="382">COMPANY HUB</text></g><g data-b="2" class=""><g class="ps t"><g class="rg t"><ellipse class="r0" cx="860" cy="300" rx="25.5" ry="14.7"/><ellipse class="pulse" cx="860" cy="300" rx="25.5" ry="14.7"/></g><path class="bd" d="M847.2,296.8L847.2,280.8Q847.2,268.8 860,268.8Q872.8,268.8 872.8,280.8L872.8,296.8Z"/><circle class="hd" cx="860" cy="257.6" r="8.4"/></g><g class="ck "><circle cx="860" cy="210" r="14"/><path d="M853.7,210.3L858.6,215.3L867,205.1"/></g><g class="rt t"><path class="lh" pathLength="1" d="M828,312L700,316"/><path class="ln" id="r2b" pathLength="1" d="M828,312L700,316"/><circle class="pk" r="5"><animateMotion dur="1.6s" begin="-0.6s" repeatCount="indefinite"><mpath href="#r2b"/></animateMotion></circle></g><text class="lb zh mid ma" x="860" y="352">IT 核准</text><text class="lb en mid ma" x="860" y="352">IT APPROVES</text></g><g class="wf m"><polygon class="f1" points="1102.2,516.5 1152.4,545.5 1117.8,565.5 1067.6,536.5"/><polygon class="f2" points="1067.6,540.5 1117.8,569.5 1117.8,565.5 1067.6,536.5"/><polygon class="f3" points="1152.4,549.5 1117.8,569.5 1117.8,565.5 1152.4,545.5"/><path class="h" d="M1102.2,516.5L1152.4,545.5L1117.8,565.5L1067.6,536.5ZM1152.4,549.5L1152.4,545.5M1117.8,569.5L1117.8,565.5M1067.6,540.5L1067.6,536.5M1152.4,549.5L1117.8,569.5L1067.6,540.5"/><path class="e" d="M1102.2,516.5L1152.4,545.5L1117.8,565.5L1067.6,536.5ZM1152.4,549.5L1152.4,545.5M1117.8,569.5L1117.8,565.5M1067.6,540.5L1067.6,536.5M1152.4,549.5L1117.8,569.5L1067.6,540.5"/><polygon class="f1" points="1102.2,516.5 1152.4,545.5 1160.2,503 1110,474"/><path class="h" d="M1102.2,516.5L1152.4,545.5L1160.2,503L1110,474Z"/><path class="e" d="M1102.2,516.5L1152.4,545.5L1160.2,503L1110,474Z"/><path class="e2" d="M1111,510.4L1139.6,526.9M1112.8,500.3L1133.6,512.3M1114.7,490.1L1127.7,497.6"/></g><text class="lb zh mid ma" x="1140" y="610">甲的 IrisGo</text><text class="lb en mid ma" x="1140" y="610">A’S IRISGO</text><g data-b="6" class=""><g class="ky"><circle cx="1097.6" cy="448" r="7.8"/><path d="M1105.4,448L1126.2,448M1121,448L1121,455.8M1126.2,448L1126.2,454.5"/></g><text class="lb zh mid mi magt" x="1110" y="420">不能匯出</text><text class="lb en mid mi magt" x="1110" y="420">NON-EXPORTABLE</text></g><g data-b="7" class=""><text class="lb zh mid mi" x="440" y="690">＋選用核准模組</text><text class="lb en mid mi" x="440" y="690">+ OPTIONAL MODULE</text></g><g data-b="3" class=""><g class="rt m"><path class="lh" pathLength="1" d="M1060,560L962,590"/><path class="ln" id="r2s0" pathLength="1" d="M1060,560L962,590"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.7s" repeatCount="indefinite"><mpath href="#r2s0"/></animateMotion></circle></g><g class="rg m"><ellipse class="r0" cx="962" cy="590" rx="20.8" ry="12"/><ellipse class="pulse" cx="962" cy="590" rx="20.8" ry="12"/></g><circle class="dot m" cx="962" cy="590" r="5"/><text class="mono-s" x="962" y="564">KITE-MAPLE</text><text class="lb zh mid ma lo" x="962" y="630">輸入配對碼</text><text class="lb en mid ma lo" x="962" y="630">ENTER CODE</text></g><g data-b="4" class=""><g class="rt m"><path class="lh" pathLength="1" d="M962,590L834,628"/><path class="ln" id="r2s1" pathLength="1" d="M962,590L834,628"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r2s1"/></animateMotion></circle></g><g class="rg m"><ellipse class="r0" cx="834" cy="628" rx="20.8" ry="12"/><ellipse class="pulse" cx="834" cy="628" rx="20.8" ry="12"/></g><circle class="dot m" cx="834" cy="628" r="5"/><text class="lb zh mid ma" x="834" y="598">確認公司</text><text class="lb en mid ma" x="834" y="598">VERIFY COMPANY</text></g><g data-b="5" class=""><g class="rt m"><path class="lh" pathLength="1" d="M834,628L702,646"/><path class="ln" id="r2s2" pathLength="1" d="M834,628L702,646"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#r2s2"/></animateMotion></circle></g><g class="rg m"><ellipse class="r0" cx="702" cy="646" rx="20.8" ry="12"/><ellipse class="pulse" cx="702" cy="646" rx="20.8" ry="12"/></g><circle class="dot m" cx="702" cy="646" r="5"/><text class="lb zh mid ma" x="702" y="686">SSO 登入</text><text class="lb en mid ma" x="702" y="686">SSO SIGN-IN</text></g><g data-b="6" class=""><g class="rt m"><path class="lh" pathLength="1" d="M702,646L570,646"/><path class="ln" id="r2s3" pathLength="1" d="M702,646L570,646"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.7s" repeatCount="indefinite"><mpath href="#r2s3"/></animateMotion></circle></g><g class="rg m"><ellipse class="r0" cx="570" cy="646" rx="20.8" ry="12"/><ellipse class="pulse" cx="570" cy="646" rx="20.8" ry="12"/></g><circle class="dot m" cx="570" cy="646" r="5"/><g class="ky"><circle cx="560.8" cy="644" r="5.4"/><path d="M566.2,644L580.6,644M577,644L577,649.4M580.6,644L580.6,648.5"/></g><text class="lb zh mid ma" x="570" y="616">裝置金鑰</text><text class="lb en mid ma" x="570" y="616">DEVICE KEY</text></g><g data-b="7" class=""><g class="rt m"><path class="lh" pathLength="1" d="M570,646L440,628"/><path class="ln" id="r2s4" pathLength="1" d="M570,646L440,628"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r2s4"/></animateMotion></circle></g><g class="rg m"><ellipse class="r0" cx="440" cy="628" rx="20.8" ry="12"/><ellipse class="pulse" cx="440" cy="628" rx="20.8" ry="12"/></g><circle class="dot m" cx="440" cy="628" r="5"/><g class="ck tk"><circle cx="440" cy="626" r="11"/><path d="M435.1,626.2L438.9,630.2L445.5,622.2"/></g><g data-b="7"><ellipse class="opt" cx="440" cy="628" rx="46" ry="26"/></g><text class="lb zh mid ma" x="440" y="668">公司核准</text><text class="lb en mid ma" x="440" y="668">APPROVAL</text></g><g data-b="8" class=""><g class="rt u"><path class="lh" pathLength="1" d="M440,628L312,590"/><path class="ln" id="r2s5" pathLength="1" d="M440,628L312,590"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#r2s5"/></animateMotion></circle></g><g class="rg t"><ellipse class="r0" cx="312" cy="590" rx="20.8" ry="12"/><ellipse class="pulse" cx="312" cy="590" rx="20.8" ry="12"/></g><circle class="dot t" cx="312" cy="590" r="5"/><g class="glow"><path class="shirt" d="M302.3,579.3L308.3,576.3Q312,579.3 315.8,576.3L321.8,579.3L326.3,585.3L321,587.5L321,597.3L303,597.3L303,587.5L297.8,585.3ZM308.3,576.3L312,582.3L315.8,576.3"/></g><text class="lb zh mid ma" x="312" y="630">穿上制服</text><text class="lb en mid ma" x="312" y="630">UNIFORM ON</text></g><g data-b="8" class=""><g class="rt uv"><path class="lh" pathLength="1" d="M308,572L301,358"/><path class="ln" id="r2z" pathLength="1" d="M308,572L301,358"/><circle class="pk" r="5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath href="#r2z"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#r2z"/></animateMotion></circle></g><g class="glow"><path class="shirt" d="M287,188L295,184Q300,188 305,184L313,188L319,196L312,199L312,212L288,212L288,199L281,196ZM295,184L300,192L305,184"/></g></g></g></g><!--/S2-->
+<!--S3--><g class="sc" id="s3" data-beats="7" data-ms="2200" data-cam="1:1.2,380,430|3:1.08,700,400" data-wx="3" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">04<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">上班</text><text class="ct en" x="40" y="76">WORKDAY</text></g><g class="cam"><polygon class="plat t" points="736.7,205 1187,465 823.3,675 373,415"/><g class="ps m"><g class="rg m"><ellipse class="r0" cx="118" cy="432" rx="28.7" ry="16.5"/><ellipse class="pulse" cx="118" cy="432" rx="28.7" ry="16.5"/></g><path class="bd" d="M103.6,428.4L103.6,410.4Q103.6,396.9 118,396.9Q132.4,396.9 132.4,410.4L132.4,428.4Z"/><circle class="hd" cx="118" cy="384.3" r="9.5"/></g><g class="wf m"><polygon class="f1" points="192.2,449.5 242.4,478.5 207.8,498.5 157.6,469.5"/><polygon class="f2" points="157.6,473.5 207.8,502.5 207.8,498.5 157.6,469.5"/><polygon class="f3" points="242.4,482.5 207.8,502.5 207.8,498.5 242.4,478.5"/><path class="h" d="M192.2,449.5L242.4,478.5L207.8,498.5L157.6,469.5ZM242.4,482.5L242.4,478.5M207.8,502.5L207.8,498.5M157.6,473.5L157.6,469.5M242.4,482.5L207.8,502.5L157.6,473.5"/><path class="e" d="M192.2,449.5L242.4,478.5L207.8,498.5L157.6,469.5ZM242.4,482.5L242.4,478.5M207.8,502.5L207.8,498.5M157.6,473.5L157.6,469.5M242.4,482.5L207.8,502.5L157.6,473.5"/><polygon class="f1" points="192.2,449.5 157.6,469.5 149.8,427 184.4,407"/><path class="h" d="M192.2,449.5L157.6,469.5L149.8,427L184.4,407Z"/><path class="e" d="M192.2,449.5L157.6,469.5L149.8,427L184.4,407Z"/><path class="e2" d="M184.3,442.9L167.8,452.4M182.4,432.8L172,438.8M180.6,422.6L176.2,425.1"/></g><text class="lb zh mid ma" x="170" y="548">甲的 IrisGo</text><text class="lb en mid ma" x="170" y="548">A’S IRISGO</text><g data-b="1" class=""><g class="doc mag"><rect class="cd" x="145" y="329" width="120" height="46" rx="7"/><text class="code sm" x="160" y="360">&gt;_</text><rect class="bar" x="188" y="342" width="50" height="3.5" rx="1.75"/><rect class="bar" x="188" y="352" width="34" height="3.5" rx="1.75"/></g></g><g data-b="1" class=""><g class="rt m"><path class="lh" pathLength="1" d="M250,452L520,452"/><path class="ln" id="r3a" pathLength="1" d="M250,452L520,452"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-0.7s" repeatCount="indefinite"><mpath href="#r3a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#r3a"/></animateMotion></circle></g><text class="lb zh mid ma magt" x="385" y="438">指令</text><text class="lb en mid ma magt" x="385" y="438">COMMAND</text></g><g data-b="2" class=""><g class="wf t"><polygon class="f1" points="540,380 612.7,422 540,464 467.3,422"/><polygon class="f2" points="467.3,452 540,494 540,464 467.3,422"/><polygon class="f3" points="612.7,452 540,494 540,464 612.7,422"/><path class="h" d="M540,380L612.7,422L540,464L467.3,422ZM612.7,452L612.7,422M540,494L540,464M467.3,452L467.3,422M612.7,452L540,494L467.3,452"/><path class="e" d="M540,380L612.7,422L540,464L467.3,422ZM612.7,452L612.7,422M540,494L540,464M467.3,452L467.3,422M612.7,452L540,494L467.3,452"/></g><g class="rg t"><ellipse class="r0" cx="540" cy="452" rx="63.7" ry="36.8"/><ellipse class="pulse" cx="540" cy="452" rx="63.7" ry="36.8"/></g><text class="lb zh mid ma" x="540" y="515">公司 hub</text><text class="lb en mid ma" x="540" y="515">COMPANY HUB</text><g class="rt m"><path class="lh" pathLength="1" d="M572,420L690,352"/><path class="ln" id="r3b" pathLength="1" d="M572,420L690,352"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r3b"/></animateMotion></circle></g></g><g data-b="2" class=""><g class="rg t"><ellipse class="r0" cx="720" cy="330" rx="46.5" ry="26.9"/><ellipse class="pulse" cx="720" cy="330" rx="46.5" ry="26.9"/></g><g class="wf t"><polygon class="f1" points="720,227 749.4,244 720,261 690.6,244"/><polygon class="f2" points="690.6,330 720,347 720,261 690.6,244"/><polygon class="f3" points="749.4,330 720,347 720,261 749.4,244"/><path class="h" d="M720,227L749.4,244L720,261L690.6,244ZM749.4,330L749.4,244M720,347L720,261M690.6,330L690.6,244M749.4,330L720,347L690.6,330"/><path class="e" d="M720,227L749.4,244L720,261L690.6,244ZM749.4,330L749.4,244M720,347L720,261M690.6,330L690.6,244M749.4,330L720,347L690.6,330"/><path class="e2" d="M745.1,315.3L724.3,327.3M745.1,298.1L724.3,310.1M745.1,280.9L724.3,292.9M745.1,263.7L724.3,275.7"/><path class="led" d="M695.8,324.4L702.7,328.4M695.8,307.2L702.7,311.2M695.8,290L702.7,294M695.8,272.8L702.7,276.8"/><g class="glow"><path class="shirt" d="M707,205L715,201Q720,205 725,201L733,205L739,213L732,216L732,229L708,229L708,216L701,213ZM715,201L720,209L725,201"/></g></g><text class="lb zh end ma" x="632" y="300">制服</text><text class="lb en end ma" x="632" y="300">UNIFORM</text></g><g data-b="3" class=""><g class="wf t"><polygon class="f1" points="885,235 924.8,258 885,281 845.2,258"/><polygon class="f2" points="845.2,292 885,315 885,281 845.2,258"/><polygon class="f3" points="924.8,292 885,315 885,281 924.8,258"/><path class="h" d="M885,235L924.8,258L885,281L845.2,258ZM924.8,292L924.8,258M885,315L885,281M845.2,292L845.2,258M924.8,292L885,315L845.2,292"/><path class="e" d="M885,235L924.8,258L885,281L845.2,258ZM924.8,292L924.8,258M885,315L885,281M845.2,292L845.2,258M924.8,292L885,315L845.2,292"/></g><text class="lb zh mid ma" x="885" y="226">採購</text><text class="lb en mid ma" x="885" y="226">PURCHASING</text><g class="wf t"><polygon class="f1" points="970,284 1009.8,307 970,330 930.2,307"/><polygon class="f2" points="930.2,341 970,364 970,330 930.2,307"/><polygon class="f3" points="1009.8,341 970,364 970,330 1009.8,307"/><path class="h" d="M970,284L1009.8,307L970,330L930.2,307ZM1009.8,341L1009.8,307M970,364L970,330M930.2,341L930.2,307M1009.8,341L970,364L930.2,341"/><path class="e" d="M970,284L1009.8,307L970,330L930.2,307ZM1009.8,341L1009.8,307M970,364L970,330M930.2,341L930.2,307M1009.8,341L970,364L930.2,341"/></g><text class="lb zh mid ma" x="970" y="275">付款</text><text class="lb en mid ma" x="970" y="275">PAYMENTS</text><g class="wf t"><polygon class="f1" points="1055,333 1094.8,356 1055,379 1015.2,356"/><polygon class="f2" points="1015.2,390 1055,413 1055,379 1015.2,356"/><polygon class="f3" points="1094.8,390 1055,413 1055,379 1094.8,356"/><path class="h" d="M1055,333L1094.8,356L1055,379L1015.2,356ZM1094.8,390L1094.8,356M1055,413L1055,379M1015.2,390L1015.2,356M1094.8,390L1055,413L1015.2,390"/><path class="e" d="M1055,333L1094.8,356L1055,379L1015.2,356ZM1094.8,390L1094.8,356M1055,413L1055,379M1015.2,390L1015.2,356M1094.8,390L1055,413L1015.2,390"/></g><text class="lb zh mid ma" x="1055" y="324">帳務</text><text class="lb en mid ma" x="1055" y="324">ACCOUNTS</text><g class="rt t"><path class="lh" pathLength="1" d="M748,262Q800,236 852,268"/><path class="ln" id="r3c" pathLength="1" d="M748,262Q800,236 852,268"/><circle class="pk" r="5"><animateMotion dur="1.6s" begin="-0.6s" repeatCount="indefinite"><mpath href="#r3c"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#r3c"/></animateMotion></circle></g><g class="ky"><circle cx="792" cy="230" r="6"/><path d="M798,230L814,230M810,230L810,236M814,230L814,235"/></g><text class="lb zh mid mi" x="800" y="205">公司的憑證</text><text class="lb en mid mi" x="800" y="205">COMPANY CREDENTIALS</text></g><g data-b="4" class=""><g class="wf t"><polygon class="f1" points="913.5,520.5 1003.6,572.5 946.5,605.5 856.4,553.5"/><polygon class="f2" points="856.4,565.5 946.5,617.5 946.5,605.5 856.4,553.5"/><polygon class="f3" points="1003.6,584.5 946.5,617.5 946.5,605.5 1003.6,572.5"/><path class="h" d="M913.5,520.5L1003.6,572.5L946.5,605.5L856.4,553.5ZM1003.6,584.5L1003.6,572.5M946.5,617.5L946.5,605.5M856.4,565.5L856.4,553.5M1003.6,584.5L946.5,617.5L856.4,565.5"/><path class="e" d="M913.5,520.5L1003.6,572.5L946.5,605.5L856.4,553.5ZM1003.6,584.5L1003.6,572.5M946.5,617.5L946.5,605.5M856.4,565.5L856.4,553.5M1003.6,584.5L946.5,617.5L856.4,565.5"/><polygon class="f1" points="913.5,503.5 1003.6,555.5 946.5,588.5 856.4,536.5"/><polygon class="f2" points="856.4,548.5 946.5,600.5 946.5,588.5 856.4,536.5"/><polygon class="f3" points="1003.6,567.5 946.5,600.5 946.5,588.5 1003.6,555.5"/><path class="h" d="M913.5,503.5L1003.6,555.5L946.5,588.5L856.4,536.5ZM1003.6,567.5L1003.6,555.5M946.5,600.5L946.5,588.5M856.4,548.5L856.4,536.5M1003.6,567.5L946.5,600.5L856.4,548.5"/><path class="e" d="M913.5,503.5L1003.6,555.5L946.5,588.5L856.4,536.5ZM1003.6,567.5L1003.6,555.5M946.5,600.5L946.5,588.5M856.4,548.5L856.4,536.5M1003.6,567.5L946.5,600.5L856.4,548.5"/><polygon class="f1" points="913.5,486.5 1003.6,538.5 946.5,571.5 856.4,519.5"/><polygon class="f2" points="856.4,531.5 946.5,583.5 946.5,571.5 856.4,519.5"/><polygon class="f3" points="1003.6,550.5 946.5,583.5 946.5,571.5 1003.6,538.5"/><path class="h" d="M913.5,486.5L1003.6,538.5L946.5,571.5L856.4,519.5ZM1003.6,550.5L1003.6,538.5M946.5,583.5L946.5,571.5M856.4,531.5L856.4,519.5M1003.6,550.5L946.5,583.5L856.4,531.5"/><path class="e" d="M913.5,486.5L1003.6,538.5L946.5,571.5L856.4,519.5ZM1003.6,550.5L1003.6,538.5M946.5,583.5L946.5,571.5M856.4,531.5L856.4,519.5M1003.6,550.5L946.5,583.5L856.4,531.5"/><path class="led" d="M992.4,585L957.7,605M992.4,568L957.7,588M992.4,551L957.7,571"/></g><text class="lb zh mid ma" x="930" y="650">公司 workspace</text><text class="lb en mid ma" x="930" y="650">COMPANY WORKSPACE</text><g class="rt t"><path class="lh" pathLength="1" d="M1040,420L1000,470"/><path class="ln" id="r3d" pathLength="1" d="M1040,420L1000,470"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r3d"/></animateMotion></circle></g><g class="mvg drop" data-m="4" style="--mx:90px;--my:-70px"><g class="doc paper"><rect class="beam" x="924" y="481" width="12" height="11"/><rect class="cd" x="875" y="423" width="110" height="58" rx="7"/><rect class="bar" x="890" y="438" width="80" height="3.5" rx="1.75"/><rect class="bar" x="890" y="447" width="64" height="3.5" rx="1.75"/><rect class="bar" x="890" y="456" width="72" height="3.5" rx="1.75"/></g></g></g><g data-b="5" class=""><g class="rt t"><path class="lh" pathLength="1" d="M520,486L250,486"/><path class="ln" id="r3e" pathLength="1" d="M520,486L250,486"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-0.7s" repeatCount="indefinite"><mpath href="#r3e"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#r3e"/></animateMotion></circle></g><text class="lb zh mid ma tealt" x="385" y="512">畫面</text><text class="lb en mid ma tealt" x="385" y="512">SCREEN</text></g><g data-b="6" class=""><g class="rt m"><path class="lh" pathLength="1" d="M240,410Q420,250 600,250"/><path class="ln" id="r3f" pathLength="1" d="M240,410Q420,250 600,250"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-1.1s" repeatCount="indefinite"><mpath href="#r3f"/></animateMotion></circle></g><g class="doc mag2"><rect class="cd" x="560" y="193" width="104" height="50" rx="7"/><text class="ci zh" x="572" y="225">brief</text><text class="ci en" x="572" y="225">brief</text><g class="lk"><rect x="642.8" y="216.4" width="14.4" height="11.2" rx="2"/><path d="M645.6,216.4V212.4a4.4,4.4 0 0 1 8.8,0V216.4"/></g></g><text class="lb zh mid mi tealt" x="612" y="172">交出去就留在公司</text><text class="lb en mid mi tealt" x="612" y="172">STAYS WITH THE COMPANY</text></g><g data-b="7" class=""><g class="wf m dimmed"><polygon class="f1" points="150,585 176,600 150,615 124,600"/><polygon class="f2" points="124,622 150,637 150,615 124,600"/><polygon class="f3" points="176,622 150,637 150,615 176,600"/><path class="h" d="M150,585L176,600L150,615L124,600ZM176,622L176,600M150,637L150,615M124,622L124,600M176,622L150,637L124,622"/><path class="e" d="M150,585L176,600L150,615L124,600ZM176,622L176,600M150,637L150,615M124,622L124,600M176,622L150,637L124,622"/></g><text class="lb zh mid ma" x="150" y="676">自己的 agent</text><text class="lb en mid ma" x="150" y="676">OWN AGENT</text><path class="deny" d="M182,616L684,616"/><g class="xm"><circle cx="700" cy="616" r="15"/><path d="M693.3,609.3L706.8,622.8M706.8,609.3L693.3,622.8"/></g><text class="lb zh mid ma warnt" x="700" y="662">擋下</text><text class="lb en mid ma warnt" x="700" y="662">BLOCKED</text></g></g></g><!--/S3-->
+<!--S4--><g class="sc" id="s4" data-beats="7" data-ms="2700" data-cam="2:1.16,430,450|3:1.32,640,330|5:1.14,760,420|6:1,640,360" data-wx="4" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">05<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">交接</text><text class="ct en" x="40" y="76">HANDOVER</text></g><g class="cam"><g class="rg t"><ellipse class="r0" cx="640" cy="470" rx="66.1" ry="38.2"/><ellipse class="pulse" cx="640" cy="470" rx="66.1" ry="38.2"/></g><g class="wf t glow2"><polygon class="f1" points="640,341.3 676.8,362.5 640,383.8 603.2,362.5"/><polygon class="f2" points="603.2,470 640,491.3 640,383.8 603.2,362.5"/><polygon class="f3" points="676.8,470 640,491.3 640,383.8 676.8,362.5"/><path class="h" d="M640,341.3L676.8,362.5L640,383.8L603.2,362.5ZM676.8,470L676.8,362.5M640,491.3L640,383.8M603.2,470L603.2,362.5M676.8,470L640,491.3L603.2,470"/><path class="e" d="M640,341.3L676.8,362.5L640,383.8L603.2,362.5ZM676.8,470L676.8,362.5M640,491.3L640,383.8M603.2,470L603.2,362.5M676.8,470L640,491.3L603.2,470"/><path class="e2" d="M672.5,451L644.3,467.3M672.5,429.5L644.3,445.8M672.5,408L644.3,424.3M672.5,386.5L644.3,402.8"/><path class="led" d="M608.4,462.3L615.3,466.3M608.4,440.8L615.3,444.8M608.4,419.3L615.3,423.3M608.4,397.8L615.3,401.8"/><g class="glow"><path class="shirt" d="M623.8,313.8L633.8,308.8Q640,313.8 646.3,308.8L656.3,313.8L663.8,323.8L655,327.5L655,343.8L625,343.8L625,327.5L616.3,323.8ZM633.8,308.8L640,318.8L646.3,308.8"/></g></g><text class="lb zh mid ma" x="640" y="552">採購專員的制服</text><text class="lb en mid ma" x="640" y="552">BUYER UNIFORM</text><g data-b="1" class=""><path class="tether" d="M418,265L640,300M550,209L640,300M730,209L640,300M862,265L640,300"/><g class="doc paper"><rect class="cd" x="332" y="213" width="172" height="50" rx="7"/><text class="ci zh mid" x="418" y="244">對話與檔案</text><text class="ci en mid" x="418" y="243">Conversations · files</text></g><g class="doc paper"><rect class="cd" x="464" y="157" width="172" height="50" rx="7"/><text class="ci zh mid" x="550" y="188">承諾與待辦</text><text class="ci en mid" x="550" y="187">Commitments · to-dos</text></g><g class="doc paper"><rect class="cd" x="644" y="157" width="172" height="50" rx="7"/><text class="ci zh mid" x="730" y="188">夥伴往來</text><text class="ci en mid" x="730" y="187">Partner thread</text></g><g class="doc paper"><rect class="cd" x="776" y="213" width="172" height="50" rx="7"/><text class="ci zh mid" x="862" y="244">稽核紀錄</text><text class="ci en mid" x="862" y="243">Audit trail</text></g></g><g data-b="3" class=""><text class="lb zh mid ma tealt" x="640" y="120">留在職位</text><text class="lb en mid ma tealt" x="640" y="120">STAYS WITH THE ROLE</text></g><g class="wf t"><polygon class="f1" points="1156.5,142 1212,174 1163.5,202 1108,170"/><polygon class="f2" points="1108,234 1163.5,266 1163.5,202 1108,170"/><polygon class="f3" points="1212,238 1163.5,266 1163.5,202 1212,174"/><path class="h" d="M1156.5,142L1212,174L1163.5,202L1108,170ZM1212,238L1212,174M1163.5,266L1163.5,202M1108,234L1108,170M1212,238L1163.5,266L1108,234"/><path class="e" d="M1156.5,142L1212,174L1163.5,202L1108,170ZM1212,238L1212,174M1163.5,266L1163.5,202M1108,234L1108,170M1212,238L1163.5,266L1108,234"/><path class="e2" d="M1208.5,218.7L1166.9,242.7M1111.5,214.7L1160,242.7M1208.5,197.3L1166.9,221.3M1111.5,193.3L1160,221.3"/><path class="win" d="M1203.3,232.3L1172.1,250.3M1116.7,228.3L1154.8,250.3M1203.3,211L1172.1,229M1116.7,207L1154.8,229M1203.3,189.7L1172.1,207.7M1116.7,185.7L1154.8,207.7"/><polygon class="f1" points="1157.9,142.5 1171.8,150.5 1159.7,157.5 1145.8,149.5"/><polygon class="f2" points="1145.8,161.5 1159.7,169.5 1159.7,157.5 1145.8,149.5"/><polygon class="f3" points="1171.8,162.5 1159.7,169.5 1159.7,157.5 1171.8,150.5"/><path class="h" d="M1157.9,142.5L1171.8,150.5L1159.7,157.5L1145.8,149.5ZM1171.8,162.5L1171.8,150.5M1159.7,169.5L1159.7,157.5M1145.8,161.5L1145.8,149.5M1171.8,162.5L1159.7,169.5L1145.8,161.5"/><path class="e" d="M1157.9,142.5L1171.8,150.5L1159.7,157.5L1145.8,149.5ZM1171.8,162.5L1171.8,150.5M1159.7,169.5L1159.7,157.5M1145.8,161.5L1145.8,149.5M1171.8,162.5L1159.7,169.5L1145.8,161.5"/></g><text class="lb zh mid ma" x="1160" y="118">夥伴公司</text><text class="lb en mid ma" x="1160" y="118">PARTNER CO.</text><g data-b="1" class=""><g class="rt t"><path class="lh" pathLength="1" d="M1112,262Q900,300 676,318"/><path class="ln" id="r4p" pathLength="1" d="M1112,262Q900,300 676,318"/><circle class="pk" r="5"><animateMotion dur="2.6s" begin="-1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r4p"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="2.6s" begin="-2.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#r4p"/></animateMotion></circle></g></g><g data-b="1" class=""><g class="bub pb"><rect x="930" y="146" width="164" height="34" rx="11"/><text class="bt zh" x="942" y="168">夥伴</text><text class="bt en" x="942" y="168">PARTNER</text><rect class="bar" x="1016" y="158" width="64" height="3.5" rx="1.75"/><rect class="bar" x="1016" y="167" width="44" height="3.5" rx="1.75"/></g><g class="bub mb"><rect x="956" y="188" width="150" height="34" rx="11"/><text class="bt zh" x="968" y="210">甲</text><text class="bt en" x="968" y="210">A</text><rect class="bar" x="1042" y="200" width="50" height="3.5" rx="1.75"/><rect class="bar" x="1042" y="209" width="30" height="3.5" rx="1.75"/></g></g><g data-b="7" class=""><g class="bub mb"><rect x="956" y="230" width="150" height="34" rx="11"/><text class="bt zh" x="968" y="252">乙</text><text class="bt en" x="968" y="252">B</text><rect class="bar" x="1042" y="242" width="50" height="3.5" rx="1.75"/><rect class="bar" x="1042" y="251" width="30" height="3.5" rx="1.75"/></g></g><g data-x="2" class="fadeout"><g class="ps m"><g class="rg m"><ellipse class="r0" cx="200" cy="470" rx="31.8" ry="18.4"/><ellipse class="pulse" cx="200" cy="470" rx="31.8" ry="18.4"/></g><path class="bd" d="M184,466L184,446Q184,431 200,431Q216,431 216,446L216,466Z"/><circle class="hd" cx="200" cy="417" r="10.5"/></g><g class="wf m"><polygon class="f1" points="274.2,483.5 324.4,512.5 289.8,532.5 239.6,503.5"/><polygon class="f2" points="239.6,507.5 289.8,536.5 289.8,532.5 239.6,503.5"/><polygon class="f3" points="324.4,516.5 289.8,536.5 289.8,532.5 324.4,512.5"/><path class="h" d="M274.2,483.5L324.4,512.5L289.8,532.5L239.6,503.5ZM324.4,516.5L324.4,512.5M289.8,536.5L289.8,532.5M239.6,507.5L239.6,503.5M324.4,516.5L289.8,536.5L239.6,507.5"/><path class="e" d="M274.2,483.5L324.4,512.5L289.8,532.5L239.6,503.5ZM324.4,516.5L324.4,512.5M289.8,536.5L289.8,532.5M239.6,507.5L239.6,503.5M324.4,516.5L289.8,536.5L239.6,507.5"/><polygon class="f1" points="274.2,483.5 239.6,503.5 231.8,461 266.4,441"/><path class="h" d="M274.2,483.5L239.6,503.5L231.8,461L266.4,441Z"/><path class="e" d="M274.2,483.5L239.6,503.5L231.8,461L266.4,441Z"/><path class="e2" d="M266.3,476.9L249.8,486.4M264.4,466.8L254,472.8M262.6,456.6L258.2,459.1"/></g><text class="lb zh mid ma" x="214" y="552">前任甲</text><text class="lb en mid ma" x="214" y="552">PREVIOUS: A</text></g><g data-b="1" class=""><g data-x="2" class=""><g class="rt u"><path class="lh" pathLength="1" d="M318,486L586,474"/><path class="ln" id="r4a" pathLength="1" d="M318,486L586,474"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-1.1s" repeatCount="indefinite"><mpath href="#r4a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#r4a"/></animateMotion></circle></g></g></g><g data-b="2" class=""><path class="deny" d="M318,486L586,474"/><g class="xm"><circle cx="452" cy="480" r="16"/><path d="M444.8,472.8L459.2,487.2M459.2,472.8L444.8,487.2"/></g><text class="lb zh mid ma warnt" x="452" y="446">配對撤銷</text><text class="lb en mid ma warnt" x="452" y="446">PAIRING REVOKED</text><text class="lb zh mid mi warnt" x="452" y="526">session 中斷</text><text class="lb en mid mi warnt" x="452" y="526">SESSION CUT</text></g><g data-b="4" class=""><g class="doc mag2"><rect class="cd" x="346" y="330" width="188" height="56" rx="7"/><g class="lk"><rect x="363.9" y="354.2" width="16.2" height="12.6" rx="2.3"/><path d="M367.1,354.2V349.7a5,5 0 0 1 9.9,0V354.2"/></g><text class="ci zh" x="392" y="363">甲的個人 brief</text><text class="ci en" x="392" y="363">A’s personal brief</text></g><g class="stamp"><g class="zh"><rect x="474" y="378" width="96" height="28" rx="5"/><text x="522" y="398">不交接</text></g><g class="en"><rect x="440" y="378" width="140" height="28" rx="5"/><text x="510" y="397">NOT HANDED OVER</text></g></g></g><g data-b="4" class=""><g class="doc paper sm"><rect class="cd" x="294" y="575" width="252" height="54" rx="7"/><text class="ci zh mid" x="420" y="596">前任標出的私人項目</text><text class="ci en mid" x="420" y="596">Private items A marked</text><text class="ci2 zh mid" x="420" y="618">主管確認後不交接</text><text class="ci2 en mid" x="420" y="618">not handed over once confirmed</text></g></g><g data-b="5" class=""><g class="doc paper"><rect class="beam" x="844" y="410" width="12" height="64"/><rect class="cd" x="775" y="358" width="150" height="52" rx="7"/><text class="ci zh mid" x="850" y="390">交接 brief</text><text class="ci en mid" x="850" y="390">Handover brief</text></g><g class="ck "><circle cx="925" cy="362" r="14"/><path d="M918.7,362.3L923.6,367.3L932,357.1"/></g><text class="lb zh ma tealt" x="948" y="369">主管確認</text><text class="lb en ma tealt" x="948" y="369">MANAGER CONFIRMS</text></g><g data-b="6" class=""><g class="rt u"><path class="lh" pathLength="1" d="M694,474L1004,478"/><path class="ln" id="r4b" pathLength="1" d="M694,474L1004,478"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r4b"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="1.8s" begin="-2s" repeatCount="indefinite"><mpath href="#r4b"/></animateMotion></circle></g><g class="ps m"><g class="rg m"><ellipse class="r0" cx="1060" cy="470" rx="31.8" ry="18.4"/><ellipse class="pulse" cx="1060" cy="470" rx="31.8" ry="18.4"/></g><path class="bd" d="M1044,466L1044,446Q1044,431 1060,431Q1076,431 1076,446L1076,466Z"/><circle class="hd" cx="1060" cy="417" r="10.5"/></g><text class="lb zh mid ma" x="1060" y="552">接任乙</text><text class="lb en mid ma" x="1060" y="552">SUCCESSOR B</text></g><g data-b="7" class=""><g class="tc"><g class="zh"><path class="tr" d="M370,674h52M858,674h52"/><text class="tt" x="640" y="688">換人，不換制服</text></g><g class="en"><path class="tr" d="M260,674h52M968,674h52"/><text class="tt tte" x="640" y="688">NEW PERSON · SAME UNIFORM</text></g></g></g></g></g><!--/S4-->
+<!--S5--><g class="sc" id="s5" data-beats="5" data-ms="2300" data-cam="1:1.08,640,420|3:1.18,600,520|5:1,640,360" data-wx="5" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">06<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">合併職務</text><text class="ct en" x="40" y="76">MERGE</text></g><g class="cam"><polygon class="plat t" points="544.7,225 995.1,485 735.3,635 284.9,375"/><g data-b="1" class=""><g data-x="2" class=""><g class="mvg " data-n="2" style="--nx:200px;--ny:0px"><g class="rg t"><ellipse class="r0" cx="400" cy="400" rx="49" ry="28.3"/><ellipse class="pulse" cx="400" cy="400" rx="49" ry="28.3"/></g><g class="wf t"><polygon class="f1" points="400,291.8 430.9,309.7 400,327.6 369.1,309.7"/><polygon class="f2" points="369.1,400 400,417.9 400,327.6 369.1,309.7"/><polygon class="f3" points="430.9,400 400,417.9 400,327.6 430.9,309.7"/><path class="h" d="M400,291.8L430.9,309.7L400,327.6L369.1,309.7ZM430.9,400L430.9,309.7M400,417.9L400,327.6M369.1,400L369.1,309.7M430.9,400L400,417.9L369.1,400"/><path class="e" d="M400,291.8L430.9,309.7L400,327.6L369.1,309.7ZM430.9,400L430.9,309.7M400,417.9L400,327.6M369.1,400L369.1,309.7M430.9,400L400,417.9L369.1,400"/><path class="e2" d="M426.6,384.4L404.3,397.3M426.6,366.4L404.3,379.2M426.6,348.3L404.3,361.2M426.6,330.3L404.3,343.1"/><path class="led" d="M374.3,394L381.2,398M374.3,375.9L381.2,379.9M374.3,357.9L381.2,361.9M374.3,339.8L381.2,343.8"/><g class="glow"><path class="shirt" d="M386.4,268.8L394.8,264.6Q400,268.8 405.3,264.6L413.7,268.8L420,277.2L412.6,280.3L412.6,294L387.4,294L387.4,280.3L380.1,277.2ZM394.8,264.6L400,273L405.3,264.6"/></g></g><text class="lb zh mid ma" x="400" y="470">供應商管理制服</text><text class="lb en mid ma" x="400" y="470">SUPPLIER MGMT</text><g class="chip"><rect x="322" y="497" width="156" height="30" rx="7"/><text class="ct2 zh" x="400" y="518">整理報價</text><text class="ct2 en" x="400" y="517">Prepare quotes</text></g><g class="chip"><rect x="322" y="533" width="156" height="30" rx="7"/><text class="ct2 zh" x="400" y="554">查詢訂單</text><text class="ct2 en" x="400" y="553">Look up orders</text></g><g class="chip"><rect x="322" y="569" width="156" height="30" rx="7"/><text class="ct2 zh" x="400" y="590">建立供應商</text><text class="ct2 en" x="400" y="589">Create supplier</text></g></g></g></g><g data-b="1" class=""><g data-x="2" class=""><g class="mvg " data-n="2" style="--nx:-200px;--ny:0px"><g class="rg t"><ellipse class="r0" cx="880" cy="400" rx="49" ry="28.3"/><ellipse class="pulse" cx="880" cy="400" rx="49" ry="28.3"/></g><g class="wf t"><polygon class="f1" points="880,291.8 910.9,309.7 880,327.6 849.1,309.7"/><polygon class="f2" points="849.1,400 880,417.9 880,327.6 849.1,309.7"/><polygon class="f3" points="910.9,400 880,417.9 880,327.6 910.9,309.7"/><path class="h" d="M880,291.8L910.9,309.7L880,327.6L849.1,309.7ZM910.9,400L910.9,309.7M880,417.9L880,327.6M849.1,400L849.1,309.7M910.9,400L880,417.9L849.1,400"/><path class="e" d="M880,291.8L910.9,309.7L880,327.6L849.1,309.7ZM910.9,400L910.9,309.7M880,417.9L880,327.6M849.1,400L849.1,309.7M910.9,400L880,417.9L849.1,400"/><path class="e2" d="M906.6,384.4L884.3,397.3M906.6,366.4L884.3,379.2M906.6,348.3L884.3,361.2M906.6,330.3L884.3,343.1"/><path class="led" d="M854.3,394L861.2,398M854.3,375.9L861.2,379.9M854.3,357.9L861.2,361.9M854.3,339.8L861.2,343.8"/><g class="glow"><path class="shirt" d="M866.4,268.8L874.8,264.6Q880,268.8 885.3,264.6L893.7,268.8L900,277.2L892.6,280.3L892.6,294L867.4,294L867.4,280.3L860.1,277.2ZM874.8,264.6L880,273L885.3,264.6"/></g></g><text class="lb zh mid ma" x="880" y="470">付款作業制服</text><text class="lb en mid ma" x="880" y="470">PAYMENT OPS</text><g class="chip"><rect x="802" y="497" width="156" height="30" rx="7"/><text class="ct2 zh" x="880" y="518">對帳</text><text class="ct2 en" x="880" y="517">Reconcile</text></g><g class="chip"><rect x="802" y="533" width="156" height="30" rx="7"/><text class="ct2 zh" x="880" y="554">查詢發票</text><text class="ct2 en" x="880" y="553">Look up invoices</text></g><g class="chip"><rect x="802" y="569" width="156" height="30" rx="7"/><text class="ct2 zh" x="880" y="590">核准付款</text><text class="ct2 en" x="880" y="589">Approve payment</text></g></g></g></g><g data-b="2" class=""><g class="grow"><g class="rg t"><ellipse class="r0" cx="640" cy="400" rx="75.9" ry="43.8"/><ellipse class="pulse" cx="640" cy="400" rx="75.9" ry="43.8"/></g><g class="wf t glow2"><polygon class="f1" points="640,250.7 682.7,275.3 640,300 597.3,275.3"/><polygon class="f2" points="597.3,400 640,424.7 640,300 597.3,275.3"/><polygon class="f3" points="682.7,400 640,424.7 640,300 682.7,275.3"/><path class="h" d="M640,250.7L682.7,275.3L640,300L597.3,275.3ZM682.7,400L682.7,275.3M640,424.7L640,300M597.3,400L597.3,275.3M682.7,400L640,424.7L597.3,400"/><path class="e" d="M640,250.7L682.7,275.3L640,300L597.3,275.3ZM682.7,400L682.7,275.3M640,424.7L640,300M597.3,400L597.3,275.3M682.7,400L640,424.7L597.3,400"/><path class="e2" d="M678.4,377.6L644.3,397.2M678.4,352.6L644.3,372.3M678.4,327.7L644.3,347.3M678.4,302.7L644.3,322.4"/><path class="led" d="M602.5,390.5L609.4,394.5M602.5,365.6L609.4,369.6M602.5,340.7L609.4,344.7M602.5,315.7L609.4,319.7"/><g class="glow"><path class="shirt" d="M621.2,218.8L632.8,213Q640,218.8 647.3,213L658.9,218.8L667.6,230.4L657.4,234.7L657.4,253.6L622.6,253.6L622.6,234.7L612.5,230.4ZM632.8,213L640,224.6L647.3,213"/></g></g></g><text class="lb zh mid ma" x="640" y="482">供應鏈營運制服</text><text class="lb en mid ma" x="640" y="482">SUPPLY CHAIN OPS</text><g class="chip"><rect x="392" y="515" width="156" height="30" rx="7"/><text class="ct2 zh" x="470" y="536">整理報價</text><text class="ct2 en" x="470" y="535">Prepare quotes</text></g><g class="chip"><rect x="562" y="515" width="156" height="30" rx="7"/><text class="ct2 zh" x="640" y="536">查詢訂單</text><text class="ct2 en" x="640" y="535">Look up orders</text></g><g class="chip" data-h="3" data-k="4"><rect x="732" y="515" width="156" height="30" rx="7"/><g class="ix"><g class="xm"><circle cx="748" cy="530" r="8"/><path d="M744.4,526.4L751.6,533.6M751.6,526.4L744.4,533.6"/></g></g><g class="iv"><g class="ck "><circle cx="748" cy="530" r="8"/><path d="M744.4,530.2L747.2,533L752,527.2"/></g></g><text class="ct2 zh" x="818" y="536">建立供應商</text><text class="ct2 en" x="818" y="535">Create supplier</text></g><g class="chip"><rect x="392" y="557" width="156" height="30" rx="7"/><text class="ct2 zh" x="470" y="578">對帳</text><text class="ct2 en" x="470" y="577">Reconcile</text></g><g class="chip"><rect x="562" y="557" width="156" height="30" rx="7"/><text class="ct2 zh" x="640" y="578">查詢發票</text><text class="ct2 en" x="640" y="577">Look up invoices</text></g><g class="chip" data-h="3" data-k="4"><rect x="732" y="557" width="156" height="30" rx="7"/><g class="ix"><g class="xm"><circle cx="748" cy="572" r="8"/><path d="M744.4,568.4L751.6,575.6M751.6,568.4L744.4,575.6"/></g></g><g class="iv"><g class="ck "><circle cx="748" cy="572" r="8"/><path d="M744.4,572.2L747.2,575L752,569.2"/></g></g><text class="ct2 zh" x="818" y="578">核准付款</text><text class="ct2 en" x="818" y="577">Approve payment</text></g></g><g data-b="3" class=""><rect class="scan" x="372" y="506" width="60" height="92"/><g class="sod" data-k="4"><g class="ix"><g class="xm"><circle cx="232" cy="552" r="13"/><path d="M226.2,546.2L237.9,557.9M237.9,546.2L226.2,557.9"/></g></g><g class="iv"><g class="ck "><circle cx="232" cy="552" r="13"/><path d="M226.2,552.3L230.7,556.9L238.5,547.5"/></g></g><text class="lb zh ma" x="254" y="559">SoD 檢查</text><text class="lb en ma" x="254" y="559">SoD CHECK</text></g></g><g data-b="4" class=""><g class="ps t"><g class="rg t"><ellipse class="r0" cx="1040" cy="570" rx="25.5" ry="14.7"/><ellipse class="pulse" cx="1040" cy="570" rx="25.5" ry="14.7"/></g><path class="bd" d="M1027.2,566.8L1027.2,550.8Q1027.2,538.8 1040,538.8Q1052.8,538.8 1052.8,550.8L1052.8,566.8Z"/><circle class="hd" cx="1040" cy="527.6" r="8.4"/></g><g class="rt t"><path class="lh" pathLength="1" d="M1010,580L896,574"/><path class="ln" id="r5a" pathLength="1" d="M1010,580L896,574"/><circle class="pk" r="5"><animateMotion dur="1.4s" begin="-0.5s" repeatCount="indefinite"><mpath href="#r5a"/></animateMotion></circle></g><text class="lb zh mid ma" x="1040" y="620">第二位核准人</text><text class="lb en mid ma" x="1040" y="620">SECOND APPROVER</text><text class="lb zh mid mi tealt" x="1040" y="468">雙人核准</text><text class="lb en mid mi tealt" x="1040" y="468">TWO-PERSON</text></g><g data-b="5" class=""><g class="ck big"><circle cx="640" cy="130" r="15"/><path d="M633.3,130.3L638.5,135.7L647.5,124.8"/></g><text class="lb zh mid ma tealt" x="640" y="182">檢查通過 · 發出</text><text class="lb en mid ma tealt" x="640" y="182">CHECK PASSED · ISSUED</text></g></g></g><!--/S5-->
+<!--S6--><g class="sc" id="s6" data-beats="5" data-ms="2300" data-cam="1:1.12,620,440|3:1.16,900,420|5:1,640,360" data-wx="6" data-wy="0"><g class="chap"><text class="cn" x="40" y="50">07<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">離職</text><text class="ct en" x="40" y="76">LEAVING</text></g><g class="cam"><g transform="translate(0,-50)"><polygon class="plat t" points="354,295 665.8,475 406,625 94.2,445"/><g class="rg t"><ellipse class="r0" cx="380" cy="440" rx="51.4" ry="29.7"/><ellipse class="pulse" cx="380" cy="440" rx="51.4" ry="29.7"/></g><g class="wf t"><polygon class="f1" points="380,337 409.4,354 380,371 350.6,354"/><polygon class="f2" points="350.6,440 380,457 380,371 350.6,354"/><polygon class="f3" points="409.4,440 380,457 380,371 409.4,354"/><path class="h" d="M380,337L409.4,354L380,371L350.6,354ZM409.4,440L409.4,354M380,457L380,371M350.6,440L350.6,354M409.4,440L380,457L350.6,440"/><path class="e" d="M380,337L409.4,354L380,371L350.6,354ZM409.4,440L409.4,354M380,457L380,371M350.6,440L350.6,354M409.4,440L380,457L350.6,440"/><path class="e2" d="M405.1,425.3L384.3,437.3M405.1,408.1L384.3,420.1M405.1,390.9L384.3,402.9M405.1,373.7L384.3,385.7"/><path class="led" d="M355.8,434.4L362.7,438.4M355.8,417.2L362.7,421.2M355.8,400L362.7,404M355.8,382.8L362.7,386.8"/></g><text class="lb zh mid ma" x="380" y="516">採購專員的制服</text><text class="lb en mid ma" x="380" y="516">BUYER UNIFORM</text><g class="mvg fly" data-m="2" style="--mx:440px;--my:50px"><g class="glow"><path class="shirt" d="M367,288L375,284Q380,288 385,284L393,288L399,296L392,299L392,312L368,312L368,299L361,296ZM375,284L380,292L385,284"/></g></g><g data-b="1" class=""><g data-x="2" class=""><g class="rt t"><path class="lh" pathLength="1" d="M420,452L782,470"/><path class="ln" id="r6a" pathLength="1" d="M420,452L782,470"/><circle class="pk" r="5"><animateMotion dur="2s" begin="-0.9s" repeatCount="indefinite"><mpath href="#r6a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="2s" begin="-2.1s" repeatCount="indefinite"><mpath href="#r6a"/></animateMotion></circle></g></g></g><g data-b="2" class=""><g class="ck "><circle cx="278" cy="572" r="12"/><path d="M272.6,572.2L276.8,576.6L284,567.8"/></g><text class="lb zh ma tealt" x="298" y="579">已歸還，等下一位</text><text class="lb en ma tealt" x="298" y="579">RETURNED · READY FOR NEXT</text></g><g class="mvg walk" data-m="5" style="--mx:-60px;--my:0px"><g class="ps m"><g class="rg m"><ellipse class="r0" cx="820" cy="480" rx="31.8" ry="18.4"/><ellipse class="pulse" cx="820" cy="480" rx="31.8" ry="18.4"/></g><path class="bd" d="M804,476L804,456Q804,441 820,441Q836,441 836,456L836,476Z"/><circle class="hd" cx="820" cy="427" r="10.5"/></g><g class="wf m"><polygon class="f1" points="912.2,501.5 962.4,530.5 927.8,550.5 877.6,521.5"/><polygon class="f2" points="877.6,525.5 927.8,554.5 927.8,550.5 877.6,521.5"/><polygon class="f3" points="962.4,534.5 927.8,554.5 927.8,550.5 962.4,530.5"/><path class="h" d="M912.2,501.5L962.4,530.5L927.8,550.5L877.6,521.5ZM962.4,534.5L962.4,530.5M927.8,554.5L927.8,550.5M877.6,525.5L877.6,521.5M962.4,534.5L927.8,554.5L877.6,525.5"/><path class="e" d="M912.2,501.5L962.4,530.5L927.8,550.5L877.6,521.5ZM962.4,534.5L962.4,530.5M927.8,554.5L927.8,550.5M877.6,525.5L877.6,521.5M962.4,534.5L927.8,554.5L877.6,525.5"/><polygon class="f1" points="912.2,501.5 962.4,530.5 970.2,488 920,459"/><path class="h" d="M912.2,501.5L962.4,530.5L970.2,488L920,459Z"/><path class="e" d="M912.2,501.5L962.4,530.5L970.2,488L920,459Z"/><path class="e2" d="M921,495.4L949.6,511.9M922.8,485.3L943.6,497.3M924.7,475.1L937.7,482.6"/></g><text class="lb zh mid ma" x="820" y="562">離職的人</text><text class="lb en mid ma" x="820" y="562">THE PERSON LEAVING</text><g data-b="1" class=""><rect class="beam" x="914" y="396" width="12" height="98"/><g class="ghost d0" data-x="3"><rect class="sett" x="839" y="290" width="172" height="30" rx="7"/><text class="ct2 zh" x="925" y="311">公司 hub 網址</text><text class="ct2 en" x="925" y="310">Hub address</text><path class="strk" d="M851,305H999"/></g><g class="ghost d1" data-x="3"><rect class="sett" x="839" y="328" width="172" height="30" rx="7"/><text class="ct2 zh" x="925" y="349">裝置金鑰</text><text class="ct2 en" x="925" y="348">Device key</text><path class="strk" d="M851,343H999"/></g><g class="ghost d2" data-x="3"><rect class="sett" x="839" y="366" width="172" height="30" rx="7"/><text class="ct2 zh" x="925" y="387">職位清單</text><text class="ct2 en" x="925" y="386">Role list</text><path class="strk" d="M851,381H999"/></g></g><g data-b="4" class=""><g class="wf empty"><polygon class="f1" points="1110,540 1165.4,572 1110,604 1054.6,572"/><polygon class="f2" points="1054.6,612 1110,644 1110,604 1054.6,572"/><polygon class="f3" points="1165.4,612 1110,644 1110,604 1165.4,572"/><path class="h" d="M1110,540L1165.4,572L1110,604L1054.6,572ZM1165.4,612L1165.4,572M1110,644L1110,604M1054.6,612L1054.6,572M1165.4,612L1110,644L1054.6,612"/><path class="e" d="M1110,540L1165.4,572L1110,604L1054.6,572ZM1165.4,612L1165.4,572M1110,644L1110,604M1054.6,612L1054.6,572M1165.4,612L1110,644L1054.6,612"/></g><text class="lb zh mid mi" x="1110" y="522">這台電腦上的公司資料</text><text class="lb en mid mi" x="1110" y="522">COMPANY DATA ON THIS PC</text><text class="lb zh mid ma tealt" x="1110" y="682">沒有，不用清</text><text class="lb en mid ma tealt" x="1110" y="682">NONE · NOTHING TO CLEAN</text></g><g data-b="5" class=""><path class="trail" d="M842,420Q1010,452 1172,346"/><g class="orb m"><circle class="og" cx="1190" cy="336" r="36"/><circle class="oc" cx="1190" cy="336" r="14"/></g><text class="lb zh end ma magt" x="1240" y="270">經驗 · 習慣 · know-how</text><text class="lb en end ma magt" x="1240" y="270">EXPERIENCE · HABITS · KNOW-HOW</text></g></g></g></g></g><!--/S6-->
+<!--S7--><g class="sc" id="s7" data-beats="3" data-ms="2400" data-cam="" data-wx="7" data-wy="0" data-entry="1.3"><g class="chap"><text class="cn" x="40" y="50">08<tspan class="cdim"> / 08</tspan></text><text class="ct zh" x="40" y="76">總結</text><text class="ct en" x="40" y="76">SUMMARY</text></g><g class="cam"><g data-b="1" class=""><g class="mvg " data-m="1" style="--mx:150px;--my:0px"><g class="wf t"><polygon class="f1" points="360,524 470.9,588 360,652 249.1,588"/><polygon class="f2" points="249.1,600 360,664 360,652 249.1,588"/><polygon class="f3" points="470.9,600 360,664 360,652 470.9,588"/><path class="h" d="M360,524L470.9,588L360,652L249.1,588ZM470.9,600L470.9,588M360,664L360,652M249.1,600L249.1,588M470.9,600L360,664L249.1,600"/><path class="e" d="M360,524L470.9,588L360,652L249.1,588ZM470.9,600L470.9,588M360,664L360,652M249.1,600L249.1,588M470.9,600L360,664L249.1,600"/><polygon class="f1" points="360,444 470.9,508 360,572 249.1,508"/><polygon class="f2" points="249.1,520 360,584 360,572 249.1,508"/><polygon class="f3" points="470.9,520 360,584 360,572 470.9,508"/><path class="h" d="M360,444L470.9,508L360,572L249.1,508ZM470.9,520L470.9,508M360,584L360,572M249.1,520L249.1,508M470.9,520L360,584L249.1,520"/><path class="e" d="M360,444L470.9,508L360,572L249.1,508ZM470.9,520L470.9,508M360,584L360,572M249.1,520L249.1,508M470.9,520L360,584L249.1,520"/><polygon class="f1" points="360,364 470.9,428 360,492 249.1,428"/><polygon class="f2" points="249.1,440 360,504 360,492 249.1,428"/><polygon class="f3" points="470.9,440 360,504 360,492 470.9,428"/><path class="h" d="M360,364L470.9,428L360,492L249.1,428ZM470.9,440L470.9,428M360,504L360,492M249.1,440L249.1,428M470.9,440L360,504L249.1,440"/><path class="e" d="M360,364L470.9,428L360,492L249.1,428ZM470.9,440L470.9,428M360,504L360,492M249.1,440L249.1,428M470.9,440L360,504L249.1,440"/><polygon class="f1" points="360,284 470.9,348 360,412 249.1,348"/><polygon class="f2" points="249.1,360 360,424 360,412 249.1,348"/><polygon class="f3" points="470.9,360 360,424 360,412 470.9,348"/><path class="h" d="M360,284L470.9,348L360,412L249.1,348ZM470.9,360L470.9,348M360,424L360,412M249.1,360L249.1,348M470.9,360L360,424L249.1,360"/><path class="e" d="M360,284L470.9,348L360,412L249.1,348ZM470.9,360L470.9,348M360,424L360,412M249.1,360L249.1,348M470.9,360L360,424L249.1,360"/></g><text class="lb zh end ma tl" x="232" y="598">稽核紀錄</text><text class="lb en end ma tl" x="232" y="598">Audit trail</text><text class="lb zh end ma tl" x="232" y="518">公司的憑證</text><text class="lb en end ma tl" x="232" y="518">Company credentials</text><text class="lb zh end ma tl" x="232" y="438">工作 context</text><text class="lb en end ma tl" x="232" y="438">Work context</text><text class="lb zh end ma tl" x="232" y="358">制服款式</text><text class="lb en end ma tl" x="232" y="358">Uniform style</text><text class="lb sub mi end" x="232" y="382">JD · SOP · policy</text><text class="lb zh mid ma hd tealt" x="360" y="150">職位擁有</text><text class="lb en mid ma hd tealt" x="360" y="150">THE ROLE OWNS</text></g></g><g data-b="2" class=""><g class="mvg " data-m="2" style="--mx:-150px;--my:0px"><g class="wf m"><polygon class="f1" points="920,524 1030.9,588 920,652 809.1,588"/><polygon class="f2" points="809.1,600 920,664 920,652 809.1,588"/><polygon class="f3" points="1030.9,600 920,664 920,652 1030.9,588"/><path class="h" d="M920,524L1030.9,588L920,652L809.1,588ZM1030.9,600L1030.9,588M920,664L920,652M809.1,600L809.1,588M1030.9,600L920,664L809.1,600"/><path class="e" d="M920,524L1030.9,588L920,652L809.1,588ZM1030.9,600L1030.9,588M920,664L920,652M809.1,600L809.1,588M1030.9,600L920,664L809.1,600"/><polygon class="f1" points="920,444 1030.9,508 920,572 809.1,508"/><polygon class="f2" points="809.1,520 920,584 920,572 809.1,508"/><polygon class="f3" points="1030.9,520 920,584 920,572 1030.9,508"/><path class="h" d="M920,444L1030.9,508L920,572L809.1,508ZM1030.9,520L1030.9,508M920,584L920,572M809.1,520L809.1,508M1030.9,520L920,584L809.1,520"/><path class="e" d="M920,444L1030.9,508L920,572L809.1,508ZM1030.9,520L1030.9,508M920,584L920,572M809.1,520L809.1,508M1030.9,520L920,584L809.1,520"/><polygon class="f1" points="920,364 1030.9,428 920,492 809.1,428"/><polygon class="f2" points="809.1,440 920,504 920,492 809.1,428"/><polygon class="f3" points="1030.9,440 920,504 920,492 1030.9,428"/><path class="h" d="M920,364L1030.9,428L920,492L809.1,428ZM1030.9,440L1030.9,428M920,504L920,492M809.1,440L809.1,428M1030.9,440L920,504L809.1,440"/><path class="e" d="M920,364L1030.9,428L920,492L809.1,428ZM1030.9,440L1030.9,428M920,504L920,492M809.1,440L809.1,428M1030.9,440L920,504L809.1,440"/><polygon class="f1" points="920,284 1030.9,348 920,412 809.1,348"/><polygon class="f2" points="809.1,360 920,424 920,412 809.1,348"/><polygon class="f3" points="1030.9,360 920,424 920,412 1030.9,348"/><path class="h" d="M920,284L1030.9,348L920,412L809.1,348ZM1030.9,360L1030.9,348M920,424L920,412M809.1,360L809.1,348M1030.9,360L920,424L809.1,360"/><path class="e" d="M920,284L1030.9,348L920,412L809.1,348ZM1030.9,360L1030.9,348M920,424L920,412M809.1,360L809.1,348M1030.9,360L920,424L809.1,360"/></g><text class="lb zh  ma tl" x="1048" y="598">自己的 IrisGo</text><text class="lb en  ma tl" x="1048" y="598">Their own IrisGo</text><text class="lb zh  ma tl" x="1048" y="518">工作習慣</text><text class="lb en  ma tl" x="1048" y="518">Work habits</text><text class="lb zh  ma tl" x="1048" y="438">know-how</text><text class="lb en  ma tl" x="1048" y="438">Know-how</text><text class="lb zh  ma tl" x="1048" y="358">經驗</text><text class="lb en  ma tl" x="1048" y="358">Experience</text><text class="lb zh mid ma hd magt" x="920" y="150">人擁有</text><text class="lb en mid ma hd magt" x="920" y="150">THE PERSON OWNS</text></g></g><g data-b="2" class=""><g class="rt m"><path class="lh" pathLength="1" d="M780,372L500,372"/><path class="ln" id="r7a" pathLength="1" d="M780,372L500,372"/><circle class="pk" r="5"><animateMotion dur="2s" begin="-0.7s" repeatCount="indefinite"><mpath href="#r7a"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="2s" begin="-1.9s" repeatCount="indefinite"><mpath href="#r7a"/></animateMotion></circle></g><text class="lb zh mid ma magt" x="640" y="356">指令</text><text class="lb en mid ma magt" x="640" y="356">COMMAND</text><g class="rt t"><path class="lh" pathLength="1" d="M500,420L780,420"/><path class="ln" id="r7b" pathLength="1" d="M500,420L780,420"/><circle class="pk" r="5"><animateMotion dur="2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#r7b"/></animateMotion></circle><circle class="pk" r="5"><animateMotion dur="2s" begin="-1.7s" repeatCount="indefinite"><mpath href="#r7b"/></animateMotion></circle></g><text class="lb zh mid ma tealt" x="640" y="452">畫面</text><text class="lb en mid ma tealt" x="640" y="452">SCREEN</text></g></g></g><!--/S7-->
+</svg>
+</div>
+<section class="cap" aria-live="polite">
+<!--C0--><div class="cap-s" data-i="0"><h2><span class="zh">每個職位掛一件制服</span><span class="en" lang="en">Every role has its own uniform</span></h2><ol class="subs"><li data-b="1"><span class="zh">範例公司有三個職位：採購專員、應付帳款專員、軟體產品經理。</span><span class="en" lang="en">Example Co. has three roles: Buyer, Accounts payable clerk and Software product manager.</span></li><li data-b="2"><span class="zh">每個職位掛一件制服。制服款式＝JD＋SOP＋policy，由公司定義。</span><span class="en" lang="en">Every role has its own uniform. A uniform style is the JD, the SOP and the policy, and the company defines it.</span></li><li data-b="3"><span class="zh">制服都放在公司的 workspace（server），不在任何人的電腦上。個人電腦上沒有制服。</span><span class="en" lang="en">The uniforms live in the company workspace (server), not on anyone’s computer. There are no uniforms on personal computers.</span></li></ol></div><!--/C0-->
+<!--C1--><div class="cap-s" data-i="1" hidden><h2><span class="zh">報到：HR 把新人指派到職位</span><span class="en" lang="en">Day one: HR assigns the new hire to a role</span></h2><ol class="subs"><li data-b="1"><span class="zh">人資（HR）建好職位，把新人指派到採購專員。</span><span class="en" lang="en">HR sets up the role and assigns the new hire to Buyer.</span></li><li data-b="2"><span class="zh">新人拿到一組配對碼 KITE-MAPLE，綁定這位新人和這個職位。只能用一次，會過期。</span><span class="en" lang="en">The new hire gets the pairing code KITE-MAPLE. It is tied to this person and this role. One use, and it expires.</span></li><li data-b="3"><span class="zh">新人甲今天到職，帶著自己的 IrisGo 來上班。</span><span class="en" lang="en">New hire A starts today and arrives with their own IrisGo.</span></li><li data-b="4"><span class="zh">自己的經驗和習慣也帶來了：know-how 留在自己的 IrisGo 裡。</span><span class="en" lang="en">Their own experience and habits come along. The know-how stays in their own IrisGo.</span></li></ol></div><!--/C1-->
+<!--C2--><div class="cap-s" data-i="2" hidden><h2><span class="zh">配對：兩段，然後穿上制服</span><span class="en" lang="en">Pairing: two parts, then the uniform goes on</span></h2><ol class="subs"><li data-b="1"><span class="zh">第一段由 IT 做：讓公司配發的 worker（制服）加入公司 hub，每台一次。worker 顯示配對碼和指紋。</span><span class="en" lang="en">IT does the first part: it adds the company-issued worker (the uniform) to the company hub, once per worker. The worker shows a pairing code and a fingerprint.</span></li><li data-b="2"><span class="zh">IT 在管理畫面核准。</span><span class="en" lang="en">IT approves it in the control panel.</span></li><li data-b="3"><span class="zh">第二段是新人的 IrisGo。輸入配對碼，公司 hub 用它找到對的職位。</span><span class="en" lang="en">The second part is the new hire’s IrisGo. Enter the pairing code; the company hub uses it to find the right role.</span></li><li data-b="4"><span class="zh">確認是自己的公司：核對公司名稱與網域。</span><span class="en" lang="en">Confirm it is their own company: check the company name and domain.</span></li><li data-b="5"><span class="zh">用公司帳號登入（SSO），公司確認是這位員工。</span><span class="en" lang="en">Sign in with the company account (SSO). The company confirms who is signing in.</span></li><li data-b="6"><span class="zh">產生裝置金鑰。金鑰留在這台電腦，不能匯出。</span><span class="en" lang="en">Create a device key. The key stays on this computer and cannot be exported.</span></li><li data-b="7"><span class="zh">公司核准。可再加選用的額外核准模組。</span><span class="en" lang="en">The company approves. An optional extra approval module can be added.</span></li><li data-b="8"><span class="zh">穿上制服：同一件制服，綁在這個職位上。</span><span class="en" lang="en">The uniform goes on: the same uniform, tied to the role.</span></li></ol></div><!--/C2-->
+<!--C3--><div class="cap-s" data-i="3" hidden><h2><span class="zh">上班：指令進去，畫面出來</span><span class="en" lang="en">Workday: commands go in, screens come out</span></h2><ol class="subs"><li data-b="1"><span class="zh">甲在自己的 IrisGo 送出指令：「整理本週待簽的採購單」。</span><span class="en" lang="en">A sends a command from their own IrisGo: “Sort this week’s purchase orders waiting for sign-off.”</span></li><li data-b="2"><span class="zh">指令經過公司 hub，交給制服。hub 管 worker、配對、核准、稽核。</span><span class="en" lang="en">The command goes through the company hub and is passed to the uniform. The hub handles workers, pairing, approvals and audit.</span></li><li data-b="3"><span class="zh">做事的是制服：照 JD、SOP、policy，用公司的憑證碰公司內部系統（採購、付款、帳務）。</span><span class="en" lang="en">The uniform does the work. It follows the JD, SOP and policy, and uses company credentials on internal systems (purchasing, payments, accounts).</span></li><li data-b="4"><span class="zh">產出存在公司 workspace，稽核紀錄在公司這邊。</span><span class="en" lang="en">Output is saved in the company workspace. The audit trail is on the company side.</span></li><li data-b="5"><span class="zh">回到甲電腦上的是畫面。IrisGo 只顯示畫面，不存公司的內容。</span><span class="en" lang="en">What comes back to A’s computer is the screen. IrisGo shows the screen only and stores no company content.</span></li><li data-b="6"><span class="zh">甲的個人 context 裡，只有他選的工作範圍會做成 brief 交給制服。brief 交出去就留在公司。</span><span class="en" lang="en">From A’s personal context, only the work scope they chose becomes a brief for the uniform. Once handed over, the brief stays with the company.</span></li><li data-b="7"><span class="zh">甲自己的 agent 不碰公司內部系統。</span><span class="en" lang="en">A’s own agent does not touch company internal systems.</span></li></ol></div><!--/C3-->
+<!--C4--><div class="cap-s" data-i="4" hidden><h2><span class="zh">交接：換人，不換制服</span><span class="en" lang="en">Handover: the person changes, the uniform stays</span></h2><ol class="subs"><li data-b="1"><span class="zh">前任甲穿著採購專員的制服工作。夥伴公司：「報價單等你確認。」甲：「先照這組條件談。」</span><span class="en" lang="en">Previous holder A works in the Buyer uniform. Partner Co.: “The quote is waiting for your confirmation.” A: “Let’s start from these terms.”</span></li><li data-b="2"><span class="zh">換人時，甲的配對撤銷，session 中斷。</span><span class="en" lang="en">At the handover, A’s pairing is revoked and the session is cut.</span></li><li data-b="3"><span class="zh">制服和工作 context 留在職位上：對話與檔案、承諾與待辦、夥伴往來、稽核紀錄。</span><span class="en" lang="en">The uniform and the work context stay with the role: conversations and files, commitments and to-dos, the partner thread, the audit trail.</span></li><li data-b="4"><span class="zh">甲交來的個人 brief 不交接。前任標出的私人項目，主管確認後不交接。</span><span class="en" lang="en">The personal briefs A handed in are not handed over. Private items the previous holder marked are not handed over once the manager confirms.</span></li><li data-b="5"><span class="zh">制服整理交接 brief，主管確認。</span><span class="en" lang="en">The uniform prepares a handover brief and the manager confirms.</span></li><li data-b="6"><span class="zh">接任乙穿上同一件制服，帶自己的 know-how。</span><span class="en" lang="en">Successor B puts on the same uniform and brings their own know-how.</span></li><li data-b="7"><span class="zh">從同一串往來接著做。乙：「收到，從上次的條件接著談。」</span><span class="en" lang="en">B picks up the same thread. B: “Got it. Picking up from the last terms.”</span></li></ol></div><!--/C4-->
+<!--C5--><div class="cap-s" data-i="5" hidden><h2><span class="zh">合併職務：先過職責分離檢查</span><span class="en" lang="en">Merging roles: separation of duties is checked first</span></h2><ol class="subs"><li data-b="1"><span class="zh">兩件制服：供應商管理制服、付款作業制服。</span><span class="en" lang="en">Two uniforms: supplier management and payment operations.</span></li><li data-b="2"><span class="zh">合成一件範圍更大的供應鏈營運制服。一個人在 agent 的幫忙下，負責更大的範圍。</span><span class="en" lang="en">They merge into one uniform with a wider scope, for supply chain operations. One person, with an agent’s help, takes on a wider scope.</span></li><li data-b="3"><span class="zh">職責分離（SoD）檢查：「建立供應商」和「核准付款」不能在同一個人身上。</span><span class="en" lang="en">Separation of duties (SoD) check: “Create supplier” and “Approve payment” cannot sit with one person.</span></li><li data-b="4"><span class="zh">改成雙人核准：付款要第二位核准人按了，才會發出。</span><span class="en" lang="en">Changed to two-person approval: a payment goes out only after a second approver confirms it.</span></li><li data-b="5"><span class="zh">檢查通過，發出合併後的制服。</span><span class="en" lang="en">Check passed. The merged uniform is issued.</span></li></ol></div><!--/C5-->
+<!--C6--><div class="cap-s" data-i="6" hidden><h2><span class="zh">離職：歸還制服，帶走經驗</span><span class="en" lang="en">Leaving: the uniform goes back, the experience goes with you</span></h2><ol class="subs"><li data-b="1"><span class="zh">離職的人身上還穿著採購專員的制服。</span><span class="en" lang="en">The person leaving still wears the Buyer uniform.</span></li><li data-b="2"><span class="zh">制服已歸還，等下一位。</span><span class="en" lang="en">The uniform is returned, ready for the next person.</span></li><li data-b="3"><span class="zh">IrisGo 的工作設定移除：公司 hub 網址、裝置金鑰、職位清單。</span><span class="en" lang="en">IrisGo’s work settings are removed: company hub address, device key, role list.</span></li><li data-b="4"><span class="zh">這台電腦上的公司資料：沒有，不用清。</span><span class="en" lang="en">Company data on this computer: none, so nothing to clean up.</span></li><li data-b="5"><span class="zh">經驗、習慣、know-how 跟著人走。</span><span class="en" lang="en">Experience, habits and know-how go with the person.</span></li></ol></div><!--/C6-->
+<!--C7--><div class="cap-s" data-i="7" hidden><h2><span class="zh">總結：誰擁有什麼</span><span class="en" lang="en">Summary: who owns what</span></h2><ol class="subs"><li data-b="1"><span class="zh">職位擁有：制服款式（JD · SOP · policy）、工作 context（對話、檔案、承諾、夥伴往來）、公司的憑證（只在公司配發的 worker 上）、稽核紀錄（在公司這邊）。</span><span class="en" lang="en">The role owns the uniform style (JD · SOP · policy), the work context (conversations, files, commitments, partner thread), the company credentials (only on the company-issued worker) and the audit trail (on the company side).</span></li><li data-b="2"><span class="zh">人擁有：經驗、know-how、工作習慣、自己的 IrisGo。換人時，左邊留下，右邊跟著人走。</span><span class="en" lang="en">The person owns their experience, know-how, work habits and their own IrisGo. When people change, the left side stays and the right side goes with the person.</span></li><li data-b="3" class="says-li"><div class="says"><div><span class="zh">IrisGo 不把公司的內容存在你的電腦上。</span><span class="en" lang="en">IrisGo does not keep the company’s content on your computer.</span></div><div><span class="zh">工作的稽核紀錄在公司這邊。</span><span class="en" lang="en">The audit trail of the work is on the company side.</span></div><div><span class="zh">你的經驗和習慣跟著你走。</span><span class="en" lang="en">Your experience and habits go with you.</span></div></div><p class="says-note"><span class="zh">以上三句是設計目標，要等分界的前提做到、驗過才成立；今天 IrisGo 的擷取還沒避開工作畫面。</span><span class="en" lang="en">These three lines are design goals. They hold only once the boundary’s preconditions are built and verified; today IrisGo’s capture does not yet skip work screens.</span></p></li></ol></div><!--/C7-->
+</section>
+</main>
+
+<footer class="foot">
+  <div><span class="zh">demo 執行環境：OpenWorker（開源，MIT）</span><span class="en" lang="en">Demo runtime: OpenWorker (open source, MIT)</span></div>
+  <div><span class="zh">範例公司、夥伴公司與畫面中的人物皆為虛構。</span><span class="en" lang="en">Example Co., Partner Co. and every person shown are fictional.</span></div>
+  <div><span class="zh">配樂由頁面裡的程式即時合成，沒有使用任何音檔。</span><span class="en" lang="en">The music is generated live by code in this page. No audio files are used.</span></div>
+</footer>
+
+<nav class="ctl" aria-label="Controls">
+  <div class="btns">
+    <button type="button" class="btn" id="prev"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg><span class="zh">上一幕</span><span class="en" lang="en">Previous</span></button>
+    <button type="button" class="btn primary" id="play" aria-pressed="false">
+      <span class="when-pause"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="zh">播放</span><span class="en" lang="en">Play</span></span><span class="when-play"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span class="zh">暫停</span><span class="en" lang="en">Pause</span></span>
+    </button>
+    <button type="button" class="btn" id="next"><span class="zh">下一幕</span><span class="en" lang="en">Next</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <button type="button" class="btn snd" id="snd" aria-pressed="true"><svg class="ic on-i" aria-hidden="true"><use href="#i-snd"/></svg><svg class="ic off-i" aria-hidden="true"><use href="#i-mute"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="zh">配樂</span><span class="en" lang="en">Music</span></button>
+  </div>
+  <ol class="idx" id="idx">
+    <li><button type="button" data-i="0"><span class="zh">組織圖</span><span class="en" lang="en">Org chart</span></button></li>
+    <li><button type="button" data-i="1"><span class="zh">報到</span><span class="en" lang="en">Day one</span></button></li>
+    <li><button type="button" data-i="2"><span class="zh">配對</span><span class="en" lang="en">Pairing</span></button></li>
+    <li><button type="button" data-i="3"><span class="zh">上班</span><span class="en" lang="en">Workday</span></button></li>
+    <li><button type="button" data-i="4"><span class="zh">交接</span><span class="en" lang="en">Handover</span></button></li>
+    <li><button type="button" data-i="5"><span class="zh">合併職務</span><span class="en" lang="en">Merge</span></button></li>
+    <li><button type="button" data-i="6"><span class="zh">離職</span><span class="en" lang="en">Leaving</span></button></li>
+    <li><button type="button" data-i="7"><span class="zh">總結</span><span class="en" lang="en">Summary</span></button></li>
+  </ol>
+</nav>
+</div>
+
+<script>
+(function(){
+  // Background music, synthesized live with Web Audio. No audio files: every sound comes from the code below.
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var api={available:!!AC,on:true,vol:1};
+  window.UniformMusic=api;
+  if(!AC)return;
+
+  var BPM=96,ST=60/BPM/4,LEVEL=1;
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  // Pads leave the root to the bass (rootless voicings). Key: D minor / F major.
+  var CH={
+    Dm:{p:[53,57,60,64],b:38},  // Dm9: F A C E over D
+    Bb:{p:[57,60,62,65],b:46},  // Bbmaj9: A C D F over Bb
+    F:{p:[57,60,64,67],b:41},   // Fmaj9: A C E G over F
+    C:{p:[52,55,60,62],b:36},   // Cadd9: E G C D over C
+    Gm:{p:[53,58,62,69],b:43},  // Gm9: F Bb D A over G
+    Am:{p:[55,57,60,64],b:45},  // Am7: G A C E over A
+    A7:{p:[55,57,62,64],b:45}   // A7sus4: G A D E over A
+  };
+  // One entry per scene: chords, bars per chord, energy 0 (calm) to 3 (fullest); hold = stay on the last chord.
+  var SC=[
+    {c:['Dm','Bb'],bars:2,e:0},
+    {c:['F','C','Dm','Bb'],bars:1,e:1},
+    {c:['Dm','Bb','F','C'],bars:1,e:2},
+    {c:['Gm','Bb','Dm','C'],bars:1,e:3},
+    {c:['Bb','C','Am','Dm'],bars:1,e:3},
+    {c:['Gm','A7','Dm','Bb'],bars:1,e:2},
+    {c:['Bb','F','Gm','C'],bars:1,e:1},
+    {c:['Bb','C','F'],bars:1,e:0,hold:true}
+  ];
+  // Arpeggio per energy level: 16 steps per bar, index into the chord's note pool, -1 = rest.
+  var ARP=[
+    [0,-1,-1,-1,-1,-1,2,-1,-1,-1,1,-1,-1,-1,-1,-1],
+    [0,-1,1,-1,2,-1,3,-1,1,-1,2,-1,3,-1,2,-1],
+    [0,1,2,-1,3,2,1,-1,0,2,3,-1,4,3,2,1],
+    [0,1,2,3,2,1,2,3,4,3,2,1,3,4,5,4]
+  ];
+  var CUT=[850,1000,1200,1450];
+
+  function Engine(ctx,opt){
+    var only=opt&&opt.only,seed=7,sr=ctx.sampleRate;
+    function use(n){return !only||only.indexOf(n)>=0;}
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    function gain(v,to){var g=ctx.createGain();g.gain.value=v;if(to)g.connect(to);return g;}
+    function filt(type,f,q,to){var n=ctx.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;if(to)n.connect(to);return n;}
+    function pan(v,to){if(!ctx.createStereoPanner)return gain(1,to);var p=ctx.createStereoPanner();p.pan.value=v;p.connect(to);return p;}
+    function osc(type,f,t,end,to){var o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);o.stop(end);return o;}
+    var noise=ctx.createBuffer(1,sr,sr);
+    (function(d){for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;})(noise.getChannelData(0));
+    function ir(sec){
+      var n=Math.floor(sr*sec),pre=Math.floor(sr*.012),b=ctx.createBuffer(2,n,sr);
+      for(var c=0;c<2;c++){
+        var d=b.getChannelData(c),lp=0;
+        for(var i=pre;i<n;i++){lp+=(Math.random()*2-1-lp)*(.5-.4*i/n);d[i]=lp*Math.pow(1-i/n,3);}
+      }
+      return b;
+    }
+
+    // Safety limiter only: a low threshold would add the compressor's automatic makeup gain.
+    var out=gain(0),comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-1;comp.knee.value=0;comp.ratio.value=20;comp.attack.value=.003;comp.release.value=.25;
+    out.connect(comp);
+    var verb=ctx.createConvolver();verb.buffer=ir(2.8);verb.connect(gain(.8,out));
+    var dly=ctx.createDelay(1);dly.delayTime.value=ST*3;
+    var dlp=filt('lowpass',2400,.5);dly.connect(dlp);dlp.connect(gain(.32,dly));dlp.connect(gain(.55,out));dlp.connect(gain(.25,verb));
+    function bus(dry,rv,dl){var b=gain(1);b.connect(gain(dry,out));if(rv)b.connect(gain(rv,verb));if(dl)b.connect(gain(dl,dly));return b;}
+    var padBus=bus(1,.45,0),arpBus=bus(.8,.25,.4),bellBus=bus(.7,.7,.25),lowBus=bus(1,0,0),drumBus=bus(.9,.06,0),sfxBus=bus(.8,.45,0);
+    var padF=filt('lowpass',CUT[0],.6,padBus);
+    var lfo=ctx.createOscillator();lfo.frequency.value=.07;lfo.connect(gain(220,padF.frequency));lfo.start();
+    var hatP=pan(.25,drumBus);
+
+    var sc=0,pend=-1,ci=0,bar=0,st=0,first=true,nextT=0,pv=null;
+    var fv0=0,ft0=0,fv1=0,ft1=0;
+    function chord(){return CH[SC[sc].c[ci]];}
+    function pool(){var p=chord().p;return [p[0]+12,p[1]+12,p[2]+12,p[3]+12,p[0]+24,p[1]+24];}
+    // Beat bells sit above the arpeggio: two octaves of chord tones, kept at or below C7.
+    function bells(){var p=chord().p,a=[];p.forEach(function(m){a.push(m+24);if(m+36<=96)a.push(m+36);});return a.sort(function(x,y){return x-y;});}
+
+    function padOff(t,rel){
+      if(!pv)return;
+      pv.r.gain.setValueAtTime(1,t);pv.r.gain.linearRampToValueAtTime(0,t+rel);
+      pv.o.forEach(function(o){o.stop(t+rel+.05);});
+      pv=null;
+    }
+    function padOn(t){
+      padOff(t,2.6);
+      if(!use('pad'))return;
+      var r=gain(1,padF),a=gain(0,r),os=[];
+      a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.032,t+1.6);
+      chord().p.forEach(function(m){
+        [-8,8].forEach(function(d){
+          var o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=d+(rnd()-.5)*6;
+          o.connect(a);o.start(t);os.push(o);
+        });
+      });
+      pv={r:r,o:os};
+    }
+    function pluck(m,t,v){
+      var g=gain(0,pan(rnd()*.7-.35,arpBus)),f=filt('lowpass',3200,2.2,g);
+      f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(650,t+.25);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15*v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.55);
+      osc('triangle',hz(m),t,t+.6,f);
+      osc('square',hz(m)*1.003,t,t+.6,gain(.16,f));
+    }
+    function low(m,t,dur,v){
+      var g=gain(0,filt('lowpass',480,.7,lowBus)),a=.06*v;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.015);g.gain.linearRampToValueAtTime(a*.65,t+Math.min(.18,dur*.5));
+      g.gain.setValueAtTime(a*.65,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+.08);
+      osc('triangle',hz(m),t,t+dur+.1,g);
+      osc('sine',hz(m),t,t+dur+.1,gain(.8,g));
+    }
+    function kick(t,v){
+      var g=gain(0,drumBus),o=ctx.createOscillator();o.type='sine';
+      o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(46,t+.15);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*v,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+.36);
+      o.connect(g);o.start(t);o.stop(t+.4);
+    }
+    function hat(t,v){
+      var s=ctx.createBufferSource(),g=gain(0,hatP);s.buffer=noise;
+      s.connect(filt('highpass',7200,.7,g));
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045*v,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.055);
+      s.start(t,rnd()*.8);s.stop(t+.07);
+    }
+    function pump(t){var p=padBus.gain;p.setValueAtTime(1,t);p.linearRampToValueAtTime(.62,t+.03);p.linearRampToValueAtTime(1,t+.32);}
+    function bell(m,t,v){
+      [[1,1,1.8],[2.76,.25,.6],[5.4,.07,.3]].forEach(function(q){
+        var g=gain(0,bellBus);
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v*q[1],t+.005);g.gain.exponentialRampToValueAtTime(.0004,t+q[2]);
+        osc('sine',hz(m)*q[0],t,t+q[2]+.05,g);
+      });
+    }
+    function warn(t){
+      [[64,0],[61,.16]].forEach(function(n){
+        var u=t+n[1],g=gain(0,filt('lowpass',1400,.7,sfxBus));
+        g.gain.setValueAtTime(0,u);g.gain.linearRampToValueAtTime(.3,u+.01);g.gain.exponentialRampToValueAtTime(.001,u+.38);
+        osc('triangle',hz(n[0]),u,u+.42,g);
+      });
+    }
+    function whoosh(dir,t){
+      var d=1.3,s=ctx.createBufferSource(),p=pan(.5*dir,sfxBus),g=gain(0,p),f=filt('bandpass',400,1.1,g);
+      s.buffer=noise;s.loop=true;s.connect(f);
+      f.frequency.setValueAtTime(dir>0?300:2400,t);f.frequency.exponentialRampToValueAtTime(dir>0?2400:300,t+d);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+d*.5);g.gain.linearRampToValueAtTime(0,t+d);
+      if(p.pan){p.pan.setValueAtTime(.5*dir,t);p.pan.linearRampToValueAtTime(-.5*dir,t+d);}
+      s.start(t);s.stop(t+d+.05);
+    }
+    function step(t){
+      var s=SC[sc],sw=first;
+      if(pend>=0&&st%4===0){
+        sc=pend;pend=-1;s=SC[sc];ci=0;bar=0;st=0;sw=true;
+        padF.frequency.setTargetAtTime(CUT[s.e],t,.8);
+      }else if(st===0&&!first){
+        bar++;
+        if(bar%s.bars===0){var n=s.c.length,nc=s.hold?Math.min(ci+1,n-1):(ci+1)%n;if(nc!==ci){ci=nc;sw=true;}}
+      }
+      first=false;
+      if(sw)padOn(t);
+      var e=s.e,ch=chord(),pl=pool(),k=ARP[e][st];
+      if(use('arp')&&k>=0)pluck(pl[k],t,(st%4===0?1:.7)*(.9+rnd()*.2)*(e?1:.8));
+      if(use('bass')){
+        if(e===0&&sw)low(ch.b,t,ST*(16*s.bars-1),.55);
+        if(e===1&&st===0)low(ch.b,t,ST*15,1);
+        if(e===2&&st%4===0)low(ch.b,t,ST*3,.9);
+        if(e===3&&st%2===0)low(ch.b+(st===6||st===14?12:0),t,ST*1.6,.85);
+      }
+      if(use('drums')){
+        if(e>=2&&st%4===2)hat(t,e===3?.8:.6);
+        if(e===3&&(st===3||st===11))hat(t,.3);
+        if((e===2&&st===0)||(e===3&&st%8===0))kick(t,e===3?1:.8);
+      }
+      if(e>=2&&st%4===0)pump(t);
+      st=(st+1)%16;
+    }
+    function grid(at){return nextT-Math.floor((nextT-at)/ST)*ST;}
+    function fadeAt(t){if(t>=ft1)return fv1;if(t<=ft0)return fv0;return fv0+(fv1-fv0)*(t-ft0)/(ft1-ft0);}
+    return {
+      node:comp,
+      start:function(i,t){sc=i;pend=-1;ci=0;bar=0;st=0;first=true;nextT=t;padF.frequency.setValueAtTime(CUT[SC[i].e],t);},
+      scene:function(i){pend=(i===sc)?-1:i;},
+      pump:function(until){while(nextT<until){step(nextT);nextT+=ST;}},
+      cue:function(b,kind,at){
+        var t=grid(at),bl=bells(),m=bl[Math.max(0,Math.min(b-1,bl.length-1))];
+        if(kind==='warn'){if(use('sfx'))warn(t);return;}
+        if(!use('bell'))return;
+        bell(m,t,1);
+        if(kind==='ok')bell(m+7,t+.09,.8);
+      },
+      whoosh:function(dir,at){if(use('sfx'))whoosh(dir,at);},
+      fade:function(v,dur,at){
+        var c=fadeAt(at),p=out.gain;
+        p.cancelScheduledValues(at);p.setValueAtTime(c,at);p.linearRampToValueAtTime(v,at+dur);
+        fv0=c;ft0=at;fv1=v;ft1=at+dur;
+      },
+      halt:function(at){padOff(at,.05);}
+    };
+  }
+
+  var ctx=null,E=null,ticker=null,stopT=null,active=false;
+  function quiet(p){if(p&&p.catch)p.catch(function(){});}
+  function mark(){document.documentElement.classList.toggle('music-live',!!(active&&!stopT&&ctx&&ctx.state==='running'));}
+  function tick(){if(active&&ctx.state==='running')E.pump(ctx.currentTime+.3);}
+  function live(){return active&&!stopT&&ctx.state==='running';}
+  api.Engine=Engine;
+  api.LEVEL=LEVEL;
+  api.state=function(){return {ctx:ctx?ctx.state:'none',active:active,stopping:!!stopT,on:api.on};};
+  api.play=function(i){
+    if(!api.on)return;
+    try{
+      if(!ctx){
+        ctx=new AC();E=Engine(ctx);E.node.connect(ctx.destination);ctx.onstatechange=mark;
+        if(navigator.audioSession){try{navigator.audioSession.type='playback';}catch(e){}}
+      }
+      if(ctx.state!=='running'&&ctx.resume)quiet(ctx.resume());
+    }catch(e){api.available=false;return;}
+    if(stopT){clearTimeout(stopT);stopT=null;}
+    var t=ctx.currentTime;
+    if(!active){active=true;E.start(i,t+.06);ticker=setInterval(tick,50);}else{E.scene(i);}
+    E.fade(LEVEL*api.vol,.5,t);
+    tick();mark();
+  };
+  api.stop=function(fade){
+    if(!active)return;
+    fade=fade||.5;
+    E.fade(0,fade,ctx.currentTime);
+    if(stopT)clearTimeout(stopT);
+    stopT=setTimeout(function(){
+      stopT=null;active=false;clearInterval(ticker);ticker=null;
+      E.halt(ctx.currentTime);
+      if(ctx.suspend)quiet(ctx.suspend());
+      mark();
+    },fade*1000+150);
+    mark();
+  };
+  api.scene=function(i){if(active)E.scene(i);};
+  api.cue=function(b,kind){if(live())E.cue(b,kind,ctx.currentTime+.03);};
+  api.whoosh=function(dir){if(live())E.whoosh(dir,ctx.currentTime+.02);};
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx||!active||stopT)return;
+    if(document.hidden){if(ctx.suspend)quiet(ctx.suspend());}else if(ctx.resume){quiet(ctx.resume());}
+  });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var svg=document.getElementById('stage');
+  var scenes=Array.prototype.slice.call(svg.querySelectorAll('.sc'));
+  var caps=Array.prototype.slice.call(document.querySelectorAll('.cap-s'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#idx button'));
+  var playBtn=document.getElementById('play'),prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next'),prog=document.getElementById('prog');
+  var grid=document.getElementById('grid');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cur=0,beat=0,playing=false,timer=null,HOLD=3400;
+  var GW=69.282,GH=40,gx=0,gy=0;
+  var attrs=[['b','on'],['x','gone'],['h','hot'],['k','fix'],['m','mv'],['n','mv2']];
+  var M=window.UniformMusic,snd=document.getElementById('snd');
+  function each(list,fn){Array.prototype.forEach.call(list,fn);}
+
+  function setLang(l,save){
+    root.setAttribute('data-lang',l);
+    root.lang=(l==='en')?'en':'zh-Hant';
+    each(document.querySelectorAll('.lang button'),function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false');
+    });
+    if(save){try{localStorage.setItem('uniform-lang',l);}catch(e){}}
+  }
+  setLang(root.getAttribute('data-lang')==='en'?'en':'zh',false);
+  each(document.querySelectorAll('.lang button'),function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-l'),true);});
+  });
+
+  function max(){return Number(scenes[cur].getAttribute('data-beats'));}
+  function beatMs(){return Number(scenes[cur].getAttribute('data-ms'))||2000;}
+  function applyBeats(el){
+    attrs.forEach(function(a){
+      each(el.querySelectorAll('[data-'+a[0]+']'),function(n){
+        n.classList.toggle(a[1],beat>=Number(n.getAttribute('data-'+a[0])));
+      });
+    });
+  }
+  function camFor(s){
+    var best=null;
+    (s.getAttribute('data-cam')||'').split('|').forEach(function(p){
+      if(!p)return;
+      var kv=p.split(':');
+      if(Number(kv[0])<=beat)best=kv[1];
+    });
+    return best;
+  }
+  function setCam(s){
+    var cam=s.querySelector('.cam');
+    if(!cam)return;
+    var c=(reduce||beat>=Number(s.getAttribute('data-beats')))?null:camFor(s);
+    var v=c?c.split(',').map(Number):null;
+    if(!v||v[0]===1){cam.style.transform='';return;}
+    cam.style.transform='translate(640px,360px) scale('+v[0]+') translate('+(-v[1])+'px,'+(-v[2])+'px)';
+  }
+  function render(){
+    scenes.forEach(function(s,i){s.classList.toggle('cur',i===cur);});
+    caps.forEach(function(c,i){c.hidden=(i!==cur);});
+    var s=scenes[cur],c=caps[cur];
+    applyBeats(s);applyBeats(c);
+    each(c.querySelectorAll('li[data-b]'),function(li){
+      li.classList.toggle('now',Number(li.getAttribute('data-b'))===Math.max(1,beat));
+    });
+    setCam(s);
+    chips.forEach(function(ch,i){
+      if(i===cur){ch.setAttribute('aria-current','step');}else{ch.removeAttribute('aria-current');}
+    });
+    prog.style.width=Math.round(100*beat/max())+'%';
+    prevBtn.disabled=(cur===0);
+    nextBtn.disabled=(cur===scenes.length-1);
+  }
+  function snap(el,t){el.style.transition='none';el.style.transform=t;void el.getBoundingClientRect();el.style.transition='';}
+  function travel(from,to){
+    if(reduce||from===to)return;
+    var a=scenes[from],b=scenes[to],dir=to>from?1:-1;
+    var dx=dir*520,dy=dir*-110,z=Number(b.getAttribute('data-entry'))||1;
+    if(M&&playing)M.whoosh(dir);
+    snap(a,'');
+    a.classList.add('out');
+    a.style.transform='translate('+(-dx)+'px,'+(-dy)+'px)';
+    clearTimeout(a._t);
+    a._t=setTimeout(function(){a.classList.remove('out');a.style.transform='';},1500);
+    b.classList.remove('out');
+    b.classList.add('cur');
+    b.style.opacity='0';
+    snap(b,'translate('+dx+'px,'+dy+'px) scale('+z+')');
+    b.style.transform='';b.style.opacity='';
+    gx=((gx%GW)+GW)%GW;gy=((gy%GH)+GH)%GH;
+    snap(grid,'translate('+gx+'px,'+gy+'px)');
+    gx-=dx*.6;gy-=dy*.6;
+    grid.style.transform='translate('+gx+'px,'+gy+'px)';
+  }
+  function clear(){if(timer){clearTimeout(timer);timer=null;}}
+  function cue(){
+    if(!M||!playing)return;
+    var k='',s=scenes[cur];
+    each(s.querySelectorAll('[data-h]'),function(n){if(Number(n.getAttribute('data-h'))===beat)k='warn';});
+    each(s.querySelectorAll('[data-k]'),function(n){if(Number(n.getAttribute('data-k'))===beat)k='ok';});
+    M.cue(beat,k);
+  }
+  function schedule(){
+    clear();
+    if(!playing)return;
+    if(beat<max()){
+      timer=setTimeout(function(){beat++;render();cue();schedule();},beatMs());
+    }else if(cur<scenes.length-1){
+      timer=setTimeout(function(){go(cur+1,true);},Math.max(HOLD,beatMs()*1.6));
+    }else{
+      timer=setTimeout(function(){setPlaying(false,6);},HOLD);
+    }
+  }
+  function go(i,animate){
+    clear();
+    var prev=cur;
+    cur=Math.max(0,Math.min(scenes.length-1,i));
+    travel(prev,cur);
+    if(M&&playing)M.scene(cur);
+    if(animate&&!reduce){
+      beat=0;render();
+      timer=setTimeout(function(){beat=1;render();cue();schedule();},prev!==cur?1000:80);
+    }else{
+      beat=max();render();schedule();
+    }
+  }
+  function setPlaying(p,fade){
+    playing=p;
+    root.classList.toggle('playing',p);
+    playBtn.setAttribute('aria-pressed',p?'true':'false');
+    try{if(p){svg.unpauseAnimations();}else{svg.pauseAnimations();}}catch(e){}
+    if(!p){clear();if(M)M.stop(fade);}
+  }
+  playBtn.addEventListener('click',function(){
+    if(playing){setPlaying(false);return;}
+    setPlaying(true);
+    if(beat>=max()){go(cur===scenes.length-1?0:cur,true);}else{schedule();}
+    if(M)M.play(cur);
+  });
+  if(!M||!M.available||reduce){snd.hidden=true;M=null;}
+  else{
+    try{if(localStorage.getItem('uniform-music')==='off')M.on=false;}catch(e){}
+    snd.setAttribute('aria-pressed',M.on?'true':'false');
+    snd.addEventListener('click',function(){
+      M.on=!M.on;
+      snd.setAttribute('aria-pressed',M.on?'true':'false');
+      try{localStorage.setItem('uniform-music',M.on?'on':'off');}catch(e){}
+      if(M.on){if(playing)M.play(cur);}else{M.stop(.4);}
+    });
+  }
+  prevBtn.addEventListener('click',function(){go(cur-1,playing);});
+  nextBtn.addEventListener('click',function(){go(cur+1,playing);});
+  chips.forEach(function(c){c.addEventListener('click',function(){go(Number(c.getAttribute('data-i')),false);});});
+  document.addEventListener('keydown',function(e){
+    if(e.target&&e.target.tagName==='BUTTON')return;
+    if(e.key==='ArrowRight')go(cur+1,playing);
+    else if(e.key==='ArrowLeft')go(cur-1,playing);
+    else if(e.key===' '){e.preventDefault();playBtn.click();}
+    else if((e.key==='m'||e.key==='M')&&M){snd.click();}
+  });
+  if(reduce){playBtn.hidden=true;}
+  setPlaying(false);
+  go(0,false);
+})();
+</script>
